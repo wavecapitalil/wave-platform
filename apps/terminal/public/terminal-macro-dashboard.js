@@ -19,7 +19,7 @@
   }
   function formatFixed(n,digits){
     if(typeof n!=='number'||!Number.isFinite(n))return '—';
-    return n.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits}).replace('-','−');
+    return n.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits,useGrouping:false}).replace('-','−');
   }
   // Display-only. Stored JOLTS observations stay in thousand openings.
   function millionUnit(){
@@ -36,6 +36,18 @@
     var view=chartView(s);
     if(!view)return num(n);
     return typeof n==='number'&&Number.isFinite(n)?formatFixed(n/view.divisor,view.digits):'—';
+  }
+  // Readout figures always use a dot decimal and no grouping, including in Hebrew.
+  function readoutNumber(n){
+    if(typeof n!=='number'||!Number.isFinite(n))return '—';
+    if(n===0)return '0';
+    var options=Math.abs(n)<.001?{maximumSignificantDigits:3,useGrouping:false}:{maximumFractionDigits:3,useGrouping:false};
+    return n.toLocaleString('en-US',options).replace('-','−');
+  }
+  function readoutWhen(iso,frequency){
+    var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||''));
+    if(!m)return '—';
+    return frequency==='weekly'?m[3]+'/'+m[2]+'/'+m[1]:m[1]+'/'+m[2];
   }
   function chartScale(values){
     var low=Math.min(0,...values),high=Math.max(0,...values),span=high-low||1;
@@ -113,9 +125,14 @@
     var text=phrase('macro.avgBadge','{delta} vs {window}','{delta} מול {window}',{delta:fmtSigned(delta),window:windowPhrase(stat)});
     return '<span class="macro-avg-badge macro-avg-'+tone+'" dir="ltr" title="'+esc(averageTooltip(stat))+'">'+esc(text)+'</span>';
   }
-  function chart(points,expanded,unit,comparison,fifth,sixth){
-    var view=fifth&&typeof fifth.divisor==='number'?fifth:(sixth&&typeof sixth.divisor==='number'?sixth:null);
-    var stat=fifth&&fifth.windowKey?fifth:(sixth&&sixth.windowKey?sixth:null);
+  function chart(points,expanded,unit,comparison,fifth,sixth,seventh){
+    var view=null,stat=null,frequency='monthly';
+    [fifth,sixth,seventh].forEach(function(arg){
+      if(typeof arg==='string'&&arg)frequency=arg;
+      else if(arg&&typeof arg.divisor==='number')view=arg;
+      else if(arg&&arg.windowKey)stat=arg;
+    });
+    if(!view&&unit==='thousand openings')view={divisor:1000,digits:1,unit:millionUnit()};
     if(!points.length)return '<div class="macro-empty">—</div>';
     var mark=stat&&typeof stat.value==='number'&&Number.isFinite(stat.value)?stat:null;
     var tagFont=expanded?11:8,tagH=expanded?16:12,tagPadX=expanded?5:3;
@@ -144,8 +161,14 @@
       Array.from({length:tickCount},function(_,i){return tickCount===1?0:Math.round(i*(points.length-1)/(tickCount-1));}).forEach(function(i){axes+='<text class="macro-axis-period" x="'+x(points[i])+'" y="'+(h-36)+'" text-anchor="'+(i===0?'start':i===points.length-1?'end':'middle')+'">'+period(points[i].period.slice(0,comparison?10:7))+'</text>';});
       axes+='<text x="'+left+'" y="14" text-anchor="start">'+esc(unitLabel)+'</text><text x="'+(w/2)+'" y="'+(h-8)+'" text-anchor="middle">'+(comparison?t('Release date (YYYY/MM/DD)','תאריך פרסום (YYYY/MM/DD)'):t('Reference period (YYYY/MM)','תקופת ייחוס (YYYY/MM)'))+'</text>';
     }
+    function label(p){
+      if(p.tooltip)return p.tooltip;
+      var when=readoutWhen(p.reference_period||p.period,frequency);
+      var text=typeof p.value!=='number'||!Number.isFinite(p.value)?'—':(view?formatFixed(p.value/view.divisor,view.digits):readoutNumber(p.value));
+      return when+' · '+text+(unitLabel?' '+unitLabel:'');
+    }
     var baseline='<line class="macro-zero" x1="'+left+'" x2="'+(w-right)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#cbd5e1" stroke-width="1.5"/>';
-    var bars=points.filter(function(p){return typeof p.value==='number'&&Number.isFinite(p.value);}).map(function(p){var height=Math.abs(y(p.value)-y(0));return '<rect class="macro-column '+(p.value<0?'negative':'positive')+'" data-value="'+p.value+'" x="'+(x(p)-barWidth/2)+'" y="'+(p.value<0?y(0):y(p.value))+'" width="'+barWidth+'" height="'+height+'" fill="'+(p.value<0?'#fbbf24':'#67e8f9')+'"><title>'+esc(p.tooltip||period(p.period)+' · '+tipNumber(p.value)+' '+unitLabel)+'</title></rect>';}).join('');
+    var bars=points.map(function(p,i){if(typeof p.value!=='number'||!Number.isFinite(p.value))return '';var height=Math.abs(y(p.value)-y(0));return '<rect class="macro-column '+(p.value<0?'negative':'positive')+'" data-index="'+i+'" data-value="'+p.value+'" x="'+(x(p)-barWidth/2)+'" y="'+(p.value<0?y(0):y(p.value))+'" width="'+barWidth+'" height="'+height+'" fill="'+(p.value<0?'#fbbf24':'#67e8f9')+'"><title>'+esc(label(p))+'</title></rect>';}).join('');
     var dots=points.filter(function(p){return typeof p.consensus==='number'&&Number.isFinite(p.consensus);}).map(function(p){return '<circle class="macro-consensus-dot" aria-label="'+esc(p.tooltip)+'" cx="'+x(p)+'" cy="'+y(p.consensus)+'" r="'+(expanded?5:3)+'" fill="#f472b6" stroke="#0b1526" stroke-width="1.5"><title>'+esc(p.tooltip)+'</title></circle>';}).join('');
     var avg='';
     if(mark){
@@ -153,27 +176,60 @@
       avg='<line class="macro-avg-line" data-avg="'+mark.value+'" data-window="'+esc(mark.windowKey)+'" x1="'+tagRight+'" x2="'+(w-right)+'" y1="'+ay+'" y2="'+ay+'" stroke="#ffffff" stroke-width="2" fill="none"><title>'+tip+'</title></line><g class="macro-avg-tag"><title>'+tip+'</title><rect x="'+tagX+'" y="'+tagTop+'" width="'+tagW+'" height="'+tagH+'" rx="2" fill="#ffffff"/><text x="'+(tagRight-tagPadX)+'" y="'+tagCenter+'" text-anchor="end" dominant-baseline="middle" fill="#0b1526" font-size="'+tagFont+'" font-weight="700">'+esc(markLabel)+'</text></g>';
     }
     var id='macro-chart-readout-'+(++chartId);
-    var readings=points.map(function(p){return {x:x(p),tip:p.tooltip||period(p.period)+' · '+tipNumber(p.value)+' '+unitLabel};});
-    var hint=t('Hover or tap to inspect. Focus and use arrow keys for observations.','עברו עם העכבר או הקישו להצגת נתון. במיקוד השתמשו בחצים למעבר בין תצפיות.');
+    var readings=points.map(function(p){return {x:x(p),w:barWidth,value:typeof p.value==='number'&&Number.isFinite(p.value)?p.value:null,label:label(p)};});
+    var latestLabel=readings.reduce(function(carry,p){return p.value!==null?p.label:carry;},readings.length?readings[0].label:'');
+    var hint=t('Click or tap a bar to pin its period and value. Click it again or empty chart space to clear.','הקישו על עמודה כדי להציג תקופה וערך. הקישו שוב או על שטח ריק כדי לנקות.');
     var avgNote=mark?' · '+windowPhrase(mark)+' '+markLabel:'';
-    return '<div class="macro-chart'+(expanded?' expanded':'')+'"><svg dir="ltr" style="direction:ltr" viewBox="0 0 '+w+' '+h+'" role="group" '+(expanded?'tabindex="0" ':'')+'data-readings="'+esc(JSON.stringify(readings))+'" aria-describedby="'+id+'" aria-label="'+esc(t('Column chart','גרף עמודות')+' · '+unitLabel+avgNote+' · '+hint)+'">'+axes+baseline+bars+dots+avg+'</svg><div id="'+id+'" class="macro-chart-readout" role="status" aria-live="polite" aria-atomic="true" data-hint="'+esc(hint)+'"></div></div>';
+    return '<div class="macro-chart'+(expanded?' expanded':'')+'"><svg dir="ltr" style="direction:ltr" viewBox="0 0 '+w+' '+h+'" role="group" '+(expanded?'tabindex="0" ':'')+'data-readings="'+esc(JSON.stringify(readings))+'" aria-describedby="'+id+'" aria-label="'+esc(t('Column chart','גרף עמודות')+' · '+unitLabel+avgNote+' · '+hint)+'">'+axes+baseline+bars+dots+avg+'</svg><div id="'+id+'" class="macro-chart-readout" dir="ltr" role="status" aria-live="polite" aria-atomic="true" data-hint="'+esc(hint)+'">'+esc(latestLabel)+'</div></div>';
   }
   function bindCharts(host){
     host.querySelectorAll('.macro-chart svg').forEach(function(svg){
-      var readings=JSON.parse(svg.dataset.readings),index=0,output=svg.nextElementSibling;
-      function show(i){index=Math.max(0,Math.min(readings.length-1,i));output.textContent=readings[index].tip;svg.parentElement.classList.add('inspecting');}
-      function clear(){output.textContent='';svg.parentElement.classList.remove('inspecting');}
-      function inspect(e){var box=svg.getBoundingClientRect(),x=(e.clientX-box.left)/box.width*svg.viewBox.baseVal.width;var nearest=0;readings.forEach(function(p,i){if(Math.abs(p.x-x)<Math.abs(readings[nearest].x-x))nearest=i;});show(nearest);}
-      svg.addEventListener('pointermove',inspect);
-      svg.addEventListener('pointerdown',inspect);
-      svg.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch'&&document.activeElement!==svg)clear();});
-      svg.addEventListener('focus',function(){show(index);});
-      svg.addEventListener('blur',clear);
-      svg.addEventListener('keydown',function(e){
-        if(e.key==='Escape'&&svg.parentElement.classList.contains('inspecting')){e.preventDefault();clear();e.stopPropagation();return;}
-        if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-        e.preventDefault();show(e.key==='Home'?0:e.key==='End'?readings.length-1:index+(e.key==='ArrowLeft'?-1:1));
+      var readings=JSON.parse(svg.dataset.readings),selected=null,output=svg.nextElementSibling;
+      function latest(){for(var i=readings.length-1;i>=0;i--)if(readings[i].value!==null)return i;return readings.length?readings.length-1:0;}
+      function paint(){
+        var i=selected==null?latest():selected;
+        if(output)output.textContent=readings[i]?readings[i].label:'';
+        svg.querySelectorAll('.macro-column').forEach(function(bar){bar.classList.toggle('is-selected',selected!==null&&Number(bar.dataset.index)===selected);});
+        svg.parentElement.classList.toggle('inspecting',selected!==null);
+      }
+      function hit(e){
+        var t=e.target&&e.target.closest?e.target:null;
+        if(t){
+          var column=t.closest('.macro-column');
+          if(column)return Number(column.dataset.index);
+          var dot=t.closest('.macro-consensus-dot');
+          if(dot){
+            var cx=Number(dot.getAttribute('cx')),nearest=0;
+            readings.forEach(function(p,i){if(Math.abs(p.x-cx)<Math.abs(readings[nearest].x-cx))nearest=i;});
+            return nearest;
+          }
+        }
+        var box=svg.getBoundingClientRect();
+        if(!box.width)return null;
+        var x=(e.clientX-box.left)/box.width*svg.viewBox.baseVal.width,best=null,dist=Infinity;
+        readings.forEach(function(p,i){
+          if(p.value===null)return;
+          var d=Math.abs(p.x-x);
+          if(d<=(p.w||0)/2+3&&d<dist){best=i;dist=d;}
+        });
+        return best;
+      }
+      svg.addEventListener('click',function(e){
+        var index=hit(e);
+        if(index==null){selected=null;paint();return;}
+        e.preventDefault();e.stopPropagation();
+        selected=selected===index?null:index;
+        paint();
       });
+      svg.addEventListener('keydown',function(e){
+        if(e.key==='Escape'&&selected!==null){e.preventDefault();e.stopPropagation();selected=null;paint();return;}
+        if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+        e.preventDefault();
+        var i=selected==null?latest():selected;
+        selected=e.key==='Home'?0:e.key==='End'?readings.length-1:Math.max(0,Math.min(readings.length-1,i+(e.key==='ArrowLeft'?-1:1)));
+        paint();
+      });
+      paint();
     });
   }
 
@@ -270,7 +326,7 @@
   function comparison(s,expanded){
     var points=comparisonPoints(s);
     var unit=shownUnit(s);
-    return '<div class="macro-comparison"><div class="macro-legend"><span>▰ '+t('Actual','בפועל')+'</span>'+(points.some(function(p){return p.consensus!==null;})?'<span class="macro-consensus-key">● '+t('Consensus','צפי')+'</span>':'')+'</div>'+chart(points,expanded,unit,true,chartView(s))+'</div>';
+    return '<div class="macro-comparison"><div class="macro-legend"><span>▰ '+t('Actual','בפועל')+'</span>'+(points.some(function(p){return p.consensus!==null;})?'<span class="macro-consensus-key">● '+t('Consensus','צפי')+'</span>':'')+'</div>'+chart(points,expanded,unit,true,chartView(s),null,s.frequency)+'</div>';
   }
   function register(s,h){
     if(!window.WaveSources)return;
@@ -291,7 +347,7 @@
       'History status: '+status(h.status),
       'Revised history is not first-release history. Missing values remain unavailable (—), never zero.',
       'Missing verified consensus is not plotted. A comparison and its legend require verified pre-release consensus.',
-      'Chart controls: hover or tap for values; focus and use arrow keys, Home or End. Escape dismisses the readout.',
+      'Chart controls: click or tap a bar to pin its reference period and actual value. Click the same bar or empty chart space to clear. Focus the expanded chart and use arrow keys, Home or End. Escape clears the selection.',
       'Next release: '+(next?releaseTime(next.scheduled_at):'Schedule unavailable')];
     var avgStat=trailingAverage(h.points);
     if(avgStat)notes.push('Trailing average '+avgStat.windowKey+': arithmetic mean of '+avgStat.count+' revised observations from '+avgStat.from+' to '+avgStat.to+' = '+avgStat.value+'. The window keeps observations strictly after the latest date minus 3 calendar years, or the whole available span when history is shorter. The latest observation is included. Sample standard deviation divides by n−1. Direction coloring uses higherIsBetter='+direction(s)+'.');
@@ -315,7 +371,7 @@
     var useHistory=p&&(!r||p.period>r.period);
     var value=useHistory?p.value:r?r.actual:null,period=useHistory?p.period:r?r.period:null;
     var points=h.points,unit=shownUnit(s),view=chartView(s),stat=trailingAverage(points);
-    return '<button type="button" class="macro-indicator" data-macro-id="'+s.id+'" aria-haspopup="dialog"><span class="macro-indicator-name">'+esc(he()?s.he:s.name)+'</span><strong dir="ltr">'+shownNumber(value,s)+'</strong><span class="macro-unit" dir="ltr">'+esc(unit)+'</span>'+averageBadge(stat,direction(s),unit,view)+chart(points,false,unit,false,view,stat)+(events(s).length?comparison(s,false):'')+nextRelease(s,h)+'<span class="macro-period" dir="ltr">'+esc(period?period.slice(0,s.frequency==='weekly'?10:7):'—')+'</span></button>';
+    return '<button type="button" class="macro-indicator" data-macro-id="'+s.id+'" aria-haspopup="dialog"><span class="macro-indicator-name">'+esc(he()?s.he:s.name)+'</span><strong dir="ltr">'+shownNumber(value,s)+'</strong><span class="macro-unit" dir="ltr">'+esc(unit)+'</span>'+averageBadge(stat,direction(s),unit,view)+chart(points,false,unit,false,view,stat,s.frequency)+(events(s).length?comparison(s,false):'')+nextRelease(s,h)+'<span class="macro-period" dir="ltr">'+esc(period?period.slice(0,s.frequency==='weekly'?10:7):'—')+'</span></button>';
   }
   function render(){
     var host=document.getElementById('macroDashboard');if(!host)return;
@@ -344,7 +400,7 @@
     var html='<p class="macro-measure" dir="ltr">'+esc(unit+' · '+s.sa+' · '+s.frequency)+'</p>';
     registerNotes(s,h);
     var stat=trailingAverage(h.points),view=chartView(s);
-    html+='<h3>'+t('Current revised history','היסטוריה לפי הנתונים המעודכנים')+'</h3>'+averageBadge(stat,direction(s),unit,view)+chart(h.points,true,unit,false,view,stat)+nextRelease(s,h);
+    html+='<h3>'+t('Current revised history','היסטוריה לפי הנתונים המעודכנים')+'</h3>'+averageBadge(stat,direction(s),unit,view)+chart(h.points,true,unit,false,view,stat,s.frequency)+nextRelease(s,h);
     if(h.points.length)html+='<details><summary>'+t('Observation values','ערכי התצפיות')+'</summary>'+table([t('Reference period','תקופת ייחוס'),unit],h.points.map(function(p){return [p.period,joltsOpenings(s)?shownNumber(p.value,s):precise(p.value)];}))+'</details>';
     html+=breakdownSection(s);
     html+='<h3>'+t('Verified release snapshots','גרסאות פרסום מאומתות')+'</h3>';
