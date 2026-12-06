@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockwise | בריף שוק הקריפטו | 6 בדצמבר 2026</title>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --panel: #141a2a;
+    --card: #1b2236;
+    --text: #e8ecf4;
+    --muted: #8b93a7;
+    --accent: #3d8bfd;
+    --green: #22c55e;
+    --red: #ef4444;
+    --orange: #f59e0b;
+    --border: #243049;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .slide {
+    min-height: 100vh;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+    page-break-after: always;
+  }
+  .slide:last-child { border-bottom: none; }
+  .brand {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: var(--text);
+  }
+  .subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .card h3 {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .card .value {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .card .value.down { color: var(--red); }
+  .card .value.up { color: var(--green); }
+  .card .note {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  ul { list-style: none; padding: 0; }
+  li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+  }
+  li:last-child { border-bottom: none; }
+  li::before {
+    content: "\25CF";
+    color: var(--accent);
+    margin-left: 10px;
+    font-size: 10px;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 4px;
+  }
+  .tag.hot { border-color: var(--green); color: var(--green); }
+  .tag.cold { border-color: var(--red); color: var(--red); }
+  .highlight {
+    background: linear-gradient(90deg, rgba(61,139,253,0.15), rgba(61,139,253,0.05));
+    border-right: 3px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 17px;
+  }
+  .footer-note {
+    margin-top: 40px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .roadmap-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .roadmap-num {
+    background: var(--accent);
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 768px) {
+    .slide { padding: 40px 24px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: TITLE + PRIMER ==================== -->
+<section class="slide">
+  <div class="brand">Blockwise</div>
+  <h1>שוק הקריפטו: מה קרה השבוע</h1>
+  <p class="subtitle">בריף וידאו לתלמידים | יום ראשון, שישי בדצמבר 2026</p>
+  <div class="highlight">
+    בשבוע אחד הביטקוין איבד כרבע מערכו, ירד מתשעה וחצי לארבעים וארבע אלף דולר, והסיבה המרכזית: פחד מחשוב קוונטי. אבל מאחורי הכותרות יש סיפור הרבה יותר מורכב.
+  </div>
+  <h2 style="font-size:22px;margin-top:30px;">מפת הדרכים של הסרטון</h2>
+  <div class="roadmap-item"><div class="roadmap-num">1</div><div>הקוונטים: מה באמת נאמר ולמה זה לא איום מיידי</div></div>
+  <div class="roadmap-item"><div class="roadmap-num">2</div><div>הביטקוין: המספרים, הרצפה, וההתאוששות</div></div>
+  <div class="roadmap-item"><div class="roadmap-num">3</div><div>האלטקוינים: מי זינק ומי נפל</div></div>
+  <div class="roadmap-item"><div class="roadmap-num">4</div><div>סקטורים שנהנו מהירידה</div></div>
+  <div class="roadmap-item"><div class="roadmap-num">5</div><div>הנזלות: כמה נמחק ומה הלאה</div></div>
+  <div class="roadmap-item"><div class="roadmap-num">6</div><div>מה לעקוב השבוע הקרוב</div></div>
+  <div class="footer-note">חומר לימודי בלבד. לא ייעוץ השקעות.</div>
+</section>
+
+<!-- ==================== PAGE 2: MARKET + QUANTUM ==================== -->
+<section class="slide">
+  <div class="brand">Blockwise</div>
+  <h2>מה קרה בשוק + הקוונטים</h2>
+  <div class="two-col">
+    <div>
+      <h3 style="font-size:18px;color:var(--muted);margin-bottom:16px;">התמונה הכללית</h3>
+      <ul>
+        <li>שווי שוק כולל ירד לכ-1.63 טריליון דולר</li>
+        <li>מדד פחד וחמדנות: 2 מתוך 100, פחד קיצוני</li>
+        <li>שמונה שבועות רצופים של ירידות שבועיות בביטקוין</li>
+        <li>ETF-ים אמריקאיים איבדו 1.8 מיליארד דולר בחמישה ימי מסחר</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:18px;color:var(--muted);margin-bottom:16px;">הטריגר: הקוונטים</h3>
+      <ul>
+        <li>2 בדצמבר: ה-NSA קראה לזרז מעבר להצפנה עמידה לקוונטים</li>
+        <li>OpenAI ו-Anthropic פרסמו ממצאים על חולשות בהצפנה</li>
+        <li>ההצהרה הרשמית: אין איום מיידי ורוחבי</li>
+        <li>גוגל העריכה שצריך פחות מ-500 אלף qubits פיזיים לפרוץ חתימות ביטקוין, בערך פי 20 פחות מהערכות קודמות</li>
+      </ul>
+    </div>
+  </div>
+  <div class="highlight" style="margin-top:30px;">
+    הנקודה הקריטית להסביר לתלמידים: המחקר של Anthropic תקף מתמטיקת lattice שביטקוין לא משתמש בה. ביטקוין משתמש ב-ECDSA ו-Schnorr. האיום האמיתי הוא על כשליש מהמטבעות שכבר חושפים מפתח ציבורי על הרשת, לא על הרשת כולה.
+  </div>
+  <div class="footer-note">מקורות: הצהרת NSA מ-2.12.2026, מחקר Google Quantum AI ממרץ 2026, Project Eleven</div>
+</section>
+
+<!-- ==================== PAGE 3: BITCOIN ==================== -->
+<section class="slide">
+  <div class="brand">Blockwise</div>
+  <h2>הביטקוין: המספרים</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>מחיר נוכחי</h3>
+      <div class="value">~$44,000</div>
+      <div class="note">6 בדצמבר 2026, התאוששות מיום שבת</div>
+    </div>
+    <div class="card">
+      <h3>שפל השבוע</h3>
+      <div class="value down">$40,833</div>
+      <div class="note">יום שבת, הנמוך מאז ינואר 2024</div>
+    </div>
+    <div class="card">
+      <h3>ירידה שבועית</h3>
+      <div class="value down">-26.6%</div>
+      <div class="note">הירידה החדה ביותר ב-7 ימים מאז יוני 2022</div>
+    </div>
+    <div class="card">
+      <h3>מהשיא ההיסטורי</h3>
+      <div class="value down">-65%</div>
+      <div class="note">מ-$126,080 באוקטובר 2025</div>
+    </div>
+  </div>
+  <div class="highlight" style="margin-top:30px;">
+    הרצפה הטכנית: $40,833. המחיר יושב כ-7% מעל הרמה הזו. אין תקרה משמעותית ב-30% מעל המחיר הנוכחי. דומיננטיות הביטקוין ירדה ל-54%, מה שמעיד על בריחה לאלטקוינים.
+  </div>
+  <div class="footer-note">מקורות: CoinGecko, Binance, Hyperliquid mark price</div>
+</section>
+
+<!-- ==================== PAGE 4: ALTCOINS ==================== -->
+<section class="slide">
+  <div class="brand">Blockwise</div>
+  <h2>האלטקוינים: מי עלה נגד הזרם</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>StarkNet (STRK)</h3>
+      <div class="value up">+53% עד +109%</div>
+      <div class="note">המטבע החזק של היום. הצבעה קהילתית ל-Layer 1 עצמאי עמיד לקוונטים קיבלה 93.5% מהכוח</div>
+    </div>
+    <div class="card">
+      <h3>Nervos (CKB)</h3>
+      <div class="value up">+58%</div>
+      <div class="note">הגאינר הגדול מבין 200 המטבעות המובילים</div>
+    </div>
+    <div class="card">
+      <h3>Algorand (ALGO)</h3>
+      <div class="value up">+12% עד +68%</div>
+      <div class="note">מעל $0.13 בפעם הראשונה מאז תחילת אוקטובר</div>
+    </div>
+    <div class="card">
+      <h3>Zcash (ZEC)</h3>
+      <div class="value up">+12.9% ב-90 יום</div>
+      <div class="note">מטבע פרטיות, נדיר יחסית בשוק יורד</div>
+    </div>
+  </div>
+  <div class="highlight" style="margin-top:30px;">
+    45 מתוך 50 האלטקוינים המובילים הכו את הביטקוין ב-90 הימים האחרונים. מדד עונת האלטקוינים עלה ל-66 מתוך 100. זה לא עוד ריבאונד, זו רוטציה אמיתית החוצה מהביטקוין.
+  </div>
+  <div class="footer-note">מקורות: CoinCodex, TokenPost, Altcoin Season Tracker</div>
+</section>
+
+<!-- ==================== PAGE 5: SECTORS ==================== -->
+<section class="slide">
+  <div class="brand">Blockwise</div>
+  <h2>סקטורים שעלו מהירידה</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Layer 2</h3>
+      <div class="value up">+6.6% ביום</div>
+      <div class="note">38 מתוך 52 מטבעות בעלייה. סטארקנט מובילה</div>
+    </div>
+    <div class="card">
+      <h3>מטבעות ממים</h3>
+      <div class="value up">+5.7% ביום</div>
+      <div class="note">110 מתוך 135 בעלייה. נכנס לרביע המוביל</div>
+    </div>
+    <div class="card">
+      <h3>מטבעות פרטיות</h3>
+      <div class="value up">+3.8% ביום</div>
+      <div class="note">8 מתוך 10 בעלייה. נרטיב ישיר מהפאניקה הקוונטית</div>
+    </div>
+    <div class="card">
+      <h3>מטבעות AI</h3>
+      <div class="value up">+4.9% ביום</div>
+      <div class="note">120 מתוך 160 בעלייה. אירוניה: הפאניקה מ-AI דחפה את הסקטור</div>
+    </div>
+  </div>
+  <div class="highlight" style="margin-top:30px;">
+    הלוגיקה הפשוטה: כשהשוק מפחד מהצפנה, כסף זורם למטבעות שמבטיחות פרטיות או פתרונות קוונטיים. סטארקנט היא הדוגמה הטהורה ביותר, הצבעה קהילתית ל-Layer 1 עמיד לקוונטים ביום אחד.
+  </div>
+  <div class="footer-note">מקורות: CryptoBubbles sector map, Finviro rotation, SignalTrack</div>
+</section>
+
+<!-- ==================== PAGE 6: LIQUIDATIONS ==================== -->
+<section class="slide">
+  <div class="brand">Blockwise</div>
+  <h2>הנזלות: הסערה מתחת לפני השטח</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>נזקות ב-24 שעות</h3>
+      <div class="value down">$696M - $2B</div>
+      <div class="note">תלוי במקור. חלק מהדיווחים כוללים גם נזקות ל-DeFi lending</div>
+    </div>
+    <div class="card">
+      <h3>פוזיציות לונג</h3>
+      <div class="value down">78%</div>
+      <div class="note">מתוך הנזקות הכוללות. לונגים נסגרו בכוח</div>
+    </div>
+    <div class="card">
+      <h3>שעה אחת</h3>
+      <div class="value down">$2.36B</div>
+      <div class="note">שיא נזקות בשעה אחת, לפי Bitcoin Magazine</div>
+    </div>
+    <div class="card">
+      <h3>חברות מושפעות</h3>
+      <div class="value down">הפסדים</div>
+      <div class="note">Strategy: 26.8 מיליארד דולר הפסד לא מ real על 852,500 BTC. מניותיה בשפל של 34 חודשים</div>
+    </div>
+  </div>
+  <div class="highlight" style="margin-top:30px;">
+    מה יכול לקרות מכאן: אחרי גל נזקות כזה, הריבית השלילית (funding) מתאפסת והשוק מתנקה ממינוף. זה יוצר בסיס יציב יותר אבל גם פחות דלק לעליות חדות. הנקודה לצפייה: אם המחיר יחזור מתחת ל-$40,833, הנזקות הבאות עלולות להיות אלימות עוד יותר כי יש מעט לונגים שנשארו.
+  </div>
+  <div class="footer-note">מקורות: Coinglass, Crypto Briefing, Bitcoin Magazine, PrimeXBT</div>
+</section>
+
+<!-- ==================== PAGE 7: WHAT TO WATCH ==================== -->
+<section class="slide">
+  <div class="brand">Blockwise</div>
+  <h2>מה לעקוב השבוע הקרוב</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>החלטת הפד</h3>
+      <div class="value">9 בדצמבר</div>
+      <div class="note">השוק מצפה להעלאת ריבית. זה יכול להיות הזרז הבא לתנודתיות</div>
+    </div>
+    <div class="card">
+      <h3>זרמי ETF</h3>
+      <div class="value down">-$1.8B</div>
+      <div class="note">חמישה ימי מסחר רצופים של יציאות. בלקרוק לבדה איבדה 1.54 מיליארד</div>
+    </div>
+    <div class="card">
+      <h3>רמות מפתח</h3>
+      <div class="value">$40,833 / $45,400</div>
+      <div class="note">רצפה טכנית מתחת, קיר מכירה ב-$45,400</div>
+    </div>
+    <div class="card">
+      <h3>התפתחויות קוונטיות</h3>
+      <div class="value">BIP-360</div>
+      <div class="note">ההצעה הרשמית להחלפת חתימות. עדיין בטיוטה, אין סכמה סופית</div>
+    </div>
+  </div>
+  <div class="highlight" style="margin-top:30px;">
+    שלוש שאלות שיפתחו את השיעור הבא: 1) האם הפד ישנה את הכיוון? 2) האם יציאות ה-ETF ייעצרו? 3) האם קהילת הביטקוין תצליח להסכים על סכמת חתימה קוונטית-עמידה לפני שמשהו יקרו?
+  </div>
+  <div class="footer-note">Blockwise | חומר לימודי | לא ייעוץ השקעות | נתונים ל-6 בדצמבר 2026</div>
+</section>
+
+</body>
+</html>
