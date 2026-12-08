@@ -24,7 +24,23 @@ button{font-family:inherit}
 .seg button{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer}
 .seg button.on{background:var(--acc);color:#04202e;border-color:var(--acc);font-weight:700}
 .seg small{display:block;font-size:11px;opacity:.75;font-weight:400}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dr{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 18px;font-size:13px}
+.dr .k{color:var(--mut);font-size:12px}
+.dr .v{margin-top:2px}
+.flag{margin-top:10px;font-size:13px;line-height:1.7;color:var(--warn);background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.35);border-radius:10px;padding:8px 10px}
+.tblwrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:10px}
+table.scan{width:100%;border-collapse:collapse;font-size:13px}
+table.scan th,table.scan td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.scan th{position:sticky;top:0;background:var(--card2);color:var(--mut);font-weight:600;cursor:pointer;user-select:none;z-index:1}
+table.scan th.sorted{color:var(--acc)}
+table.scan tbody tr{cursor:pointer}
+table.scan tbody tr:hover{background:var(--card2)}
+table.scan tbody tr.sel{background:rgba(79,195,247,.12);box-shadow:inset 3px 0 0 var(--acc)}
+table.scan td.num{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.hint{font-size:12px;color:var(--mut);margin:-4px 0 10px}
 .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .c .k{font-size:12px;color:var(--mut)}
 .c .v{font-size:26px;font-weight:700;margin-top:4px;direction:ltr;text-align:right}
@@ -63,8 +79,16 @@ footer{font-size:12px;color:var(--mut);line-height:1.8;margin-top:10px}
  <div class="msg" id="msg"></div>
 </div>
 
+<div class="panel" id="drPanel">
+ <h2>טווח התאריכים בחישוב</h2>
+ <div class="dr" id="drBody"></div>
+ <div id="drFlag"></div>
+</div>
+
 <div class="cards">
  <div class="c big"><div class="k">קורלציה נוכחית</div><div class="v" id="cCur">–</div><div class="d" id="cCurD"></div></div>
+ <div class="c"><div class="k">שינוי ב־<bdi>3</bdi> חודשים (Δ)</div><div class="v" id="cDelta">–</div><div class="d" id="cDeltaD"></div></div>
+ <div class="c"><div class="k" id="kBeta">ביטא (β) של A מול B</div><div class="v" id="cBeta">–</div><div class="d" id="cBetaD"></div></div>
  <div class="c"><div class="k">עוצמה</div><div class="v" id="cStr" style="direction:rtl;font-size:20px">–</div><div class="d" id="cStrD"></div></div>
  <div class="c"><div class="k">ממוצע בטווח</div><div class="v" id="cAvg">–</div><div class="d" id="cAvgD"></div></div>
  <div class="c"><div class="k">מינימום</div><div class="v" id="cMin">–</div><div class="d" id="cMinD"></div></div>
@@ -75,17 +99,30 @@ footer{font-size:12px;color:var(--mut);line-height:1.8;margin-top:10px}
  <h2 id="t1">קורלציה מתגלגלת</h2>
  <div class="chartbox"><canvas id="ch1"></canvas></div>
  <div class="legend">
-  <span><i style="background:rgba(61,220,151,.38)"></i>חיובית חזקה ‎≥ 0.7</span>
-  <span><i style="background:rgba(61,220,151,.16)"></i>חיובית בינונית 0.3–0.7</span>
-  <span><i style="background:rgba(139,152,173,.14)"></i>חלשה ‎|r| < 0.3</span>
+  <span><i style="background:rgba(61,220,151,.38)"></i>חיובית חזקה <bdi>‎≥ 0.7</bdi></span>
+  <span><i style="background:rgba(61,220,151,.16)"></i>חיובית בינונית <bdi>0.3–0.7</bdi></span>
+  <span><i style="background:rgba(139,152,173,.14)"></i>חלשה <bdi>‎|r| < 0.3</bdi></span>
   <span><i style="background:rgba(255,107,107,.16)"></i>שלילית בינונית</span>
-  <span><i style="background:rgba(255,107,107,.38)"></i>שלילית חזקה ‎≤ −0.7</span>
+  <span><i style="background:rgba(255,107,107,.38)"></i>שלילית חזקה <bdi>‎≤ −0.7</bdi></span>
  </div>
 </div>
 
 <div class="panel">
- <h2 id="t2">מחירים מנורמלים (תחילת הטווח = 100)</h2>
+ <h2 id="t2">מחירים מנורמלים (תחילת הטווח = <bdi>100</bdi>)</h2>
  <div class="chartbox small"><canvas id="ch2"></canvas></div>
+</div>
+
+<div class="panel">
+ <h2 id="t3">ביטא מתגלגלת</h2>
+ <div class="chartbox small"><canvas id="ch3"></canvas></div>
+</div>
+
+<div class="panel">
+ <h2 id="tScan">סורק שינויי משטר: כל <bdi>91</bdi> הזוגות</h2>
+ <div class="hint">Δ = הקורלציה המתגלגלת היום פחות הקורלציה המתגלגלת <bdi>63</bdi> ימי מסחר משותפים קודם לכן (כ־<bdi>3</bdi> חודשים), בחלון שנבחר. לחיצה על כותרת ממיינת, לחיצה על שורה בוחרת את הזוג.</div>
+ <div class="tblwrap"><table class="scan" id="scan"><thead><tr>
+  <th data-k="i">#</th><th data-k="pair">זוג</th><th data-k="cur">r נוכחי</th><th data-k="prev">r לפני <bdi>3</bdi> חודשים</th><th data-k="abs" class="sorted">Δ ▼</th>
+ </tr></thead><tbody id="scanBody"></tbody></table></div>
 </div>
 
 <div class="panel">
@@ -94,9 +131,12 @@ footer{font-size:12px;color:var(--mut);line-height:1.8;margin-top:10px}
   <ol>
    <li>מוצאים את ימי המסחר שבהם יש סגירה לשני הנכסים (חיתוך תאריכים). סופי שבוע וחגים של נכס אחד לא נכנסים.</li>
    <li>תשואה יומית לוגריתמית: ln(P<sub>t</sub> / P<sub>t−1</sub>) בין שתי סגירות משותפות עוקבות.</li>
-   <li>קורלציית פירסון על N התשואות האחרונות, כולל היום הנוכחי. N = 5 / 21 / 63 / 252 / 1260 ימי מסחר, בערך שבוע / חודש / רבעון / שנה / 5 שנים.</li>
-   <li>הקורלציה מחושבת על כל ההיסטוריה (מ־2020), ורק התצוגה נחתכת לפי טווח התצוגה, כך שלנקודה הראשונה בגרף יש חלון מלא.</li>
-   <li>הנתונים מתחילים ב־2020, ולכן חלון של 5 שנים (1260 ימי מסחר) נותן ערך ראשון רק בערך בתחילת 2025 (לזוגות עם ת״א-35 מאוחר יותר). אם לשני הנכסים יש פחות מ־1261 ימי מסחר משותפים, אין אף נקודה והודעה מופיעה במקום הגרף.</li>
+   <li>קורלציית פירסון על N התשואות האחרונות, כולל היום הנוכחי. N = <bdi>5</bdi> / <bdi>21</bdi> / <bdi>63</bdi> / <bdi>252</bdi> / <bdi>1260</bdi> ימי מסחר, בערך שבוע / חודש / רבעון / שנה / <bdi>5</bdi> שנים.</li>
+   <li>הקורלציה מחושבת על כל ההיסטוריה (מ־<bdi>2020</bdi>), ורק התצוגה נחתכת לפי טווח התצוגה, כך שלנקודה הראשונה בגרף יש חלון מלא.</li>
+   <li><b>שינוי ב־<bdi>3</bdi> חודשים (Δ):</b> הקורלציה המתגלגלת ביום האחרון פחות הקורלציה המתגלגלת <bdi>63</bdi> ימי מסחר משותפים לפניו, באותו חלון N. אם אין ערך <bdi>63</bdi> ימים אחורה, מוצג "–".</li>
+   <li><b>ביטא (β) של A מול B:</b> ‎cov(rA, rB) / var(rB)‎ על התשואות הלוגריתמיות היומיות של <bdi>N</bdi> ימי המסחר המשותפים האחרונים. β = <bdi>0.8</bdi> פירושו שתזוזה של <bdi>1%</bdi> ב־B משויכת לתזוזה של <bdi>0.8%</bdi> ב־A. החלפת A ו־B הופכת את הכיוון: ביטא של B מול A היא cov/var(rA).</li>
+   <li><b>טווח התאריכים:</b> "ימים משותפים" הם התאריכים שיש בהם סגירה לשני הנכסים. הערך הראשון של החלון מופיע אחרי N תשואות. "החלון הנוכחי" הוא N התשואות האחרונות, מהסגירה שלפני הראשונה שבהן ועד הסגירה האחרונה. "ימים שנפלו בחיתוך" נספרים בטווח שבין היום המשותף הראשון לאחרון: ימים שיש לנכס אחד ואין לשני.</li>
+   <li>הנתונים מתחילים ב־<bdi>2020</bdi>, ולכן חלון של <bdi>5</bdi> שנים (<bdi>1260</bdi> ימי מסחר) נותן ערך ראשון רק בערך בתחילת <bdi>2025</bdi> (לזוגות עם ת״א-35 מאוחר יותר). אם לשני הנכסים יש פחות מ־<bdi>1261</bdi> ימי מסחר משותפים, אין אף נקודה והודעה מופיעה במקום הגרף.</li>
   </ol>
   <p>לבדיקה עצמאית אפשר להוריד את הסדרה המוצגת כ־CSV (תאריך, שתי הסגירות, תשואה לוגריתמית, קורלציה).</p>
   <button class="dl" id="dl">הורד CSV של הסדרה המוצגת</button>
@@ -145,13 +185,30 @@ function pearson(x,y,s,e){ // inclusive s..e
   for(let k=s;k<=e;k++){const a=x[k]-mx,b=y[k]-my;sxy+=a*b;sxx+=a*a;syy+=b*b}
   return sxy/Math.sqrt(sxx*syy);
 }
+const LAG=63; // 3 months in common trading days
+function betaOf(x,y,s,e){ // beta of x (A) vs y (B) = cov(x,y)/var(y), inclusive s..e
+  const n=e-s+1;let mx=0,my=0;
+  for(let k=s;k<=e;k++){mx+=x[k];my+=y[k]}
+  mx/=n;my/=n;let sxy=0,syy=0;
+  for(let k=s;k<=e;k++){sxy+=(x[k]-mx)*(y[k]-my);syy+=(y[k]-my)*(y[k]-my)}
+  return sxy/syy;
+}
+// stats for one pair at window N: current r, r LAG common days earlier, delta, beta
+function pairStats(ta,tb,N){
+  const R=compute(ta,tb,N),L=R.d.length-1;
+  if(R.d.length<N+1)return {ok:false,reason:`אין מספיק ימים משותפים לחלון (${R.d.length} מתוך ${N+1})`,R};
+  const cur=R.corr[L],j=L-LAG;
+  let prev=null,delta=null,reason="";
+  if(j>=0&&R.corr[j]!=null){prev=R.corr[j];delta=cur-prev}else reason=`אין ערך קורלציה ${LAG} ימי מסחר משותפים אחורה בחלון הזה`;
+  return {ok:true,R,L,cur,prev,delta,prevDate:prev!=null?R.d[j]:null,beta:R.beta[L],reason};
+}
 function compute(ta,tb,N){
   const {d,pa,pb}=align(ta,tb);
   const ra=[null],rb=[null];
   for(let i=1;i<d.length;i++){ra.push(Math.log(pa[i]/pa[i-1]));rb.push(Math.log(pb[i]/pb[i-1]))}
-  const corr=new Array(d.length).fill(null);
-  for(let i=N;i<d.length;i++)corr[i]=pearson(ra,rb,i-N+1,i); // returns idx i-N+1..i (idx 0 has no return)
-  return {d,pa,pb,ra,rb,corr};
+  const corr=new Array(d.length).fill(null),beta=new Array(d.length).fill(null);
+  for(let i=N;i<d.length;i++){corr[i]=pearson(ra,rb,i-N+1,i);beta[i]=betaOf(ra,rb,i-N+1,i)} // returns idx i-N+1..i (idx 0 has no return)
+  return {d,pa,pb,ra,rb,corr,beta};
 }
 function strength(r){
   const a=Math.abs(r),sg=r>=0?"חיובית":"שלילית";
@@ -161,10 +218,15 @@ function strength(r){
 }
 const fmt=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(3);
 const fmtDate=s=>s.slice(8)+"."+s.slice(5,7)+"."+s.slice(0,4);
+const B=x=>`<bdi>${x}</bdi>`;
+const BD=s=>B(fmtDate(s));
+const NB=t=>`<bdi dir="ltr">${esc(t).replace(/ /g,"&nbsp;")}</bdi>`;
+const RNG_=(a,b)=>`<span dir="ltr">${BD(a)} – ${BD(b)}</span>`;
+const esc=s=>String(s).replace(/&/g,"&").replace(/</g,"<");
 function fmtPrice(v){return v>=1000?v.toLocaleString("en-US",{maximumFractionDigits:2}):v.toFixed(v<20?3:2)}
 function cutDate(last,m){if(m==null)return "0000";const d=new Date(last+"T00:00:00Z");d.setUTCMonth(d.getUTCMonth()-m);return d.toISOString().slice(0,10)}
 
-let ch1,ch2,view=null;
+let ch1,ch2,ch3,view=null;
 const bandPlugin={id:"bands",beforeDatasetsDraw(c){
   const {ctx,chartArea:a,scales:{y}}=c;if(!a)return;
   const bands=[[0.7,1,"rgba(61,220,151,.20)"],[0.3,0.7,"rgba(61,220,151,.08)"],[-0.3,0.3,"rgba(139,152,173,.07)"],[-0.7,-0.3,"rgba(255,107,107,.08)"],[-1,-0.7,"rgba(255,107,107,.20)"]];
@@ -177,21 +239,113 @@ const bandPlugin={id:"bands",beforeDatasetsDraw(c){
   ctx.restore();
 }};
 
+
+const fmtB=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(2);
+function deltaColor(x){const a=Math.abs(x);if(a<0.10)return "var(--mut)";const strong=a>=0.30;return x>0?(strong?"#3ddc97":"rgba(61,220,151,.7)"):(strong?"#ff6b6b":"rgba(255,107,107,.75)")}
+const DOW=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+function dowOf(s){return new Date(s+"T00:00:00Z").getUTCDay()}
+
+// ---------- date-range indicator ----------
+function renderDateRange(a,b,w,R){
+  const d=R.d,L=d.length-1,wl=WINS.find(x=>x.n===w);
+  const body=$("drBody"),flag=$("drFlag");
+  if(!d.length){body.innerHTML="אין ימי מסחר משותפים";flag.innerHTML="";return}
+  const firstVal=d.find((x,i)=>R.corr[i]!=null);
+  const items=[];
+  items.push(["ימים משותפים לשני הנכסים",B(d.length.toLocaleString("en-US"))]);
+  items.push(["טווח משותף (ראשון – אחרון)",RNG_(d[0],d[L])]);
+  items.push([`ערך ראשון של חלון ${wl.t} (${wl.s})`,firstVal?BD(firstVal):"–"]);
+  if(d.length>=w+1){
+    const ws=d[L-w]; // close before the first return in the current window
+    items.push([`החלון הנוכחי (${B(w)} תשואות)`,RNG_(ws,d[L])]);
+  }else items.push(["החלון הנוכחי","–"]);
+  // dropped days vs each asset's own history, within [first common, last common]
+  const span=t=>DATA[t].dates.filter(x=>x>=d[0]&&x<=d[L]);
+  const cs=new Set(d);
+  const dropA=span(a).filter(x=>!cs.has(x)),dropB=span(b).filter(x=>!cs.has(x));
+  const brk=arr=>{const m={};arr.forEach(x=>{const k=DOW[dowOf(x)];m[k]=(m[k]||0)+1});return Object.entries(m).sort((p,q)=>q[1]-p[1]).map(([k,v])=>`יום ${k} ${B(v)}`).join(", ")};
+  items.push([`ימים של ${esc(name(a))} שנפלו בחיתוך`,B(dropA.length)+(dropA.length?` <span style="color:var(--mut)">(${brk(dropA)})</span>`:"")]);
+  items.push([`ימים של ${esc(name(b))} שנפלו בחיתוך`,B(dropB.length)+(dropB.length?` <span style="color:var(--mut)">(${brk(dropB)})</span>`:"")]);
+  body.innerHTML=items.map(([k,v])=>`<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  // flags
+  const fl=[];
+  const tot=dropA.length+dropB.length;
+  if(tot>=0.05*d.length){
+    fl.push(`פערים בולטים: החיתוך הוריד ${B(dropA.length)} ימים של ${esc(name(a))} ו־${B(dropB.length)} ימים של ${esc(name(b))}.`);
+  }
+  if(a==="TA35.TA"||b==="TA35.TA"){
+    fl.push(`ת״א-35: עד סוף <bdi>2025</bdi> הבורסה בתל אביב נסחרה בימים ראשון עד חמישי, אבל בנתוני Yahoo אין מפגשי יום ראשון בתקופה הזו (וגם לא ימי שישי). לכן תשואת יום שני כוללת את תנועת יום ראשון, והקורלציות של ת״א-35 לפני <bdi>2026</bdi> פחות מדויקות.`);
+  }
+  flag.innerHTML=fl.length?`<div class="flag">${fl.join("<br>")}</div>`:"";
+}
+
+// ---------- regime-shift scanner ----------
+const scanSort={k:"abs",dir:-1};
+function scanRows(N){
+  const rows=[];
+  for(let i=0;i<ORDER.length;i++)for(let j=i+1;j<ORDER.length;j++){
+    const a=ORDER[i],b=ORDER[j],P=pairStats(a,b,N);
+    rows.push({a,b,ok:P.ok,cur:P.ok?P.cur:null,prev:P.ok?P.prev:null,delta:P.ok?P.delta:null,reason:P.reason||""});
+  }
+  return rows;
+}
+function renderScan(){
+  const N=st.w,wl=WINS.find(x=>x.n===N);
+  $("tScan").innerHTML=`סורק שינויי משטר: כל ${B(91)} הזוגות · חלון ${wl.t} (${wl.s})`;
+  const rows=scanRows(N);
+  const val=(r,k)=>k==="pair"?null:k==="abs"?(r.delta==null?null:Math.abs(r.delta)):r[k];
+  rows.sort((x,y)=>{
+    if(scanSort.k==="pair"){const c=(name(x.a)+name(x.b)).localeCompare(name(y.a)+name(y.b),"he");return c*scanSort.dir}
+    const vx=val(x,scanSort.k),vy=val(y,scanSort.k);
+    if(vx==null&&vy==null)return 0;if(vx==null)return 1;if(vy==null)return -1;
+    return (vx-vy)*scanSort.dir;
+  });
+  const cell=(v,col)=>v==null?`<td class="num" title="">–</td>`:`<td class="num" ${col?`style="color:${col}"`:""}>${B(fmt(v))}</td>`;
+  $("scanBody").innerHTML=rows.map((r,i)=>{
+    const sel=(r.a===st.a&&r.b===st.b)||(r.a===st.b&&r.b===st.a);
+    const why=r.reason?` title="${esc(r.reason)}"`:"";
+    const dash=r.delta==null?`<td class="num"${why}>–</td>`:`<td class="num" style="color:${deltaColor(r.delta)};font-weight:${Math.abs(r.delta)>=0.3?700:400}">${B(fmt(r.delta))}</td>`;
+    return `<tr data-a="${r.a}" data-b="${r.b}" class="${sel?"sel":""}"><td>${B(i+1)}</td><td>${esc(name(r.a))} / ${esc(name(r.b))}</td>`+
+      (r.cur==null?`<td class="num"${why}>–</td>`:cell(r.cur))+
+      (r.prev==null?`<td class="num"${why}>–</td>`:cell(r.prev))+dash+`</tr>`;
+  }).join("");
+  document.querySelectorAll("#scan th").forEach(th=>{
+    const k=th.dataset.k;const base=th.dataset.base||(th.dataset.base=th.innerHTML.replace(/\s*[▲▼]$/,""));
+    th.innerHTML=base+(scanSort.k===k?(scanSort.dir<0?" ▼":" ▲"):"");
+    th.classList.toggle("sorted",scanSort.k===k);
+  });
+}
+
+// ---------- rolling beta chart ----------
+function renderBetaChart(lab,idx,R,a,b,wl){
+  const bv=idx.map(i=>R.beta[i]);
+  $("t3").textContent=`ביטא מתגלגלת של ${name(a)} מול ${name(b)} · חלון ${wl.t} (${wl.s})`;
+  const ds={label:"β",data:bv,borderColor:"#f5c451",borderWidth:1.6,pointRadius:0,pointHoverRadius:4,tension:0.2};
+  const zero={id:"zero3",beforeDatasetsDraw(c){const {ctx,chartArea:ar,scales:{y}}=c;if(!ar)return;const p=y.getPixelForValue(0);if(p<ar.top||p>ar.bottom)return;ctx.save();ctx.strokeStyle="rgba(230,235,242,.6)";ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(ar.left,p);ctx.lineTo(ar.right,p);ctx.stroke();ctx.restore()}};
+  const x=ch1?ch1.options.scales.x:undefined;
+  const opts={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},
+    scales:{y:{ticks:{color:"#8b98ad"},grid:{color:"rgba(36,48,68,.6)"}},x:{ticks:{color:"#8b98ad",maxTicksLimit:(innerWidth<600?5:8),maxRotation:0,callback:function(v){return fmtDate(this.getLabelForValue(v)).slice(0,5)+"."+this.getLabelForValue(v).slice(2,4)}},grid:{display:false}}},
+    plugins:{legend:{display:false},tooltip:{rtl:true,textDirection:"rtl",backgroundColor:"#0b0f17",borderColor:"#243044",borderWidth:1,
+      callbacks:{title:it=>fmtDate(it[0].label),label:c=>"β: "+fmtB(c.parsed.y)}}}};
+  if(ch3){ch3.data.labels=lab;ch3.data.datasets=[ds];ch3.options=opts;ch3.update()}
+  else ch3=new Chart($("ch3"),{type:"line",data:{labels:lab,datasets:[ds]},options:opts,plugins:[zero]});
+}
+
 function clearAll(){
-  for(const id of ["cCur","cStr","cAvg","cMin","cMax"]){$(id).textContent="–";$(id).style.color=""}
-  for(const id of ["cCurD","cStrD","cAvgD","cMinD","cMaxD"])$(id).textContent="";
-  for(const c of [ch1,ch2])if(c){c.data.labels=[];c.data.datasets.forEach(d=>d.data=[]);if(c===ch2)c.data.datasets=[];c.update()}
-  $("t1").textContent="קורלציה מתגלגלת";$("t2").textContent="מחירים מנורמלים (תחילת הטווח = 100)";
+  for(const id of ["cCur","cStr","cAvg","cMin","cMax","cDelta","cBeta"]){$(id).textContent="–";$(id).style.color=""}
+  for(const id of ["cCurD","cStrD","cAvgD","cMinD","cMaxD","cDeltaD","cBetaD"])$(id).textContent="";
+  for(const c of [ch1,ch2,ch3])if(c){c.data.labels=[];c.data.datasets.forEach(d=>d.data=[]);if(c!==ch1)c.data.datasets=[];c.update()}
+  $("t1").textContent="קורלציה מתגלגלת";$("t2").innerHTML="מחירים מנורמלים (תחילת הטווח = "+B(100)+")";
 }
 function render(){
   const {a,b,w}=st;
   $("msg").textContent="";
-  if(a===b){$("msg").textContent="בחר שני נכסים שונים. קורלציה של נכס עם עצמו תמיד 1.";return}
+  if(a===b){$("msg").innerHTML="בחר שני נכסים שונים. קורלציה של נכס עם עצמו תמיד "+B(1)+".";clearAll();$("drBody").innerHTML="";$("drFlag").innerHTML="";renderScan();return}
   const R=compute(a,b,w);
   if(R.d.length<w+1){
     const wl0=WINS.find(x=>x.n===w);
-    $("msg").textContent=`אין מספיק נתונים לחלון ${wl0.t} (${wl0.s}). ל־${name(a)} ו־${name(b)} יש ${R.d.length} ימי מסחר משותפים${R.d.length?" (מ־"+fmtDate(R.d[0])+")":""}, ונדרשים לפחות ${w+1}. בחר חלון קצר יותר.`;
-    clearAll();return}
+    $("msg").innerHTML=`אין מספיק נתונים לחלון ${wl0.t} (${wl0.s}). ל־${esc(name(a))} ו־${esc(name(b))} יש ${B(R.d.length)} ימי מסחר משותפים${R.d.length?" (מ־"+BD(R.d[0])+")":""}, ונדרשים לפחות ${B(w+1)}. בחר חלון קצר יותר.`;
+    clearAll();renderDateRange(a,b,w,R);renderScan();return}
   const last=R.d[R.d.length-1];
   const cut=cutDate(last,RNG.find(x=>x.k===st.r).m);
   let s=R.d.findIndex((x,i)=>x>=cut&&R.corr[i]!=null);
@@ -202,18 +356,33 @@ function render(){
   const firstAvail=R.d.find((x,i)=>R.corr[i]!=null);
   const wl1=WINS.find(x=>x.n===w);
   const rangeStart=st.r==="ALL"?R.d[0]:cut;
-  if(firstCommon>rangeStart)$("msg").textContent=`הערך הראשון של חלון ${wl1.t} (${wl1.s}) זמין רק מ־${fmtDate(firstAvail)}, כי הנתונים מתחילים ב־${fmtDate(R.d[0])} ונדרשים ${w} תשואות יומיות לפני כן${R.d[s]!==firstAvail?" הגרף מציג מ־"+fmtDate(R.d[s])+".":""}`;
+  if(firstCommon>rangeStart)$("msg").innerHTML=`הערך הראשון של חלון ${wl1.t} (${wl1.s}) זמין רק מ־${BD(firstAvail)}, כי הנתונים מתחילים ב־${BD(R.d[0])} ונדרשים ${B(w)} תשואות יומיות לפני כן${R.d[s]!==firstAvail?" הגרף מציג מ־"+BD(R.d[s])+".":""}`;
   view={R,idx,a,b,w};
   // cards
   const cur=cv[cv.length-1],avg=cv.reduce((x,y)=>x+y,0)/cv.length;
   let mi=0,ma=0;cv.forEach((v,i)=>{if(v<cv[mi])mi=i;if(v>cv[ma])ma=i});
   const wl=WINS.find(x=>x.n===w);
-  $("cCur").textContent=fmt(cur);$("cCur").style.color=strength(cur).c;
-  $("cCurD").textContent=fmtDate(lab[lab.length-1])+" · חלון "+wl.t+" ("+wl.s+")";
+  $("cCur").innerHTML=B(fmt(cur));$("cCur").style.color=strength(cur).c;
+  $("cCurD").innerHTML=BD(lab[lab.length-1])+" · חלון "+wl.t+" ("+wl.s+")";
   const S=strength(cur);$("cStr").textContent=S.t;$("cStr").style.color=S.c;$("cStrD").textContent="ממוצע בטווח: "+strength(avg).t;
-  $("cAvg").textContent=fmt(avg);$("cAvgD").textContent=cv.length+" ימי מסחר בטווח";
-  $("cMin").textContent=fmt(cv[mi]);$("cMinD").textContent=fmtDate(lab[mi]);
-  $("cMax").textContent=fmt(cv[ma]);$("cMaxD").textContent=fmtDate(lab[ma]);
+  $("cAvg").innerHTML=B(fmt(avg));$("cAvgD").innerHTML=B(cv.length)+" ימי מסחר בטווח";
+  $("cMin").innerHTML=B(fmt(cv[mi]));$("cMinD").innerHTML=BD(lab[mi]);
+  $("cMax").innerHTML=B(fmt(cv[ma]));$("cMaxD").innerHTML=BD(lab[ma]);
+  // delta + beta
+  const PS=pairStats(a,b,w);
+  if(PS.delta!=null){
+    $("cDelta").innerHTML=B(fmt(PS.delta));$("cDelta").style.color=deltaColor(PS.delta);
+    $("cDeltaD").innerHTML=`לפני <bdi>3</bdi> חודשים: ${B(fmt(PS.prev))}<br>(${BD(PS.prevDate)})`;
+    $("cDelta").title="";
+  }else{$("cDelta").textContent="–";$("cDelta").style.color="";$("cDeltaD").textContent=PS.reason;$("cDelta").title=PS.reason}
+  const bt=PS.beta;
+  $("cBeta").innerHTML=B(fmtB(bt));$("cBeta").style.color="";
+  $("kBeta").innerHTML=`ביטא (β): ${NB(name(a))} מול ${NB(name(b))}`;
+  $("cBetaD").innerHTML=`<bdi>1%</bdi> ב־${NB(name(b))} ≈ ${B(fmtB(bt)+"%")} ב־${NB(name(a))}`;
+  $("cBetaD").title=`תזוזה של 1% ב־${name(b)} משויכת לתזוזה של ${fmtB(bt)}% ב־${name(a)}`;
+  renderDateRange(a,b,w,R);
+  renderScan();
+  renderBetaChart(lab,idx,R,a,b,wl);
   $("t1").textContent="קורלציה מתגלגלת: "+name(a)+" מול "+name(b)+" · חלון "+wl.t+" ("+wl.s+")";
   // chart 1
   const n=lab.length,pr=n>600?0.8:n>300?1.4:n>120?2.2:3.2;
@@ -248,18 +417,21 @@ function initUI(){
   const seg=(id,items,key,lab)=>{const el=$(id);el.innerHTML="";items.forEach(it=>{const bt=document.createElement("button");bt.innerHTML=lab(it);
     bt.onclick=()=>{st[key]=it.n??it.k;[...el.children].forEach(c=>c.classList.remove("on"));bt.classList.add("on");render()};
     if((it.n??it.k)===st[key])bt.classList.add("on");el.appendChild(bt)})};
-  seg("winSeg",WINS,"w",x=>`${x.t}<small>${x.s}</small>`);
-  seg("rngSeg",RNG,"r",x=>x.t);
+  const bdTxt=t=>t.replace(/(?<![-\w])(\d[\d,.]*(?:[.\-]\d+)*)(?![\w-])/g,"<bdi>$1</bdi>");
+  seg("winSeg",WINS,"w",x=>`${bdTxt(x.t)}<small>${bdTxt(x.s)}</small>`);
+  seg("rngSeg",RNG,"r",x=>bdTxt(x.t));
+  $("scanBody").onclick=e=>{const tr=e.target.closest("tr");if(!tr)return;st.a=tr.dataset.a;st.b=tr.dataset.b;$("selA").value=st.a;$("selB").value=st.b;render();window.scrollTo({top:0,behavior:"smooth"})};
+  document.querySelectorAll("#scan th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(scanSort.k===k)scanSort.dir*=-1;else{scanSort.k=k;scanSort.dir=k==="pair"?1:-1}renderScan()});
   $("dl").onclick=()=>{if(!view)return;const {R,idx,a,b,w}=view;
     let c="date,close_"+a+",close_"+b+",logret_A,logret_B,corr_"+w+"d\n";
     idx.forEach(i=>{c+=[R.d[i],R.pa[i],R.pb[i],R.ra[i],R.rb[i],R.corr[i]].join(",")+"\n"});
     const u=URL.createObjectURL(new Blob([c],{type:"text/csv"}));const l=document.createElement("a");l.href=u;l.download=`corr_${a}_${b}_${w}d.csv`;l.click()};
-  $("foot").innerHTML=`מקור הנתונים: Yahoo Finance (דרך yfinance), סגירות יומיות, ${META.start} עד ${META.last}. נתוני היום הנוכחי שטרם הסתיימו לא נכללים.<br>
-  שיטה: תשואות לוגריתמיות יומיות על ימי מסחר משותפים בלבד, קורלציית פירסון מתגלגלת. חלון 5 / 21 / 63 / 252 / 1260 ימי מסחר.<br>
-  הערות נתונים: ${META.notes.join(" · ")}`;
+  $("foot").innerHTML=`מקור הנתונים: Yahoo Finance (דרך yfinance), סגירות יומיות, ${BD(META.start)} עד ${BD(META.last)}. נתוני היום הנוכחי שטרם הסתיימו לא נכללים.<br>
+  שיטה: תשואות לוגריתמיות יומיות על ימי מסחר משותפים בלבד, קורלציית פירסון מתגלגלת. חלון <bdi>5</bdi> / <bdi>21</bdi> / <bdi>63</bdi> / <bdi>252</bdi> / <bdi>1260</bdi> ימי מסחר.<br>
+  הערות נתונים: ${META.notes.map(bdTxt).join(" · ")}`;
 }
 initUI();render();
-window.__dash={compute,st,get view(){return view}};
+window.__dash={compute,st,pairStats,scanRows,renderDateRange,get view(){return view}};
 </script>
 </body>
 </html>
