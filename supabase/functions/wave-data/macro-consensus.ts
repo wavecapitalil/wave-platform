@@ -104,16 +104,19 @@ function matches(record: Row, series: Row, period: string, release: string, now:
 export function applyConsensus(catalogue: Row, now = Date.now(), records = currentRecords()) {
   const series = (catalogue.series || []).map((item: Row) => {
     const releases = (item.releases || []).map((release: Row) => ({...release, consensus: release.consensus || records.map((record: Row) => matches(record, item, release.period, release.released_at, now) ? consensusOf(record) : null).find(Boolean) || null}));
-    const seen = new Set([
-      ...releases.map((release: Row) => `${release.period}|${release.released_at}`),
-      ...(item.calendar || []).map((release: Row) => `${release.period}|${release.scheduled_at}`),
+    const periods = new Set([
+      ...releases.map((release: Row) => release.period),
+      ...(item.calendar || []).map((release: Row) => release.period),
     ]);
     const calendar = (item.calendar || []).map((release: Row) => ({...release, consensus: release.consensus || records.map((record: Row) => matches(record, item, release.period, release.scheduled_at, now) ? consensusOf(record) : null).find(Boolean) || null}));
-    for (const record of records) {
-      const key = `${record.period}|${record.release_time}`;
-      if (record.series !== item.id || seen.has(key) || !matches(record, item, record.period, record.release_time, now)) continue;
-      seen.add(key);
-      calendar.push({id: `${item.id}:biquote:${record.period}:${record.release_time}`, period: record.period, scheduled_at: record.release_time, source: record.source, verified_at: record.captured_at, time_zone: "America/New_York", consensus: consensusOf(record), actual: null});
+    // Extra prints are listed only for indicators that have no official release or calendar row.
+    // Adding another vintage beside an official row crowds the comparison axis.
+    if (!releases.length && !(item.calendar || []).length) {
+      for (const record of records) {
+        if (record.series !== item.id || periods.has(record.period) || !matches(record, item, record.period, record.release_time, now)) continue;
+        periods.add(record.period);
+        calendar.push({id: `${item.id}:biquote:${record.period}:${record.release_time}`, period: record.period, scheduled_at: record.release_time, source: record.source, verified_at: record.captured_at, time_zone: "America/New_York", consensus: consensusOf(record), actual: null});
+      }
     }
     calendar.sort((a: Row, b: Row) => String(a.scheduled_at).localeCompare(String(b.scheduled_at)));
     return {...item, releases, calendar};
