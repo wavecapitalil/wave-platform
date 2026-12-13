@@ -21,6 +21,9 @@ jobs:
       - name: Install API dependencies
         run: pip install -r services/api/requirements.txt
 
+      - name: PCR source contract
+        run: python scripts/pcr_source_test.py
+
       - name: Start WAVE API
         run: |
           mkdir -p services/api/data/briefs

@@ -285,7 +285,7 @@ function pcrRenderGauge(d){
   if(d.ma20) html += '<div style="background:#0a0f1a;border:1px solid #1e293b;border-radius:6px;padding:8px 14px"><div style="font-size:18px;font-weight:600;color:#e2e8f0">'+d.ma20+'</div><div style="font-size:10px;color:#475569;margin-top:2px">20-DAY AVG</div></div>';
   html += '</div>';
   html += '<div style="font-size:11px;color:#475569">Put vol: <b style="color:#94a3b8">'+(d.put_vol||0).toLocaleString()+'</b> &nbsp;·&nbsp; Call vol: <b style="color:#94a3b8">'+(d.call_vol||0).toLocaleString()+'</b></div>';
-  html += '<div data-wave-source="Put/Call — sources" style="font-size:10px;color:#334155;margin-top:4px">Source: CBOE SPX options chain · as of '+d.date+'</div>';
+  html += '<div data-wave-source="Put/Call — sources" style="font-size:10px;color:#334155;margin-top:4px">Source: CBOE delayed SPY options · cdn-api.cboe.com'+(d.stale?' · last cached '+d.as_of:' · as of '+d.date)+'</div>';
   html += '</div>';
   html += '</div>';
 
@@ -374,14 +374,16 @@ function pcrRenderExplainer(v){
        : 'Very high put activity. Fear is elevated. Historically, extreme PCR readings have preceded short-term bounces — though timing is imprecise.'},
   ];
   var host=document.getElementById('pcrExplainer'); if(host) host.innerHTML='';
-  if(window.WaveDataLog)WaveDataLog.record('put-call:explainer',{section:'Macro · Put/Call',metric:'SPY put/call ratio',source:'CBOE SPX options chain',notes:bullets.map(function(b){return b.title+' — '+b.text;}).join('\n'),skipSources:true});
+  if(window.WaveDataLog)WaveDataLog.record('put-call:explainer',{section:'Macro · Put/Call',metric:'SPY put/call ratio',source:'CBOE delayed SPY options · cdn-api.cboe.com',notes:bullets.map(function(b){return b.title+' — '+b.text;}).join('\n')+'\nThe ratio is SPY put volume divided by SPY call volume. cdn.cboe.com now redirects that chain to cdn-api.cboe.com, which returns HTTP 403 to automated clients. The route answers 503 upstream_unavailable and keeps the last cached session when one exists. The equity/index/total CSV files on cdn.cboe.com stop on 2019-10-04 and are not used.',links:[{title:'CBOE delayed SPY options',url:'https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json'}],skipSources:true});
 }
 
 function loadPcrSection(){
   fetch(API + '/api/pcr')
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      if(d.error){ document.getElementById('pcrContent').innerHTML = '<div style="color:#ef4444;font-size:12px">PCR data unavailable: '+d.error+'</div>'; return; }
+    .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, status:r.status, body:d}; }); })
+    .then(function(res){
+      var d=res.body||{};
+      if(window.WaveDataLog)WaveDataLog.record('put-call:pull',{section:'Macro · Put/Call',metric:'SPY put/call ratio',source:'CBOE delayed SPY options · cdn-api.cboe.com',pulledAt:d.as_of||d.date||'',notes:(d.status==='upstream_unavailable'?'Upstream unavailable (HTTP '+(d.upstream_status||res.status)+'). ':'')+'Put volume / call volume on the SPY chain. Cached sessions stay in the response when CBOE blocks the live chain.',links:[{title:'CBOE delayed SPY options',url:d.source||'https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json'}],skipSources:true});
+      if(!res.ok || (d.status==='upstream_unavailable' && d.pcr==null)){ document.getElementById('pcrContent').innerHTML = '<div style="color:#ef4444;font-size:12px">PCR data unavailable: '+(d.error||('HTTP '+res.status))+'</div>'; return; }
       pcrRenderGauge(d);
       pcrRenderChart(d.history);
       pcrRenderExplainer(d.pcr);

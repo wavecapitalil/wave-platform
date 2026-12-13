@@ -94,14 +94,22 @@ def collect_market() -> dict:
     }
 
 
-def _fetch_pcr() -> float:
-    url = "https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json"
-    r = requests.get(url, headers={"User-Agent":"Mozilla/5.0"}, timeout=20)
-    r.raise_for_status()
-    options = r.json()["data"]["options"]
+def _fetch_pcr() -> float | None:
+    # Same CBOE delayed SPY chain as /api/pcr. A Cloudflare 403 must not fail the whole risk snapshot.
+    url = "https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json"
+    try:
+        r = requests.get(url, headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"}, timeout=20)
+    except requests.RequestException:
+        return None
+    if r.status_code != 200 or "json" not in (r.headers.get("content-type") or "").lower():
+        return None
+    try:
+        options = r.json()["data"]["options"]
+    except (ValueError, KeyError, TypeError):
+        return None
     put_vol = sum((o.get("volume") or 0) for o in options if len(o.get("option","")) >= 9 and o["option"][-9] == "P")
     call_vol = sum((o.get("volume") or 0) for o in options if len(o.get("option","")) >= 9 and o["option"][-9] == "C")
-    return round(put_vol / call_vol, 3) if call_vol else 1.0
+    return round(put_vol / call_vol, 3) if call_vol else None
 
 
 def collect_risk() -> dict:
@@ -134,6 +142,8 @@ def collect_risk() -> dict:
         },
         "spy_200dma": {"current":spy_price,"ma200":round(ma200,2),"pct_above":round(pct_above,2)},
         "pcr": pcr,
+        "pcr_status": "ok" if pcr is not None else "upstream_unavailable",
+        "pcr_source": "https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json",
     }
     scored = score_risk_signals(raw)
     return {

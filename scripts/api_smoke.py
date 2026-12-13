@@ -40,10 +40,28 @@ CASES = [
 
 failed = 0
 
+def pcr_ok(response):
+    """A live ratio is 200. CBOE's Cloudflare block is a 503 with a named status, never a 500."""
+    try:
+        body = response.json()
+    except ValueError:
+        return False
+    if response.status_code == 200:
+        return isinstance(body.get("pcr"), (int, float)) and body.get("status") in (None, "ok", "upstream_unavailable")
+    if response.status_code == 503:
+        return (
+            body.get("status") == "upstream_unavailable"
+            and body.get("code") == "cboe_blocked"
+            and isinstance(body.get("upstream_status"), int)
+            and str(body.get("source") or "").startswith("https://cdn-api.cboe.com/")
+            and "Traceback" not in response.text
+        )
+    return False
+
 for name, path in CASES:
     try:
         r = requests.get(BASE + path, timeout=25)
-        ok = 200 <= r.status_code < 300
+        ok = pcr_ok(r) if name == "pcr" else 200 <= r.status_code < 300
         print(f"{'PASS' if ok else 'FAIL'} {name:16} {r.status_code:3} {path}")
         if not ok:
             failed += 1
