@@ -8,7 +8,6 @@ import time as _time
 
 import requests
 from flask import Blueprint, jsonify
-from services.yahoo import quote as yahoo_quote, history_frame
 
 bp = Blueprint("market_risk", __name__)
 
@@ -24,14 +23,59 @@ def _pcr_db():
     con.commit()
     return con
 
-def _fetch_pcr_live():
-    url = 'https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json'
-    r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
-    opts = r.json()['data']['options']
-    put_vol  = sum((o.get('volume') or 0) for o in opts if o['option'][-9] == 'P')
-    call_vol = sum((o.get('volume') or 0) for o in opts if o['option'][-9] == 'C')
+# CBOE moved delayed quotes off cdn.cboe.com. That host now 307s to cdn-api.cboe.com,
+# which answers automated clients with a Cloudflare HTML 403. The old
+# volume_and_call_put_ratios CSVs still download but their last row is 2019-10-04.
+PCR_SOURCE_URL = 'https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json'
+
+class PcrUpstreamError(Exception):
+    def __init__(self, status, detail):
+        super().__init__(detail)
+        self.status = status
+        self.detail = detail
+
+def parse_spy_chain(payload):
+    data = payload.get('data') if isinstance(payload, dict) else None
+    opts = data.get('options') if isinstance(data, dict) else None
+    if not isinstance(opts, list):
+        raise PcrUpstreamError(200, 'CBOE SPY chain did not include an options list')
+    put_vol = call_vol = 0
+    for opt in opts:
+        symbol = str(opt.get('option') or '')
+        if len(symbol) < 9:
+            continue
+        try:
+            volume = int(opt.get('volume') or 0)
+        except (TypeError, ValueError):
+            volume = 0
+        flag = symbol[-9]
+        if flag == 'P':
+            put_vol += volume
+        elif flag == 'C':
+            call_vol += volume
     pcr = round(put_vol / call_vol, 3) if call_vol else None
-    return pcr, int(put_vol), int(call_vol)
+    return pcr, put_vol, call_vol
+
+def _fetch_pcr_live():
+    try:
+        response = requests.get(
+            PCR_SOURCE_URL,
+            headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'},
+            timeout=20,
+        )
+    except requests.RequestException as exc:
+        raise PcrUpstreamError(0, 'CBOE delayed SPY option quotes could not be reached') from exc
+    content_type = (response.headers.get('content-type') or '').lower()
+    if response.status_code != 200 or 'json' not in content_type:
+        raise PcrUpstreamError(
+            response.status_code,
+            'CBOE delayed SPY option quotes returned HTTP %s' % response.status_code,
+        )
+    try:
+        payload = response.json()
+    except ValueError as exc:
+        raise PcrUpstreamError(response.status_code, 'CBOE delayed SPY option quotes were not JSON') from exc
+    return parse_spy_chain(payload)
 
 @bp.route('/api/pcr')
 def pcr_route():
@@ -41,8 +85,13 @@ def pcr_route():
         con = _pcr_db()
         # Try to get today's cached value
         row = con.execute('SELECT pcr, put_vol, call_vol FROM pcr_history WHERE date=?', (today,)).fetchone()
+        upstream = None
         if row is None:
-            pcr_val, pv, cv = _fetch_pcr_live()
+            try:
+                pcr_val, pv, cv = _fetch_pcr_live()
+            except PcrUpstreamError as exc:
+                upstream = exc
+                pcr_val, pv, cv = None, None, None
             if pcr_val is not None:
                 with _pcr_lock:
                     con.execute('INSERT OR REPLACE INTO pcr_history VALUES (?,?,?,?)', (today, pcr_val, pv, cv))
@@ -60,7 +109,7 @@ def pcr_route():
         ma5  = round(sum(vals[-5:])  / len(vals[-5:]),  3) if len(vals) >= 5  else None
         ma20 = round(sum(vals[-20:]) / len(vals[-20:]), 3) if len(vals) >= 20 else None
 
-        return jsonify({
+        body = {
             'pcr':      pcr_val,
             'put_vol':  pv,
             'call_vol': cv,
@@ -68,9 +117,26 @@ def pcr_route():
             'ma20':     ma20,
             'history':  history,
             'date':     today,
-        })
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
+            'source':   PCR_SOURCE_URL,
+            'status':   'ok',
+        }
+        if upstream is not None and pcr_val is None:
+            body.update({
+                'status': 'upstream_unavailable',
+                'code': 'cboe_blocked',
+                'error': upstream.detail,
+                'upstream_status': upstream.status,
+            })
+            # A prior session is still a ratio. An empty cache is an upstream outage, not a server fault.
+            if history:
+                body['pcr'] = history[-1]['pcr']
+                body['stale'] = True
+                body['as_of'] = history[-1]['date']
+                return jsonify(body)
+            return jsonify(body), 503
+        return jsonify(body)
+    except Exception:
+        return jsonify({'error': 'PCR request failed', 'code': 'internal', 'status': 'error'}), 500
 
 
 # ── Risk Signals (7-factor composite) ─────────────────────────────────────────
@@ -84,6 +150,7 @@ def risk_signals():
     if _risk_signals_cache['data'] and (_t.time() - _risk_signals_cache['ts']) < _RISK_SIGNALS_TTL:
         return jsonify(_risk_signals_cache['data'])
 
+    from services.yahoo import quote as yahoo_quote, history_frame
     SYMS = ['^VIX', '^VIX3M', 'HYG', 'LQD', 'SPY', 'RSP', 'XLK', 'XLY', 'XLC', 'XLU', 'XLP', 'XLV']
 
     def _get(sym):
