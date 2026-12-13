@@ -1,0 +1,31 @@
+name: Commodities book checks
+on:
+  pull_request:
+    paths:
+      - 'apps/terminal/public/commodities-book-calc.js'
+      - 'apps/terminal/public/terminal-commodities-book.js'
+      - 'apps/terminal/public/terminal-commodities-book.css'
+      - 'apps/terminal/public/data/commodities/**'
+      - 'scripts/commodities_feeds.py'
+      - 'scripts/commodities_book_test.mjs'
+      - '.github/workflows/commodities-book.yml'
+permissions:
+  contents: read
+jobs:
+  book:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Calculations and feed calendar
+        run: |
+          node --check apps/terminal/public/commodities-book-calc.js
+          node --check apps/terminal/public/terminal-commodities-book.js
+          node --test scripts/commodities_book_test.mjs
+          python scripts/commodities_feeds.py --self-test
+          python -m py_compile scripts/commodities_feeds.py

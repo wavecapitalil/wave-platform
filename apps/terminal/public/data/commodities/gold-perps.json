@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "status": "snapshot",
+  "source": "CoinGlass / OptimistFi",
+  "sourceDate": null,
+  "sourceUrl": null,
+  "totalOiUsd": 1500000000,
+  "oiChange24hPct": -1.5,
+  "avgLeverageLong": 15.48,
+  "avgLeverageShort": 14.6,
+  "oiChange7dPct": null,
+  "oiChange7dHistory": null,
+  "oiHistory": null,
+  "liquidation": {
+    "contractsAbove": null,
+    "contractsBelow": null,
+    "clusters": null
+  },
+  "leverageShare": [
+    {"leverage": 3, "sharePct": 19},
+    {"leverage": 5, "sharePct": 5},
+    {"leverage": 10, "sharePct": 27},
+    {"leverage": 20, "sharePct": 2},
+    {"leverage": 25, "sharePct": 46}
+  ]
+}

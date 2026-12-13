@@ -1,0 +1,7502 @@
+{
+  "schemaVersion": 1,
+  "source": "CFTC Commitments of Traders",
+  "report": "Disaggregated Futures Only",
+  "market": "COMEX Gold",
+  "code": "088691",
+  "sourceUrl": "https://publicreporting.cftc.gov/resource/72hh-3qpy.json?cftc_contract_market_code=088691",
+  "reportUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+  "asOf": "2026-12-08",
+  "rows": [
+    {
+      "date": "2006-06-13",
+      "openInterest": 288981,
+      "mmLong": 99739,
+      "mmShort": 29859,
+      "mmNet": 69880
+    },
+    {
+      "date": "2006-06-20",
+      "openInterest": 288148,
+      "mmLong": 91198,
+      "mmShort": 30082,
+      "mmNet": 61116
+    },
+    {
+      "date": "2006-06-27",
+      "openInterest": 292789,
+      "mmLong": 88635,
+      "mmShort": 31420,
+      "mmNet": 57215
+    },
+    {
+      "date": "2006-07-03",
+      "openInterest": 292500,
+      "mmLong": 90104,
+      "mmShort": 30778,
+      "mmNet": 59326
+    },
+    {
+      "date": "2006-07-11",
+      "openInterest": 312684,
+      "mmLong": 101019,
+      "mmShort": 29135,
+      "mmNet": 71884
+    },
+    {
+      "date": "2006-07-18",
+      "openInterest": 324276,
+      "mmLong": 105068,
+      "mmShort": 25797,
+      "mmNet": 79271
+    },
+    {
+      "date": "2006-07-25",
+      "openInterest": 315635,
+      "mmLong": 96891,
+      "mmShort": 23984,
+      "mmNet": 72907
+    },
+    {
+      "date": "2006-08-01",
+      "openInterest": 304907,
+      "mmLong": 95785,
+      "mmShort": 25176,
+      "mmNet": 70609
+    },
+    {
+      "date": "2006-08-08",
+      "openInterest": 309097,
+      "mmLong": 100994,
+      "mmShort": 26676,
+      "mmNet": 74318
+    },
+    {
+      "date": "2006-08-15",
+      "openInterest": 313327,
+      "mmLong": 94115,
+      "mmShort": 26225,
+      "mmNet": 67890
+    },
+    {
+      "date": "2006-08-22",
+      "openInterest": 306171,
+      "mmLong": 87386,
+      "mmShort": 27081,
+      "mmNet": 60305
+    },
+    {
+      "date": "2006-08-29",
+      "openInterest": 307583,
+      "mmLong": 80809,
+      "mmShort": 31280,
+      "mmNet": 49529
+    },
+    {
+      "date": "2006-09-05",
+      "openInterest": 319998,
+      "mmLong": 87652,
+      "mmShort": 29430,
+      "mmNet": 58222
+    },
+    {
+      "date": "2006-09-12",
+      "openInterest": 310510,
+      "mmLong": 76571,
+      "mmShort": 30631,
+      "mmNet": 45940
+    },
+    {
+      "date": "2006-09-19",
+      "openInterest": 325852,
+      "mmLong": 72225,
+      "mmShort": 30632,
+      "mmNet": 41593
+    },
+    {
+      "date": "2006-09-26",
+      "openInterest": 322937,
+      "mmLong": 68325,
+      "mmShort": 33001,
+      "mmNet": 35324
+    },
+    {
+      "date": "2006-10-03",
+      "openInterest": 330065,
+      "mmLong": 66119,
+      "mmShort": 33666,
+      "mmNet": 32453
+    },
+    {
+      "date": "2006-10-10",
+      "openInterest": 334329,
+      "mmLong": 62270,
+      "mmShort": 39206,
+      "mmNet": 23064
+    },
+    {
+      "date": "2006-10-17",
+      "openInterest": 329875,
+      "mmLong": 64602,
+      "mmShort": 42773,
+      "mmNet": 21829
+    },
+    {
+      "date": "2006-10-24",
+      "openInterest": 331598,
+      "mmLong": 54019,
+      "mmShort": 43840,
+      "mmNet": 10179
+    },
+    {
+      "date": "2006-10-31",
+      "openInterest": 323481,
+      "mmLong": 59985,
+      "mmShort": 39093,
+      "mmNet": 20892
+    },
+    {
+      "date": "2006-11-07",
+      "openInterest": 335036,
+      "mmLong": 76134,
+      "mmShort": 32604,
+      "mmNet": 43530
+    },
+    {
+      "date": "2006-11-14",
+      "openInterest": 356575,
+      "mmLong": 79157,
+      "mmShort": 29403,
+      "mmNet": 49754
+    },
+    {
+      "date": "2006-11-21",
+      "openInterest": 355430,
+      "mmLong": 77773,
+      "mmShort": 29323,
+      "mmNet": 48450
+    },
+    {
+      "date": "2006-11-28",
+      "openInterest": 349517,
+      "mmLong": 75457,
+      "mmShort": 30862,
+      "mmNet": 44595
+    },
+    {
+      "date": "2006-12-05",
+      "openInterest": 330530,
+      "mmLong": 80731,
+      "mmShort": 28684,
+      "mmNet": 52047
+    },
+    {
+      "date": "2006-12-12",
+      "openInterest": 333101,
+      "mmLong": 78367,
+      "mmShort": 28281,
+      "mmNet": 50086
+    },
+    {
+      "date": "2006-12-19",
+      "openInterest": 337096,
+      "mmLong": 68672,
+      "mmShort": 29711,
+      "mmNet": 38961
+    },
+    {
+      "date": "2006-12-26",
+      "openInterest": 340473,
+      "mmLong": 69815,
+      "mmShort": 31696,
+      "mmNet": 38119
+    },
+    {
+      "date": "2007-01-03",
+      "openInterest": 353494,
+      "mmLong": 77786,
+      "mmShort": 30994,
+      "mmNet": 46792
+    },
+    {
+      "date": "2007-01-09",
+      "openInterest": 347491,
+      "mmLong": 65657,
+      "mmShort": 39661,
+      "mmNet": 25996
+    },
+    {
+      "date": "2007-01-16",
+      "openInterest": 344685,
+      "mmLong": 68430,
+      "mmShort": 33371,
+      "mmNet": 35059
+    },
+    {
+      "date": "2007-01-23",
+      "openInterest": 361114,
+      "mmLong": 85684,
+      "mmShort": 27746,
+      "mmNet": 57938
+    },
+    {
+      "date": "2007-01-30",
+      "openInterest": 348035,
+      "mmLong": 99352,
+      "mmShort": 29366,
+      "mmNet": 69986
+    },
+    {
+      "date": "2007-02-06",
+      "openInterest": 360936,
+      "mmLong": 109228,
+      "mmShort": 27766,
+      "mmNet": 81462
+    },
+    {
+      "date": "2007-02-13",
+      "openInterest": 383169,
+      "mmLong": 121684,
+      "mmShort": 24627,
+      "mmNet": 97057
+    },
+    {
+      "date": "2007-02-20",
+      "openInterest": 396115,
+      "mmLong": 121632,
+      "mmShort": 25830,
+      "mmNet": 95802
+    },
+    {
+      "date": "2007-02-27",
+      "openInterest": 415155,
+      "mmLong": 135725,
+      "mmShort": 23488,
+      "mmNet": 112237
+    },
+    {
+      "date": "2007-03-06",
+      "openInterest": 382550,
+      "mmLong": 90236,
+      "mmShort": 21355,
+      "mmNet": 68881
+    },
+    {
+      "date": "2007-03-13",
+      "openInterest": 394090,
+      "mmLong": 86278,
+      "mmShort": 18012,
+      "mmNet": 68266
+    },
+    {
+      "date": "2007-03-20",
+      "openInterest": 359726,
+      "mmLong": 84393,
+      "mmShort": 17292,
+      "mmNet": 67101
+    },
+    {
+      "date": "2007-03-27",
+      "openInterest": 359434,
+      "mmLong": 88263,
+      "mmShort": 19339,
+      "mmNet": 68924
+    },
+    {
+      "date": "2007-04-03",
+      "openInterest": 347817,
+      "mmLong": 92087,
+      "mmShort": 23268,
+      "mmNet": 68819
+    },
+    {
+      "date": "2007-04-10",
+      "openInterest": 369536,
+      "mmLong": 106783,
+      "mmShort": 23048,
+      "mmNet": 83735
+    },
+    {
+      "date": "2007-04-17",
+      "openInterest": 380800,
+      "mmLong": 124963,
+      "mmShort": 18323,
+      "mmNet": 106640
+    },
+    {
+      "date": "2007-04-24",
+      "openInterest": 403388,
+      "mmLong": 124958,
+      "mmShort": 20388,
+      "mmNet": 104570
+    },
+    {
+      "date": "2007-05-01",
+      "openInterest": 396276,
+      "mmLong": 122272,
+      "mmShort": 18137,
+      "mmNet": 104135
+    },
+    {
+      "date": "2007-05-08",
+      "openInterest": 411273,
+      "mmLong": 129038,
+      "mmShort": 14702,
+      "mmNet": 114336
+    },
+    {
+      "date": "2007-05-15",
+      "openInterest": 408936,
+      "mmLong": 107716,
+      "mmShort": 20305,
+      "mmNet": 87411
+    },
+    {
+      "date": "2007-05-22",
+      "openInterest": 416813,
+      "mmLong": 95529,
+      "mmShort": 29281,
+      "mmNet": 66248
+    },
+    {
+      "date": "2007-05-29",
+      "openInterest": 425688,
+      "mmLong": 91921,
+      "mmShort": 28204,
+      "mmNet": 63717
+    },
+    {
+      "date": "2007-06-05",
+      "openInterest": 385046,
+      "mmLong": 101257,
+      "mmShort": 24239,
+      "mmNet": 77018
+    },
+    {
+      "date": "2007-06-12",
+      "openInterest": 412150,
+      "mmLong": 80246,
+      "mmShort": 36872,
+      "mmNet": 43374
+    },
+    {
+      "date": "2007-06-19",
+      "openInterest": 410324,
+      "mmLong": 81722,
+      "mmShort": 31746,
+      "mmNet": 49976
+    },
+    {
+      "date": "2007-06-26",
+      "openInterest": 407640,
+      "mmLong": 72368,
+      "mmShort": 45874,
+      "mmNet": 26494
+    },
+    {
+      "date": "2007-07-03",
+      "openInterest": 375642,
+      "mmLong": 69308,
+      "mmShort": 34443,
+      "mmNet": 34865
+    },
+    {
+      "date": "2007-07-10",
+      "openInterest": 387916,
+      "mmLong": 72474,
+      "mmShort": 33675,
+      "mmNet": 38799
+    },
+    {
+      "date": "2007-07-17",
+      "openInterest": 385595,
+      "mmLong": 72985,
+      "mmShort": 27947,
+      "mmNet": 45038
+    },
+    {
+      "date": "2007-07-24",
+      "openInterest": 401603,
+      "mmLong": 114752,
+      "mmShort": 19037,
+      "mmNet": 95715
+    },
+    {
+      "date": "2007-07-31",
+      "openInterest": 351185,
+      "mmLong": 76461,
+      "mmShort": 21368,
+      "mmNet": 55093
+    },
+    {
+      "date": "2007-08-07",
+      "openInterest": 352908,
+      "mmLong": 84522,
+      "mmShort": 20981,
+      "mmNet": 63541
+    },
+    {
+      "date": "2007-08-14",
+      "openInterest": 347973,
+      "mmLong": 77995,
+      "mmShort": 12117,
+      "mmNet": 65878
+    },
+    {
+      "date": "2007-08-21",
+      "openInterest": 330204,
+      "mmLong": 65359,
+      "mmShort": 22367,
+      "mmNet": 42992
+    },
+    {
+      "date": "2007-08-28",
+      "openInterest": 325767,
+      "mmLong": 66292,
+      "mmShort": 16289,
+      "mmNet": 50003
+    },
+    {
+      "date": "2007-09-04",
+      "openInterest": 339439,
+      "mmLong": 85525,
+      "mmShort": 11759,
+      "mmNet": 73766
+    },
+    {
+      "date": "2007-09-11",
+      "openInterest": 373686,
+      "mmLong": 109090,
+      "mmShort": 8575,
+      "mmNet": 100515
+    },
+    {
+      "date": "2007-09-18",
+      "openInterest": 392748,
+      "mmLong": 125440,
+      "mmShort": 8362,
+      "mmNet": 117078
+    },
+    {
+      "date": "2007-09-25",
+      "openInterest": 440945,
+      "mmLong": 153984,
+      "mmShort": 9943,
+      "mmNet": 144041
+    },
+    {
+      "date": "2007-10-02",
+      "openInterest": 439865,
+      "mmLong": 165536,
+      "mmShort": 13596,
+      "mmNet": 151940
+    },
+    {
+      "date": "2007-10-09",
+      "openInterest": 458936,
+      "mmLong": 177069,
+      "mmShort": 8722,
+      "mmNet": 168347
+    },
+    {
+      "date": "2007-10-16",
+      "openInterest": 483872,
+      "mmLong": 191927,
+      "mmShort": 9649,
+      "mmNet": 182278
+    },
+    {
+      "date": "2007-10-23",
+      "openInterest": 489471,
+      "mmLong": 185137,
+      "mmShort": 12077,
+      "mmNet": 173060
+    },
+    {
+      "date": "2007-10-30",
+      "openInterest": 516163,
+      "mmLong": 194052,
+      "mmShort": 8156,
+      "mmNet": 185896
+    },
+    {
+      "date": "2007-11-06",
+      "openInterest": 556856,
+      "mmLong": 198786,
+      "mmShort": 12371,
+      "mmNet": 186415
+    },
+    {
+      "date": "2007-11-13",
+      "openInterest": 552546,
+      "mmLong": 185676,
+      "mmShort": 10739,
+      "mmNet": 174937
+    },
+    {
+      "date": "2007-11-20",
+      "openInterest": 512430,
+      "mmLong": 172412,
+      "mmShort": 11566,
+      "mmNet": 160846
+    },
+    {
+      "date": "2007-11-27",
+      "openInterest": 520782,
+      "mmLong": 163138,
+      "mmShort": 11283,
+      "mmNet": 151855
+    },
+    {
+      "date": "2007-12-04",
+      "openInterest": 486709,
+      "mmLong": 149675,
+      "mmShort": 5754,
+      "mmNet": 143921
+    },
+    {
+      "date": "2007-12-11",
+      "openInterest": 486198,
+      "mmLong": 155465,
+      "mmShort": 6109,
+      "mmNet": 149356
+    },
+    {
+      "date": "2007-12-18",
+      "openInterest": 495001,
+      "mmLong": 155660,
+      "mmShort": 9422,
+      "mmNet": 146238
+    },
+    {
+      "date": "2007-12-24",
+      "openInterest": 517020,
+      "mmLong": 164604,
+      "mmShort": 8469,
+      "mmNet": 156135
+    },
+    {
+      "date": "2007-12-31",
+      "openInterest": 541854,
+      "mmLong": 181902,
+      "mmShort": 10649,
+      "mmNet": 171253
+    },
+    {
+      "date": "2008-01-08",
+      "openInterest": 558309,
+      "mmLong": 191788,
+      "mmShort": 11019,
+      "mmNet": 180769
+    },
+    {
+      "date": "2008-01-15",
+      "openInterest": 593953,
+      "mmLong": 197021,
+      "mmShort": 11137,
+      "mmNet": 185884
+    },
+    {
+      "date": "2008-01-22",
+      "openInterest": 560173,
+      "mmLong": 193039,
+      "mmShort": 9618,
+      "mmNet": 183421
+    },
+    {
+      "date": "2008-01-29",
+      "openInterest": 522142,
+      "mmLong": 191376,
+      "mmShort": 9652,
+      "mmNet": 181724
+    },
+    {
+      "date": "2008-02-05",
+      "openInterest": 495139,
+      "mmLong": 191024,
+      "mmShort": 9337,
+      "mmNet": 181687
+    },
+    {
+      "date": "2008-02-12",
+      "openInterest": 475749,
+      "mmLong": 190428,
+      "mmShort": 12352,
+      "mmNet": 178076
+    },
+    {
+      "date": "2008-02-19",
+      "openInterest": 489789,
+      "mmLong": 200191,
+      "mmShort": 12457,
+      "mmNet": 187734
+    },
+    {
+      "date": "2008-02-26",
+      "openInterest": 495102,
+      "mmLong": 197000,
+      "mmShort": 10695,
+      "mmNet": 186305
+    },
+    {
+      "date": "2008-03-04",
+      "openInterest": 486992,
+      "mmLong": 188294,
+      "mmShort": 12567,
+      "mmNet": 175727
+    },
+    {
+      "date": "2008-03-11",
+      "openInterest": 482035,
+      "mmLong": 186110,
+      "mmShort": 10395,
+      "mmNet": 175715
+    },
+    {
+      "date": "2008-03-18",
+      "openInterest": 489055,
+      "mmLong": 179620,
+      "mmShort": 11055,
+      "mmNet": 168565
+    },
+    {
+      "date": "2008-03-25",
+      "openInterest": 452193,
+      "mmLong": 169444,
+      "mmShort": 14286,
+      "mmNet": 155158
+    },
+    {
+      "date": "2008-04-01",
+      "openInterest": 399393,
+      "mmLong": 146935,
+      "mmShort": 11584,
+      "mmNet": 135351
+    },
+    {
+      "date": "2008-04-08",
+      "openInterest": 407212,
+      "mmLong": 151135,
+      "mmShort": 15005,
+      "mmNet": 136130
+    },
+    {
+      "date": "2008-04-15",
+      "openInterest": 422699,
+      "mmLong": 156260,
+      "mmShort": 13481,
+      "mmNet": 142779
+    },
+    {
+      "date": "2008-04-22",
+      "openInterest": 424218,
+      "mmLong": 157492,
+      "mmShort": 14400,
+      "mmNet": 143092
+    },
+    {
+      "date": "2008-04-29",
+      "openInterest": 429670,
+      "mmLong": 151602,
+      "mmShort": 19235,
+      "mmNet": 132367
+    },
+    {
+      "date": "2008-05-06",
+      "openInterest": 433741,
+      "mmLong": 149175,
+      "mmShort": 24848,
+      "mmNet": 124327
+    },
+    {
+      "date": "2008-05-13",
+      "openInterest": 439636,
+      "mmLong": 150407,
+      "mmShort": 31816,
+      "mmNet": 118591
+    },
+    {
+      "date": "2008-05-20",
+      "openInterest": 453084,
+      "mmLong": 165800,
+      "mmShort": 18529,
+      "mmNet": 147271
+    },
+    {
+      "date": "2008-05-27",
+      "openInterest": 430961,
+      "mmLong": 166394,
+      "mmShort": 20722,
+      "mmNet": 145672
+    },
+    {
+      "date": "2008-06-03",
+      "openInterest": 398441,
+      "mmLong": 155935,
+      "mmShort": 22278,
+      "mmNet": 133657
+    },
+    {
+      "date": "2008-06-10",
+      "openInterest": 396392,
+      "mmLong": 144056,
+      "mmShort": 29172,
+      "mmNet": 114884
+    },
+    {
+      "date": "2008-06-17",
+      "openInterest": 390471,
+      "mmLong": 137007,
+      "mmShort": 19823,
+      "mmNet": 117184
+    },
+    {
+      "date": "2008-06-24",
+      "openInterest": 401226,
+      "mmLong": 143673,
+      "mmShort": 23409,
+      "mmNet": 120264
+    },
+    {
+      "date": "2008-07-01",
+      "openInterest": 434024,
+      "mmLong": 173983,
+      "mmShort": 17352,
+      "mmNet": 156631
+    },
+    {
+      "date": "2008-07-08",
+      "openInterest": 443202,
+      "mmLong": 174230,
+      "mmShort": 17127,
+      "mmNet": 157103
+    },
+    {
+      "date": "2008-07-15",
+      "openInterest": 483920,
+      "mmLong": 184704,
+      "mmShort": 15798,
+      "mmNet": 168906
+    },
+    {
+      "date": "2008-07-22",
+      "openInterest": 475606,
+      "mmLong": 177227,
+      "mmShort": 14225,
+      "mmNet": 163002
+    },
+    {
+      "date": "2008-07-29",
+      "openInterest": 446013,
+      "mmLong": 158000,
+      "mmShort": 14757,
+      "mmNet": 143243
+    },
+    {
+      "date": "2008-08-05",
+      "openInterest": 408430,
+      "mmLong": 142508,
+      "mmShort": 13682,
+      "mmNet": 128826
+    },
+    {
+      "date": "2008-08-12",
+      "openInterest": 365611,
+      "mmLong": 105895,
+      "mmShort": 16226,
+      "mmNet": 89669
+    },
+    {
+      "date": "2008-08-19",
+      "openInterest": 372968,
+      "mmLong": 94403,
+      "mmShort": 20486,
+      "mmNet": 73917
+    },
+    {
+      "date": "2008-08-26",
+      "openInterest": 380766,
+      "mmLong": 96269,
+      "mmShort": 29048,
+      "mmNet": 67221
+    },
+    {
+      "date": "2008-09-02",
+      "openInterest": 382329,
+      "mmLong": 89713,
+      "mmShort": 36022,
+      "mmNet": 53691
+    },
+    {
+      "date": "2008-09-09",
+      "openInterest": 392592,
+      "mmLong": 85376,
+      "mmShort": 41009,
+      "mmNet": 44367
+    },
+    {
+      "date": "2008-09-16",
+      "openInterest": 393814,
+      "mmLong": 89779,
+      "mmShort": 43587,
+      "mmNet": 46192
+    },
+    {
+      "date": "2008-09-23",
+      "openInterest": 368254,
+      "mmLong": 96573,
+      "mmShort": 23508,
+      "mmNet": 73065
+    },
+    {
+      "date": "2008-09-30",
+      "openInterest": 336598,
+      "mmLong": 88674,
+      "mmShort": 13550,
+      "mmNet": 75124
+    },
+    {
+      "date": "2008-10-07",
+      "openInterest": 329480,
+      "mmLong": 87411,
+      "mmShort": 17386,
+      "mmNet": 70025
+    },
+    {
+      "date": "2008-10-14",
+      "openInterest": 323496,
+      "mmLong": 84083,
+      "mmShort": 14296,
+      "mmNet": 69787
+    },
+    {
+      "date": "2008-10-21",
+      "openInterest": 319472,
+      "mmLong": 74401,
+      "mmShort": 18759,
+      "mmNet": 55642
+    },
+    {
+      "date": "2008-10-28",
+      "openInterest": 313709,
+      "mmLong": 69214,
+      "mmShort": 23048,
+      "mmNet": 46166
+    },
+    {
+      "date": "2008-11-04",
+      "openInterest": 303908,
+      "mmLong": 71373,
+      "mmShort": 25156,
+      "mmNet": 46217
+    },
+    {
+      "date": "2008-11-11",
+      "openInterest": 293831,
+      "mmLong": 65794,
+      "mmShort": 28922,
+      "mmNet": 36872
+    },
+    {
+      "date": "2008-11-18",
+      "openInterest": 289700,
+      "mmLong": 62986,
+      "mmShort": 23776,
+      "mmNet": 39210
+    },
+    {
+      "date": "2008-11-25",
+      "openInterest": 276567,
+      "mmLong": 73051,
+      "mmShort": 15312,
+      "mmNet": 57739
+    },
+    {
+      "date": "2008-12-02",
+      "openInterest": 264796,
+      "mmLong": 69409,
+      "mmShort": 8657,
+      "mmNet": 60752
+    },
+    {
+      "date": "2008-12-09",
+      "openInterest": 261001,
+      "mmLong": 69760,
+      "mmShort": 11925,
+      "mmNet": 57835
+    },
+    {
+      "date": "2008-12-16",
+      "openInterest": 282915,
+      "mmLong": 85191,
+      "mmShort": 11859,
+      "mmNet": 73332
+    },
+    {
+      "date": "2008-12-22",
+      "openInterest": 291022,
+      "mmLong": 94571,
+      "mmShort": 6768,
+      "mmNet": 87803
+    },
+    {
+      "date": "2008-12-30",
+      "openInterest": 300448,
+      "mmLong": 99432,
+      "mmShort": 7545,
+      "mmNet": 91887
+    },
+    {
+      "date": "2009-01-06",
+      "openInterest": 320391,
+      "mmLong": 104828,
+      "mmShort": 6338,
+      "mmNet": 98490
+    },
+    {
+      "date": "2009-01-13",
+      "openInterest": 318185,
+      "mmLong": 96909,
+      "mmShort": 6889,
+      "mmNet": 90020
+    },
+    {
+      "date": "2009-01-20",
+      "openInterest": 331507,
+      "mmLong": 101220,
+      "mmShort": 8898,
+      "mmNet": 92322
+    },
+    {
+      "date": "2009-01-27",
+      "openInterest": 354191,
+      "mmLong": 118261,
+      "mmShort": 12696,
+      "mmNet": 105565
+    },
+    {
+      "date": "2009-02-03",
+      "openInterest": 346288,
+      "mmLong": 130230,
+      "mmShort": 12946,
+      "mmNet": 117284
+    },
+    {
+      "date": "2009-02-10",
+      "openInterest": 350858,
+      "mmLong": 135286,
+      "mmShort": 12626,
+      "mmNet": 122660
+    },
+    {
+      "date": "2009-02-17",
+      "openInterest": 361619,
+      "mmLong": 137668,
+      "mmShort": 14501,
+      "mmNet": 123167
+    },
+    {
+      "date": "2009-02-24",
+      "openInterest": 372697,
+      "mmLong": 142009,
+      "mmShort": 11416,
+      "mmNet": 130593
+    },
+    {
+      "date": "2009-03-03",
+      "openInterest": 365271,
+      "mmLong": 142338,
+      "mmShort": 7446,
+      "mmNet": 134892
+    },
+    {
+      "date": "2009-03-10",
+      "openInterest": 371321,
+      "mmLong": 136814,
+      "mmShort": 8042,
+      "mmNet": 128772
+    },
+    {
+      "date": "2009-03-17",
+      "openInterest": 376237,
+      "mmLong": 134182,
+      "mmShort": 6202,
+      "mmNet": 127980
+    },
+    {
+      "date": "2009-03-24",
+      "openInterest": 387177,
+      "mmLong": 134155,
+      "mmShort": 8485,
+      "mmNet": 125670
+    },
+    {
+      "date": "2009-03-31",
+      "openInterest": 368618,
+      "mmLong": 138279,
+      "mmShort": 7794,
+      "mmNet": 130485
+    },
+    {
+      "date": "2009-04-07",
+      "openInterest": 344929,
+      "mmLong": 126084,
+      "mmShort": 14927,
+      "mmNet": 111157
+    },
+    {
+      "date": "2009-04-14",
+      "openInterest": 336930,
+      "mmLong": 125729,
+      "mmShort": 13705,
+      "mmNet": 112024
+    },
+    {
+      "date": "2009-04-21",
+      "openInterest": 339226,
+      "mmLong": 123645,
+      "mmShort": 12331,
+      "mmNet": 111314
+    },
+    {
+      "date": "2009-04-28",
+      "openInterest": 343037,
+      "mmLong": 123760,
+      "mmShort": 15478,
+      "mmNet": 108282
+    },
+    {
+      "date": "2009-05-05",
+      "openInterest": 341461,
+      "mmLong": 126846,
+      "mmShort": 12219,
+      "mmNet": 114627
+    },
+    {
+      "date": "2009-05-12",
+      "openInterest": 359517,
+      "mmLong": 136934,
+      "mmShort": 12773,
+      "mmNet": 124161
+    },
+    {
+      "date": "2009-05-19",
+      "openInterest": 367931,
+      "mmLong": 140605,
+      "mmShort": 13146,
+      "mmNet": 127459
+    },
+    {
+      "date": "2009-05-26",
+      "openInterest": 396965,
+      "mmLong": 155440,
+      "mmShort": 12542,
+      "mmNet": 142898
+    },
+    {
+      "date": "2009-06-02",
+      "openInterest": 391057,
+      "mmLong": 162201,
+      "mmShort": 9047,
+      "mmNet": 153154
+    },
+    {
+      "date": "2009-06-09",
+      "openInterest": 387181,
+      "mmLong": 166473,
+      "mmShort": 5836,
+      "mmNet": 160637
+    },
+    {
+      "date": "2009-06-16",
+      "openInterest": 371997,
+      "mmLong": 153484,
+      "mmShort": 6654,
+      "mmNet": 146830
+    },
+    {
+      "date": "2009-06-23",
+      "openInterest": 370347,
+      "mmLong": 149419,
+      "mmShort": 10207,
+      "mmNet": 139212
+    },
+    {
+      "date": "2009-06-30",
+      "openInterest": 379199,
+      "mmLong": 147628,
+      "mmShort": 10141,
+      "mmNet": 137487
+    },
+    {
+      "date": "2009-07-07",
+      "openInterest": 372985,
+      "mmLong": 144471,
+      "mmShort": 5708,
+      "mmNet": 138763
+    },
+    {
+      "date": "2009-07-14",
+      "openInterest": 370509,
+      "mmLong": 140260,
+      "mmShort": 8088,
+      "mmNet": 132172
+    },
+    {
+      "date": "2009-07-21",
+      "openInterest": 390939,
+      "mmLong": 158071,
+      "mmShort": 7736,
+      "mmNet": 150335
+    },
+    {
+      "date": "2009-07-28",
+      "openInterest": 386340,
+      "mmLong": 154908,
+      "mmShort": 7570,
+      "mmNet": 147338
+    },
+    {
+      "date": "2009-08-04",
+      "openInterest": 392834,
+      "mmLong": 174707,
+      "mmShort": 7021,
+      "mmNet": 167686
+    },
+    {
+      "date": "2009-08-11",
+      "openInterest": 385002,
+      "mmLong": 167169,
+      "mmShort": 7234,
+      "mmNet": 159935
+    },
+    {
+      "date": "2009-08-18",
+      "openInterest": 373810,
+      "mmLong": 153525,
+      "mmShort": 12039,
+      "mmNet": 141486
+    },
+    {
+      "date": "2009-08-25",
+      "openInterest": 379629,
+      "mmLong": 156834,
+      "mmShort": 7238,
+      "mmNet": 149596
+    },
+    {
+      "date": "2009-09-01",
+      "openInterest": 384703,
+      "mmLong": 157220,
+      "mmShort": 7182,
+      "mmNet": 150038
+    },
+    {
+      "date": "2009-09-08",
+      "openInterest": 451713,
+      "mmLong": 194723,
+      "mmShort": 7174,
+      "mmNet": 187549
+    },
+    {
+      "date": "2009-09-15",
+      "openInterest": 467892,
+      "mmLong": 207387,
+      "mmShort": 5527,
+      "mmNet": 201860
+    },
+    {
+      "date": "2009-09-22",
+      "openInterest": 467145,
+      "mmLong": 208236,
+      "mmShort": 5170,
+      "mmNet": 203066
+    },
+    {
+      "date": "2009-09-29",
+      "openInterest": 454585,
+      "mmLong": 198175,
+      "mmShort": 3726,
+      "mmNet": 194449
+    },
+    {
+      "date": "2009-10-06",
+      "openInterest": 484307,
+      "mmLong": 215753,
+      "mmShort": 6378,
+      "mmNet": 209375
+    },
+    {
+      "date": "2009-10-13",
+      "openInterest": 504187,
+      "mmLong": 232086,
+      "mmShort": 5232,
+      "mmNet": 226854
+    },
+    {
+      "date": "2009-10-20",
+      "openInterest": 509678,
+      "mmLong": 233990,
+      "mmShort": 6715,
+      "mmNet": 227275
+    },
+    {
+      "date": "2009-10-27",
+      "openInterest": 497479,
+      "mmLong": 217920,
+      "mmShort": 7549,
+      "mmNet": 210371
+    },
+    {
+      "date": "2009-11-03",
+      "openInterest": 493991,
+      "mmLong": 227499,
+      "mmShort": 9278,
+      "mmNet": 218221
+    },
+    {
+      "date": "2009-11-09",
+      "openInterest": 530505,
+      "mmLong": 223460,
+      "mmShort": 8495,
+      "mmNet": 214965
+    },
+    {
+      "date": "2009-11-17",
+      "openInterest": 533119,
+      "mmLong": 222637,
+      "mmShort": 8401,
+      "mmNet": 214236
+    },
+    {
+      "date": "2009-11-24",
+      "openInterest": 521253,
+      "mmLong": 225366,
+      "mmShort": 3589,
+      "mmNet": 221777
+    },
+    {
+      "date": "2009-12-01",
+      "openInterest": 521433,
+      "mmLong": 224030,
+      "mmShort": 6874,
+      "mmNet": 217156
+    },
+    {
+      "date": "2009-12-08",
+      "openInterest": 505652,
+      "mmLong": 213164,
+      "mmShort": 5353,
+      "mmNet": 207811
+    },
+    {
+      "date": "2009-12-15",
+      "openInterest": 504368,
+      "mmLong": 212517,
+      "mmShort": 4429,
+      "mmNet": 208088
+    },
+    {
+      "date": "2009-12-22",
+      "openInterest": 499233,
+      "mmLong": 206996,
+      "mmShort": 4813,
+      "mmNet": 202183
+    },
+    {
+      "date": "2009-12-29",
+      "openInterest": 491712,
+      "mmLong": 201751,
+      "mmShort": 5926,
+      "mmNet": 195825
+    },
+    {
+      "date": "2010-01-05",
+      "openInterest": 507643,
+      "mmLong": 198506,
+      "mmShort": 6907,
+      "mmNet": 191599
+    },
+    {
+      "date": "2010-01-12",
+      "openInterest": 523266,
+      "mmLong": 202180,
+      "mmShort": 11137,
+      "mmNet": 191043
+    },
+    {
+      "date": "2010-01-19",
+      "openInterest": 528924,
+      "mmLong": 200320,
+      "mmShort": 7695,
+      "mmNet": 192625
+    },
+    {
+      "date": "2010-01-26",
+      "openInterest": 507565,
+      "mmLong": 182133,
+      "mmShort": 7766,
+      "mmNet": 174367
+    },
+    {
+      "date": "2010-02-02",
+      "openInterest": 480860,
+      "mmLong": 187024,
+      "mmShort": 8423,
+      "mmNet": 178601
+    },
+    {
+      "date": "2010-02-09",
+      "openInterest": 466905,
+      "mmLong": 166132,
+      "mmShort": 13404,
+      "mmNet": 152728
+    },
+    {
+      "date": "2010-02-16",
+      "openInterest": 466509,
+      "mmLong": 167613,
+      "mmShort": 10459,
+      "mmNet": 157154
+    },
+    {
+      "date": "2010-02-23",
+      "openInterest": 466572,
+      "mmLong": 171565,
+      "mmShort": 6909,
+      "mmNet": 164656
+    },
+    {
+      "date": "2010-03-02",
+      "openInterest": 482786,
+      "mmLong": 182360,
+      "mmShort": 5689,
+      "mmNet": 176671
+    },
+    {
+      "date": "2010-03-09",
+      "openInterest": 493909,
+      "mmLong": 179078,
+      "mmShort": 4670,
+      "mmNet": 174408
+    },
+    {
+      "date": "2010-03-16",
+      "openInterest": 496481,
+      "mmLong": 176715,
+      "mmShort": 6438,
+      "mmNet": 170277
+    },
+    {
+      "date": "2010-03-23",
+      "openInterest": 495143,
+      "mmLong": 162654,
+      "mmShort": 8962,
+      "mmNet": 153692
+    },
+    {
+      "date": "2010-03-30",
+      "openInterest": 466678,
+      "mmLong": 155355,
+      "mmShort": 8135,
+      "mmNet": 147220
+    },
+    {
+      "date": "2010-04-06",
+      "openInterest": 497388,
+      "mmLong": 181635,
+      "mmShort": 6500,
+      "mmNet": 175135
+    },
+    {
+      "date": "2010-04-13",
+      "openInterest": 528856,
+      "mmLong": 200201,
+      "mmShort": 3506,
+      "mmNet": 196695
+    },
+    {
+      "date": "2010-04-20",
+      "openInterest": 521338,
+      "mmLong": 199008,
+      "mmShort": 6768,
+      "mmNet": 192240
+    },
+    {
+      "date": "2010-04-27",
+      "openInterest": 538591,
+      "mmLong": 210203,
+      "mmShort": 4760,
+      "mmNet": 205443
+    },
+    {
+      "date": "2010-05-04",
+      "openInterest": 551616,
+      "mmLong": 217433,
+      "mmShort": 9645,
+      "mmNet": 207788
+    },
+    {
+      "date": "2010-05-11",
+      "openInterest": 583504,
+      "mmLong": 224664,
+      "mmShort": 7134,
+      "mmNet": 217530
+    },
+    {
+      "date": "2010-05-18",
+      "openInterest": 579758,
+      "mmLong": 226337,
+      "mmShort": 6542,
+      "mmNet": 219795
+    },
+    {
+      "date": "2010-05-25",
+      "openInterest": 591360,
+      "mmLong": 212919,
+      "mmShort": 7703,
+      "mmNet": 205216
+    },
+    {
+      "date": "2010-06-01",
+      "openInterest": 553950,
+      "mmLong": 210717,
+      "mmShort": 4459,
+      "mmNet": 206258
+    },
+    {
+      "date": "2010-06-08",
+      "openInterest": 564792,
+      "mmLong": 215177,
+      "mmShort": 5161,
+      "mmNet": 210016
+    },
+    {
+      "date": "2010-06-15",
+      "openInterest": 569204,
+      "mmLong": 215511,
+      "mmShort": 4021,
+      "mmNet": 211490
+    },
+    {
+      "date": "2010-06-22",
+      "openInterest": 602411,
+      "mmLong": 223219,
+      "mmShort": 4354,
+      "mmNet": 218865
+    },
+    {
+      "date": "2010-06-29",
+      "openInterest": 601138,
+      "mmLong": 219365,
+      "mmShort": 4903,
+      "mmNet": 214462
+    },
+    {
+      "date": "2010-07-06",
+      "openInterest": 577732,
+      "mmLong": 193032,
+      "mmShort": 11299,
+      "mmNet": 181733
+    },
+    {
+      "date": "2010-07-13",
+      "openInterest": 568078,
+      "mmLong": 188892,
+      "mmShort": 8138,
+      "mmNet": 180754
+    },
+    {
+      "date": "2010-07-20",
+      "openInterest": 559473,
+      "mmLong": 169169,
+      "mmShort": 20798,
+      "mmNet": 148371
+    },
+    {
+      "date": "2010-07-27",
+      "openInterest": 560066,
+      "mmLong": 167161,
+      "mmShort": 14269,
+      "mmNet": 152892
+    },
+    {
+      "date": "2010-08-03",
+      "openInterest": 518643,
+      "mmLong": 167800,
+      "mmShort": 11435,
+      "mmNet": 156365
+    },
+    {
+      "date": "2010-08-10",
+      "openInterest": 523078,
+      "mmLong": 167837,
+      "mmShort": 9244,
+      "mmNet": 158593
+    },
+    {
+      "date": "2010-08-17",
+      "openInterest": 543674,
+      "mmLong": 182555,
+      "mmShort": 5336,
+      "mmNet": 177219
+    },
+    {
+      "date": "2010-08-24",
+      "openInterest": 556464,
+      "mmLong": 201864,
+      "mmShort": 5780,
+      "mmNet": 196084
+    },
+    {
+      "date": "2010-08-31",
+      "openInterest": 577352,
+      "mmLong": 215631,
+      "mmShort": 6431,
+      "mmNet": 209200
+    },
+    {
+      "date": "2010-09-07",
+      "openInterest": 585564,
+      "mmLong": 217437,
+      "mmShort": 6410,
+      "mmNet": 211027
+    },
+    {
+      "date": "2010-09-14",
+      "openInterest": 594058,
+      "mmLong": 225821,
+      "mmShort": 7571,
+      "mmNet": 218250
+    },
+    {
+      "date": "2010-09-21",
+      "openInterest": 597592,
+      "mmLong": 219781,
+      "mmShort": 5982,
+      "mmNet": 213799
+    },
+    {
+      "date": "2010-09-28",
+      "openInterest": 619408,
+      "mmLong": 231457,
+      "mmShort": 7049,
+      "mmNet": 224408
+    },
+    {
+      "date": "2010-10-05",
+      "openInterest": 617204,
+      "mmLong": 227061,
+      "mmShort": 8345,
+      "mmNet": 218716
+    },
+    {
+      "date": "2010-10-12",
+      "openInterest": 616382,
+      "mmLong": 233925,
+      "mmShort": 9966,
+      "mmNet": 223959
+    },
+    {
+      "date": "2010-10-19",
+      "openInterest": 630626,
+      "mmLong": 220360,
+      "mmShort": 11613,
+      "mmNet": 208747
+    },
+    {
+      "date": "2010-10-26",
+      "openInterest": 607582,
+      "mmLong": 209780,
+      "mmShort": 11743,
+      "mmNet": 198037
+    },
+    {
+      "date": "2010-11-02",
+      "openInterest": 618381,
+      "mmLong": 211627,
+      "mmShort": 16033,
+      "mmNet": 195594
+    },
+    {
+      "date": "2010-11-09",
+      "openInterest": 650764,
+      "mmLong": 208053,
+      "mmShort": 19379,
+      "mmNet": 188674
+    },
+    {
+      "date": "2010-11-16",
+      "openInterest": 637435,
+      "mmLong": 183835,
+      "mmShort": 17233,
+      "mmNet": 166602
+    },
+    {
+      "date": "2010-11-23",
+      "openInterest": 622712,
+      "mmLong": 185172,
+      "mmShort": 15166,
+      "mmNet": 170006
+    },
+    {
+      "date": "2010-11-30",
+      "openInterest": 600158,
+      "mmLong": 187247,
+      "mmShort": 11873,
+      "mmNet": 175374
+    },
+    {
+      "date": "2010-12-07",
+      "openInterest": 603632,
+      "mmLong": 190212,
+      "mmShort": 10455,
+      "mmNet": 179757
+    },
+    {
+      "date": "2010-12-14",
+      "openInterest": 594652,
+      "mmLong": 180601,
+      "mmShort": 11976,
+      "mmNet": 168625
+    },
+    {
+      "date": "2010-12-21",
+      "openInterest": 582133,
+      "mmLong": 172385,
+      "mmShort": 14735,
+      "mmNet": 157650
+    },
+    {
+      "date": "2010-12-28",
+      "openInterest": 594490,
+      "mmLong": 180866,
+      "mmShort": 12952,
+      "mmNet": 167914
+    },
+    {
+      "date": "2011-01-04",
+      "openInterest": 592613,
+      "mmLong": 172298,
+      "mmShort": 16163,
+      "mmNet": 156135
+    },
+    {
+      "date": "2011-01-11",
+      "openInterest": 588179,
+      "mmLong": 160750,
+      "mmShort": 21194,
+      "mmNet": 139556
+    },
+    {
+      "date": "2011-01-18",
+      "openInterest": 587832,
+      "mmLong": 159114,
+      "mmShort": 25874,
+      "mmNet": 133240
+    },
+    {
+      "date": "2011-01-25",
+      "openInterest": 506047,
+      "mmLong": 160562,
+      "mmShort": 22345,
+      "mmNet": 138217
+    },
+    {
+      "date": "2011-02-01",
+      "openInterest": 462907,
+      "mmLong": 145530,
+      "mmShort": 21797,
+      "mmNet": 123733
+    },
+    {
+      "date": "2011-02-08",
+      "openInterest": 469779,
+      "mmLong": 159732,
+      "mmShort": 18223,
+      "mmNet": 141509
+    },
+    {
+      "date": "2011-02-15",
+      "openInterest": 473345,
+      "mmLong": 166406,
+      "mmShort": 12172,
+      "mmNet": 154234
+    },
+    {
+      "date": "2011-02-22",
+      "openInterest": 502119,
+      "mmLong": 185082,
+      "mmShort": 16633,
+      "mmNet": 168449
+    },
+    {
+      "date": "2011-03-01",
+      "openInterest": 515784,
+      "mmLong": 199371,
+      "mmShort": 10555,
+      "mmNet": 188816
+    },
+    {
+      "date": "2011-03-08",
+      "openInterest": 515214,
+      "mmLong": 197377,
+      "mmShort": 8757,
+      "mmNet": 188620
+    },
+    {
+      "date": "2011-03-15",
+      "openInterest": 507760,
+      "mmLong": 187986,
+      "mmShort": 11748,
+      "mmNet": 176238
+    },
+    {
+      "date": "2011-03-22",
+      "openInterest": 509131,
+      "mmLong": 183912,
+      "mmShort": 5037,
+      "mmNet": 178875
+    },
+    {
+      "date": "2011-03-29",
+      "openInterest": 492087,
+      "mmLong": 196020,
+      "mmShort": 4603,
+      "mmNet": 191417
+    },
+    {
+      "date": "2011-04-05",
+      "openInterest": 508956,
+      "mmLong": 213018,
+      "mmShort": 6324,
+      "mmNet": 206694
+    },
+    {
+      "date": "2011-04-12",
+      "openInterest": 514871,
+      "mmLong": 208714,
+      "mmShort": 6810,
+      "mmNet": 201904
+    },
+    {
+      "date": "2011-04-19",
+      "openInterest": 537946,
+      "mmLong": 216243,
+      "mmShort": 4506,
+      "mmNet": 211737
+    },
+    {
+      "date": "2011-04-26",
+      "openInterest": 530132,
+      "mmLong": 207496,
+      "mmShort": 5079,
+      "mmNet": 202417
+    },
+    {
+      "date": "2011-05-03",
+      "openInterest": 522323,
+      "mmLong": 203624,
+      "mmShort": 10746,
+      "mmNet": 192878
+    },
+    {
+      "date": "2011-05-10",
+      "openInterest": 510151,
+      "mmLong": 191435,
+      "mmShort": 10461,
+      "mmNet": 180974
+    },
+    {
+      "date": "2011-05-17",
+      "openInterest": 509164,
+      "mmLong": 181722,
+      "mmShort": 7934,
+      "mmNet": 173788
+    },
+    {
+      "date": "2011-05-24",
+      "openInterest": 531180,
+      "mmLong": 191481,
+      "mmShort": 14589,
+      "mmNet": 176892
+    },
+    {
+      "date": "2011-05-31",
+      "openInterest": 501400,
+      "mmLong": 197416,
+      "mmShort": 10101,
+      "mmNet": 187315
+    },
+    {
+      "date": "2011-06-07",
+      "openInterest": 502251,
+      "mmLong": 203518,
+      "mmShort": 7648,
+      "mmNet": 195870
+    },
+    {
+      "date": "2011-06-14",
+      "openInterest": 497780,
+      "mmLong": 197429,
+      "mmShort": 9643,
+      "mmNet": 187786
+    },
+    {
+      "date": "2011-06-21",
+      "openInterest": 515016,
+      "mmLong": 213479,
+      "mmShort": 7220,
+      "mmNet": 206259
+    },
+    {
+      "date": "2011-06-28",
+      "openInterest": 495761,
+      "mmLong": 178804,
+      "mmShort": 9233,
+      "mmNet": 169571
+    },
+    {
+      "date": "2011-07-05",
+      "openInterest": 489782,
+      "mmLong": 173769,
+      "mmShort": 8346,
+      "mmNet": 165423
+    },
+    {
+      "date": "2011-07-12",
+      "openInterest": 520202,
+      "mmLong": 208383,
+      "mmShort": 9278,
+      "mmNet": 199105
+    },
+    {
+      "date": "2011-07-19",
+      "openInterest": 542342,
+      "mmLong": 220116,
+      "mmShort": 9827,
+      "mmNet": 210289
+    },
+    {
+      "date": "2011-07-26",
+      "openInterest": 536454,
+      "mmLong": 221551,
+      "mmShort": 8050,
+      "mmNet": 213501
+    },
+    {
+      "date": "2011-08-02",
+      "openInterest": 529403,
+      "mmLong": 237847,
+      "mmShort": 9023,
+      "mmNet": 228824
+    },
+    {
+      "date": "2011-08-09",
+      "openInterest": 510223,
+      "mmLong": 201303,
+      "mmShort": 9893,
+      "mmNet": 191410
+    },
+    {
+      "date": "2011-08-16",
+      "openInterest": 514107,
+      "mmLong": 213261,
+      "mmShort": 13386,
+      "mmNet": 199875
+    },
+    {
+      "date": "2011-08-23",
+      "openInterest": 528520,
+      "mmLong": 202430,
+      "mmShort": 10108,
+      "mmNet": 192322
+    },
+    {
+      "date": "2011-08-30",
+      "openInterest": 509326,
+      "mmLong": 189799,
+      "mmShort": 6727,
+      "mmNet": 183072
+    },
+    {
+      "date": "2011-09-06",
+      "openInterest": 523294,
+      "mmLong": 195197,
+      "mmShort": 7002,
+      "mmNet": 188195
+    },
+    {
+      "date": "2011-09-13",
+      "openInterest": 512068,
+      "mmLong": 182461,
+      "mmShort": 6192,
+      "mmNet": 176269
+    },
+    {
+      "date": "2011-09-20",
+      "openInterest": 499356,
+      "mmLong": 159718,
+      "mmShort": 8293,
+      "mmNet": 151425
+    },
+    {
+      "date": "2011-09-27",
+      "openInterest": 465414,
+      "mmLong": 136103,
+      "mmShort": 13628,
+      "mmNet": 122475
+    },
+    {
+      "date": "2011-10-04",
+      "openInterest": 436920,
+      "mmLong": 133320,
+      "mmShort": 12631,
+      "mmNet": 120689
+    },
+    {
+      "date": "2011-10-11",
+      "openInterest": 438090,
+      "mmLong": 134111,
+      "mmShort": 12090,
+      "mmNet": 122021
+    },
+    {
+      "date": "2011-10-18",
+      "openInterest": 437739,
+      "mmLong": 132678,
+      "mmShort": 14779,
+      "mmNet": 117899
+    },
+    {
+      "date": "2011-10-25",
+      "openInterest": 443723,
+      "mmLong": 141961,
+      "mmShort": 15391,
+      "mmNet": 126570
+    },
+    {
+      "date": "2011-11-01",
+      "openInterest": 442435,
+      "mmLong": 144879,
+      "mmShort": 11868,
+      "mmNet": 133011
+    },
+    {
+      "date": "2011-11-08",
+      "openInterest": 464982,
+      "mmLong": 155632,
+      "mmShort": 9577,
+      "mmNet": 146055
+    },
+    {
+      "date": "2011-11-15",
+      "openInterest": 470490,
+      "mmLong": 159850,
+      "mmShort": 8940,
+      "mmNet": 150910
+    },
+    {
+      "date": "2011-11-22",
+      "openInterest": 457070,
+      "mmLong": 146180,
+      "mmShort": 8498,
+      "mmNet": 137682
+    },
+    {
+      "date": "2011-11-29",
+      "openInterest": 423176,
+      "mmLong": 141009,
+      "mmShort": 7215,
+      "mmNet": 133794
+    },
+    {
+      "date": "2011-12-06",
+      "openInterest": 422956,
+      "mmLong": 146486,
+      "mmShort": 8794,
+      "mmNet": 137692
+    },
+    {
+      "date": "2011-12-13",
+      "openInterest": 427699,
+      "mmLong": 137811,
+      "mmShort": 10674,
+      "mmNet": 127137
+    },
+    {
+      "date": "2011-12-20",
+      "openInterest": 423465,
+      "mmLong": 124617,
+      "mmShort": 13147,
+      "mmNet": 111470
+    },
+    {
+      "date": "2011-12-27",
+      "openInterest": 418945,
+      "mmLong": 120594,
+      "mmShort": 14551,
+      "mmNet": 106043
+    },
+    {
+      "date": "2012-01-03",
+      "openInterest": 423275,
+      "mmLong": 121961,
+      "mmShort": 17399,
+      "mmNet": 104562
+    },
+    {
+      "date": "2012-01-10",
+      "openInterest": 417923,
+      "mmLong": 118994,
+      "mmShort": 15014,
+      "mmNet": 103980
+    },
+    {
+      "date": "2012-01-17",
+      "openInterest": 432838,
+      "mmLong": 120582,
+      "mmShort": 11927,
+      "mmNet": 108655
+    },
+    {
+      "date": "2012-01-24",
+      "openInterest": 427032,
+      "mmLong": 127512,
+      "mmShort": 10356,
+      "mmNet": 117156
+    },
+    {
+      "date": "2012-01-31",
+      "openInterest": 425133,
+      "mmLong": 149921,
+      "mmShort": 5973,
+      "mmNet": 143948
+    },
+    {
+      "date": "2012-02-07",
+      "openInterest": 436061,
+      "mmLong": 161575,
+      "mmShort": 5966,
+      "mmNet": 155609
+    },
+    {
+      "date": "2012-02-14",
+      "openInterest": 431164,
+      "mmLong": 156994,
+      "mmShort": 8005,
+      "mmNet": 148989
+    },
+    {
+      "date": "2012-02-21",
+      "openInterest": 456676,
+      "mmLong": 169144,
+      "mmShort": 8850,
+      "mmNet": 160294
+    },
+    {
+      "date": "2012-02-28",
+      "openInterest": 479044,
+      "mmLong": 184843,
+      "mmShort": 7700,
+      "mmNet": 177143
+    },
+    {
+      "date": "2012-03-06",
+      "openInterest": 443249,
+      "mmLong": 153286,
+      "mmShort": 11445,
+      "mmNet": 141841
+    },
+    {
+      "date": "2012-03-13",
+      "openInterest": 442319,
+      "mmLong": 146286,
+      "mmShort": 12668,
+      "mmNet": 133618
+    },
+    {
+      "date": "2012-03-20",
+      "openInterest": 431039,
+      "mmLong": 129938,
+      "mmShort": 16840,
+      "mmNet": 113098
+    },
+    {
+      "date": "2012-03-27",
+      "openInterest": 417304,
+      "mmLong": 136546,
+      "mmShort": 12463,
+      "mmNet": 124083
+    },
+    {
+      "date": "2012-04-03",
+      "openInterest": 407761,
+      "mmLong": 126887,
+      "mmShort": 13847,
+      "mmNet": 113040
+    },
+    {
+      "date": "2012-04-10",
+      "openInterest": 403989,
+      "mmLong": 119710,
+      "mmShort": 15480,
+      "mmNet": 104230
+    },
+    {
+      "date": "2012-04-17",
+      "openInterest": 398526,
+      "mmLong": 117770,
+      "mmShort": 10194,
+      "mmNet": 107576
+    },
+    {
+      "date": "2012-04-24",
+      "openInterest": 395389,
+      "mmLong": 115706,
+      "mmShort": 12356,
+      "mmNet": 103350
+    },
+    {
+      "date": "2012-05-01",
+      "openInterest": 411972,
+      "mmLong": 119865,
+      "mmShort": 9809,
+      "mmNet": 110056
+    },
+    {
+      "date": "2012-05-08",
+      "openInterest": 417798,
+      "mmLong": 113307,
+      "mmShort": 22935,
+      "mmNet": 90372
+    },
+    {
+      "date": "2012-05-15",
+      "openInterest": 422091,
+      "mmLong": 112920,
+      "mmShort": 32822,
+      "mmNet": 80098
+    },
+    {
+      "date": "2012-05-22",
+      "openInterest": 435706,
+      "mmLong": 113453,
+      "mmShort": 38808,
+      "mmNet": 74645
+    },
+    {
+      "date": "2012-05-29",
+      "openInterest": 419991,
+      "mmLong": 113383,
+      "mmShort": 40857,
+      "mmNet": 72526
+    },
+    {
+      "date": "2012-06-05",
+      "openInterest": 423941,
+      "mmLong": 124211,
+      "mmShort": 35621,
+      "mmNet": 88590
+    },
+    {
+      "date": "2012-06-12",
+      "openInterest": 412244,
+      "mmLong": 120365,
+      "mmShort": 32492,
+      "mmNet": 87873
+    },
+    {
+      "date": "2012-06-19",
+      "openInterest": 418492,
+      "mmLong": 121411,
+      "mmShort": 28260,
+      "mmNet": 93151
+    },
+    {
+      "date": "2012-06-26",
+      "openInterest": 413618,
+      "mmLong": 110884,
+      "mmShort": 33389,
+      "mmNet": 77495
+    },
+    {
+      "date": "2012-07-03",
+      "openInterest": 425068,
+      "mmLong": 125464,
+      "mmShort": 29245,
+      "mmNet": 96219
+    },
+    {
+      "date": "2012-07-10",
+      "openInterest": 429854,
+      "mmLong": 115071,
+      "mmShort": 34784,
+      "mmNet": 80287
+    },
+    {
+      "date": "2012-07-17",
+      "openInterest": 431317,
+      "mmLong": 109800,
+      "mmShort": 28444,
+      "mmNet": 81356
+    },
+    {
+      "date": "2012-07-24",
+      "openInterest": 420296,
+      "mmLong": 92963,
+      "mmShort": 33154,
+      "mmNet": 59809
+    },
+    {
+      "date": "2012-07-31",
+      "openInterest": 403403,
+      "mmLong": 105196,
+      "mmShort": 24339,
+      "mmNet": 80857
+    },
+    {
+      "date": "2012-08-07",
+      "openInterest": 388254,
+      "mmLong": 96887,
+      "mmShort": 27177,
+      "mmNet": 69710
+    },
+    {
+      "date": "2012-08-14",
+      "openInterest": 388187,
+      "mmLong": 95478,
+      "mmShort": 28822,
+      "mmNet": 66656
+    },
+    {
+      "date": "2012-08-21",
+      "openInterest": 398747,
+      "mmLong": 111063,
+      "mmShort": 19478,
+      "mmNet": 91585
+    },
+    {
+      "date": "2012-08-28",
+      "openInterest": 426559,
+      "mmLong": 127743,
+      "mmShort": 14577,
+      "mmNet": 113166
+    },
+    {
+      "date": "2012-09-04",
+      "openInterest": 444489,
+      "mmLong": 136347,
+      "mmShort": 13420,
+      "mmNet": 122927
+    },
+    {
+      "date": "2012-09-11",
+      "openInterest": 460531,
+      "mmLong": 147696,
+      "mmShort": 10083,
+      "mmNet": 137613
+    },
+    {
+      "date": "2012-09-18",
+      "openInterest": 478609,
+      "mmLong": 155972,
+      "mmShort": 11670,
+      "mmNet": 144302
+    },
+    {
+      "date": "2012-09-25",
+      "openInterest": 489516,
+      "mmLong": 167404,
+      "mmShort": 9176,
+      "mmNet": 158228
+    },
+    {
+      "date": "2012-10-02",
+      "openInterest": 480908,
+      "mmLong": 171822,
+      "mmShort": 8832,
+      "mmNet": 162990
+    },
+    {
+      "date": "2012-10-09",
+      "openInterest": 484359,
+      "mmLong": 177644,
+      "mmShort": 10171,
+      "mmNet": 167473
+    },
+    {
+      "date": "2012-10-16",
+      "openInterest": 462826,
+      "mmLong": 169829,
+      "mmShort": 11245,
+      "mmNet": 158584
+    },
+    {
+      "date": "2012-10-23",
+      "openInterest": 455836,
+      "mmLong": 159412,
+      "mmShort": 12776,
+      "mmNet": 146636
+    },
+    {
+      "date": "2012-10-30",
+      "openInterest": 454742,
+      "mmLong": 149389,
+      "mmShort": 13961,
+      "mmNet": 135428
+    },
+    {
+      "date": "2012-11-06",
+      "openInterest": 447154,
+      "mmLong": 128668,
+      "mmShort": 13499,
+      "mmNet": 115169
+    },
+    {
+      "date": "2012-11-13",
+      "openInterest": 459761,
+      "mmLong": 137972,
+      "mmShort": 13042,
+      "mmNet": 124930
+    },
+    {
+      "date": "2012-11-20",
+      "openInterest": 474129,
+      "mmLong": 147339,
+      "mmShort": 11400,
+      "mmNet": 135939
+    },
+    {
+      "date": "2012-11-27",
+      "openInterest": 479373,
+      "mmLong": 159947,
+      "mmShort": 7640,
+      "mmNet": 152307
+    },
+    {
+      "date": "2012-12-04",
+      "openInterest": 434416,
+      "mmLong": 134304,
+      "mmShort": 15559,
+      "mmNet": 118745
+    },
+    {
+      "date": "2012-12-11",
+      "openInterest": 433586,
+      "mmLong": 134234,
+      "mmShort": 14579,
+      "mmNet": 119655
+    },
+    {
+      "date": "2012-12-18",
+      "openInterest": 435742,
+      "mmLong": 130786,
+      "mmShort": 22755,
+      "mmNet": 108031
+    },
+    {
+      "date": "2012-12-24",
+      "openInterest": 426300,
+      "mmLong": 128403,
+      "mmShort": 29509,
+      "mmNet": 98894
+    },
+    {
+      "date": "2012-12-31",
+      "openInterest": 427991,
+      "mmLong": 124967,
+      "mmShort": 27848,
+      "mmNet": 97119
+    },
+    {
+      "date": "2013-01-08",
+      "openInterest": 441304,
+      "mmLong": 117603,
+      "mmShort": 30254,
+      "mmNet": 87349
+    },
+    {
+      "date": "2013-01-15",
+      "openInterest": 447773,
+      "mmLong": 118437,
+      "mmShort": 27333,
+      "mmNet": 91104
+    },
+    {
+      "date": "2013-01-22",
+      "openInterest": 461369,
+      "mmLong": 121758,
+      "mmShort": 23861,
+      "mmNet": 97897
+    },
+    {
+      "date": "2013-01-29",
+      "openInterest": 430718,
+      "mmLong": 111076,
+      "mmShort": 34575,
+      "mmNet": 76501
+    },
+    {
+      "date": "2013-02-05",
+      "openInterest": 423982,
+      "mmLong": 113058,
+      "mmShort": 34510,
+      "mmNet": 78548
+    },
+    {
+      "date": "2013-02-12",
+      "openInterest": 435088,
+      "mmLong": 113939,
+      "mmShort": 47357,
+      "mmNet": 66582
+    },
+    {
+      "date": "2013-02-19",
+      "openInterest": 447290,
+      "mmLong": 109507,
+      "mmShort": 66697,
+      "mmNet": 42810
+    },
+    {
+      "date": "2013-02-26",
+      "openInterest": 433858,
+      "mmLong": 112888,
+      "mmShort": 62035,
+      "mmNet": 50853
+    },
+    {
+      "date": "2013-03-05",
+      "openInterest": 434586,
+      "mmLong": 108352,
+      "mmShort": 67182,
+      "mmNet": 41170
+    },
+    {
+      "date": "2013-03-12",
+      "openInterest": 445651,
+      "mmLong": 112966,
+      "mmShort": 68642,
+      "mmNet": 44324
+    },
+    {
+      "date": "2013-03-19",
+      "openInterest": 440712,
+      "mmLong": 121388,
+      "mmShort": 56609,
+      "mmNet": 64779
+    },
+    {
+      "date": "2013-03-26",
+      "openInterest": 419727,
+      "mmLong": 110766,
+      "mmShort": 54831,
+      "mmNet": 55935
+    },
+    {
+      "date": "2013-04-02",
+      "openInterest": 417176,
+      "mmLong": 110504,
+      "mmShort": 66308,
+      "mmNet": 44196
+    },
+    {
+      "date": "2013-04-09",
+      "openInterest": 416513,
+      "mmLong": 113423,
+      "mmShort": 63436,
+      "mmNet": 49987
+    },
+    {
+      "date": "2013-04-16",
+      "openInterest": 413083,
+      "mmLong": 122687,
+      "mmShort": 54025,
+      "mmNet": 68662
+    },
+    {
+      "date": "2013-04-23",
+      "openInterest": 415074,
+      "mmLong": 119662,
+      "mmShort": 66743,
+      "mmNet": 52919
+    },
+    {
+      "date": "2013-04-30",
+      "openInterest": 421087,
+      "mmLong": 116815,
+      "mmShort": 65224,
+      "mmNet": 51591
+    },
+    {
+      "date": "2013-05-07",
+      "openInterest": 437931,
+      "mmLong": 115705,
+      "mmShort": 67172,
+      "mmNet": 48533
+    },
+    {
+      "date": "2013-05-14",
+      "openInterest": 443806,
+      "mmLong": 112533,
+      "mmShort": 73149,
+      "mmNet": 39384
+    },
+    {
+      "date": "2013-05-21",
+      "openInterest": 446087,
+      "mmLong": 113088,
+      "mmShort": 76730,
+      "mmNet": 36358
+    },
+    {
+      "date": "2013-05-28",
+      "openInterest": 411001,
+      "mmLong": 114281,
+      "mmShort": 67244,
+      "mmNet": 47037
+    },
+    {
+      "date": "2013-06-04",
+      "openInterest": 373061,
+      "mmLong": 112259,
+      "mmShort": 58671,
+      "mmNet": 53588
+    },
+    {
+      "date": "2013-06-11",
+      "openInterest": 373844,
+      "mmLong": 116492,
+      "mmShort": 61174,
+      "mmNet": 55318
+    },
+    {
+      "date": "2013-06-18",
+      "openInterest": 377106,
+      "mmLong": 110415,
+      "mmShort": 71162,
+      "mmNet": 39253
+    },
+    {
+      "date": "2013-06-25",
+      "openInterest": 390647,
+      "mmLong": 107441,
+      "mmShort": 77152,
+      "mmNet": 30289
+    },
+    {
+      "date": "2013-07-02",
+      "openInterest": 410399,
+      "mmLong": 103011,
+      "mmShort": 81627,
+      "mmNet": 21384
+    },
+    {
+      "date": "2013-07-09",
+      "openInterest": 431574,
+      "mmLong": 105942,
+      "mmShort": 82060,
+      "mmNet": 23882
+    },
+    {
+      "date": "2013-07-16",
+      "openInterest": 440283,
+      "mmLong": 106737,
+      "mmShort": 64896,
+      "mmNet": 41841
+    },
+    {
+      "date": "2013-07-23",
+      "openInterest": 434750,
+      "mmLong": 111993,
+      "mmShort": 56639,
+      "mmNet": 55354
+    },
+    {
+      "date": "2013-07-30",
+      "openInterest": 397035,
+      "mmLong": 108850,
+      "mmShort": 56821,
+      "mmNet": 52029
+    },
+    {
+      "date": "2013-08-06",
+      "openInterest": 396062,
+      "mmLong": 105340,
+      "mmShort": 70596,
+      "mmNet": 34744
+    },
+    {
+      "date": "2013-08-13",
+      "openInterest": 390547,
+      "mmLong": 100561,
+      "mmShort": 62573,
+      "mmNet": 37988
+    },
+    {
+      "date": "2013-08-20",
+      "openInterest": 385410,
+      "mmLong": 104483,
+      "mmShort": 56067,
+      "mmNet": 48416
+    },
+    {
+      "date": "2013-08-27",
+      "openInterest": 384102,
+      "mmLong": 105531,
+      "mmShort": 35142,
+      "mmNet": 70389
+    },
+    {
+      "date": "2013-09-03",
+      "openInterest": 388584,
+      "mmLong": 107642,
+      "mmShort": 32242,
+      "mmNet": 75400
+    },
+    {
+      "date": "2013-09-10",
+      "openInterest": 384164,
+      "mmLong": 100358,
+      "mmShort": 35578,
+      "mmNet": 64780
+    },
+    {
+      "date": "2013-09-17",
+      "openInterest": 384592,
+      "mmLong": 96370,
+      "mmShort": 41590,
+      "mmNet": 54780
+    },
+    {
+      "date": "2013-09-24",
+      "openInterest": 378216,
+      "mmLong": 99035,
+      "mmShort": 35023,
+      "mmNet": 64012
+    },
+    {
+      "date": "2013-10-01",
+      "openInterest": 374151,
+      "mmLong": 97777,
+      "mmShort": 36394,
+      "mmNet": 61383
+    },
+    {
+      "date": "2013-10-08",
+      "openInterest": 370406,
+      "mmLong": 97919,
+      "mmShort": 26363,
+      "mmNet": 71556
+    },
+    {
+      "date": "2013-10-15",
+      "openInterest": 381727,
+      "mmLong": 97326,
+      "mmShort": 44536,
+      "mmNet": 52790
+    },
+    {
+      "date": "2013-10-22",
+      "openInterest": 390369,
+      "mmLong": 105074,
+      "mmShort": 38476,
+      "mmNet": 66598
+    },
+    {
+      "date": "2013-10-29",
+      "openInterest": 387166,
+      "mmLong": 109627,
+      "mmShort": 21224,
+      "mmNet": 88403
+    },
+    {
+      "date": "2013-11-05",
+      "openInterest": 386796,
+      "mmLong": 105007,
+      "mmShort": 26923,
+      "mmNet": 78084
+    },
+    {
+      "date": "2013-11-12",
+      "openInterest": 403840,
+      "mmLong": 100760,
+      "mmShort": 54653,
+      "mmNet": 46107
+    },
+    {
+      "date": "2013-11-19",
+      "openInterest": 397590,
+      "mmLong": 97331,
+      "mmShort": 62800,
+      "mmNet": 34531
+    },
+    {
+      "date": "2013-11-26",
+      "openInterest": 394432,
+      "mmLong": 93619,
+      "mmShort": 77658,
+      "mmNet": 15961
+    },
+    {
+      "date": "2013-12-03",
+      "openInterest": 386436,
+      "mmLong": 93671,
+      "mmShort": 83730,
+      "mmNet": 9941
+    },
+    {
+      "date": "2013-12-10",
+      "openInterest": 377313,
+      "mmLong": 94330,
+      "mmShort": 78527,
+      "mmNet": 15803
+    },
+    {
+      "date": "2013-12-17",
+      "openInterest": 385432,
+      "mmLong": 93399,
+      "mmShort": 79637,
+      "mmNet": 13762
+    },
+    {
+      "date": "2013-12-24",
+      "openInterest": 384974,
+      "mmLong": 93958,
+      "mmShort": 82765,
+      "mmNet": 11193
+    },
+    {
+      "date": "2013-12-31",
+      "openInterest": 379550,
+      "mmLong": 96059,
+      "mmShort": 78334,
+      "mmNet": 17725
+    },
+    {
+      "date": "2014-01-07",
+      "openInterest": 383021,
+      "mmLong": 98659,
+      "mmShort": 74421,
+      "mmNet": 24238
+    },
+    {
+      "date": "2014-01-14",
+      "openInterest": 415426,
+      "mmLong": 104303,
+      "mmShort": 76033,
+      "mmNet": 28270
+    },
+    {
+      "date": "2014-01-21",
+      "openInterest": 410959,
+      "mmLong": 104723,
+      "mmShort": 74506,
+      "mmNet": 30217
+    },
+    {
+      "date": "2014-01-28",
+      "openInterest": 382739,
+      "mmLong": 109782,
+      "mmShort": 62544,
+      "mmNet": 47238
+    },
+    {
+      "date": "2014-02-04",
+      "openInterest": 368279,
+      "mmLong": 107407,
+      "mmShort": 63755,
+      "mmNet": 43652
+    },
+    {
+      "date": "2014-02-11",
+      "openInterest": 376973,
+      "mmLong": 116817,
+      "mmShort": 64731,
+      "mmNet": 52086
+    },
+    {
+      "date": "2014-02-18",
+      "openInterest": 390535,
+      "mmLong": 123273,
+      "mmShort": 54503,
+      "mmNet": 68770
+    },
+    {
+      "date": "2014-02-25",
+      "openInterest": 387503,
+      "mmLong": 127279,
+      "mmShort": 31023,
+      "mmNet": 96256
+    },
+    {
+      "date": "2014-03-04",
+      "openInterest": 393266,
+      "mmLong": 128351,
+      "mmShort": 27184,
+      "mmNet": 101167
+    },
+    {
+      "date": "2014-03-11",
+      "openInterest": 415340,
+      "mmLong": 127797,
+      "mmShort": 21766,
+      "mmNet": 106031
+    },
+    {
+      "date": "2014-03-18",
+      "openInterest": 420626,
+      "mmLong": 137216,
+      "mmShort": 16153,
+      "mmNet": 121063
+    },
+    {
+      "date": "2014-03-25",
+      "openInterest": 398264,
+      "mmLong": 125231,
+      "mmShort": 18218,
+      "mmNet": 107013
+    },
+    {
+      "date": "2014-04-01",
+      "openInterest": 363451,
+      "mmLong": 117969,
+      "mmShort": 26516,
+      "mmNet": 91453
+    },
+    {
+      "date": "2014-04-08",
+      "openInterest": 365400,
+      "mmLong": 109728,
+      "mmShort": 28201,
+      "mmNet": 81527
+    },
+    {
+      "date": "2014-04-15",
+      "openInterest": 369577,
+      "mmLong": 105454,
+      "mmShort": 32464,
+      "mmNet": 72990
+    },
+    {
+      "date": "2014-04-22",
+      "openInterest": 372593,
+      "mmLong": 105681,
+      "mmShort": 28575,
+      "mmNet": 77106
+    },
+    {
+      "date": "2014-04-29",
+      "openInterest": 378092,
+      "mmLong": 106919,
+      "mmShort": 29512,
+      "mmNet": 77407
+    },
+    {
+      "date": "2014-05-06",
+      "openInterest": 404700,
+      "mmLong": 119385,
+      "mmShort": 28746,
+      "mmNet": 90639
+    },
+    {
+      "date": "2014-05-13",
+      "openInterest": 397029,
+      "mmLong": 114561,
+      "mmShort": 32107,
+      "mmNet": 82454
+    },
+    {
+      "date": "2014-05-20",
+      "openInterest": 399371,
+      "mmLong": 112385,
+      "mmShort": 31232,
+      "mmNet": 81153
+    },
+    {
+      "date": "2014-05-27",
+      "openInterest": 397695,
+      "mmLong": 111146,
+      "mmShort": 53577,
+      "mmNet": 57569
+    },
+    {
+      "date": "2014-06-03",
+      "openInterest": 382141,
+      "mmLong": 111245,
+      "mmShort": 73063,
+      "mmNet": 38182
+    },
+    {
+      "date": "2014-06-10",
+      "openInterest": 378689,
+      "mmLong": 111795,
+      "mmShort": 73741,
+      "mmNet": 38054
+    },
+    {
+      "date": "2014-06-17",
+      "openInterest": 379843,
+      "mmLong": 113624,
+      "mmShort": 60065,
+      "mmNet": 53559
+    },
+    {
+      "date": "2014-06-24",
+      "openInterest": 392388,
+      "mmLong": 134571,
+      "mmShort": 34641,
+      "mmNet": 99930
+    },
+    {
+      "date": "2014-07-01",
+      "openInterest": 401813,
+      "mmLong": 149227,
+      "mmShort": 23273,
+      "mmNet": 125954
+    },
+    {
+      "date": "2014-07-08",
+      "openInterest": 410992,
+      "mmLong": 154719,
+      "mmShort": 20943,
+      "mmNet": 133776
+    },
+    {
+      "date": "2014-07-15",
+      "openInterest": 408368,
+      "mmLong": 149260,
+      "mmShort": 27173,
+      "mmNet": 122087
+    },
+    {
+      "date": "2014-07-22",
+      "openInterest": 405617,
+      "mmLong": 148121,
+      "mmShort": 22395,
+      "mmNet": 125726
+    },
+    {
+      "date": "2014-07-29",
+      "openInterest": 374467,
+      "mmLong": 135724,
+      "mmShort": 27094,
+      "mmNet": 108630
+    },
+    {
+      "date": "2014-08-05",
+      "openInterest": 360342,
+      "mmLong": 123819,
+      "mmShort": 33140,
+      "mmNet": 90679
+    },
+    {
+      "date": "2014-08-12",
+      "openInterest": 368114,
+      "mmLong": 138357,
+      "mmShort": 21930,
+      "mmNet": 116427
+    },
+    {
+      "date": "2014-08-19",
+      "openInterest": 366401,
+      "mmLong": 128398,
+      "mmShort": 25193,
+      "mmNet": 103205
+    },
+    {
+      "date": "2014-08-26",
+      "openInterest": 363608,
+      "mmLong": 118012,
+      "mmShort": 36830,
+      "mmNet": 81182
+    },
+    {
+      "date": "2014-09-02",
+      "openInterest": 371515,
+      "mmLong": 116120,
+      "mmShort": 53202,
+      "mmNet": 62918
+    },
+    {
+      "date": "2014-09-09",
+      "openInterest": 384341,
+      "mmLong": 118708,
+      "mmShort": 58501,
+      "mmNet": 60207
+    },
+    {
+      "date": "2014-09-16",
+      "openInterest": 386080,
+      "mmLong": 113659,
+      "mmShort": 73364,
+      "mmNet": 40295
+    },
+    {
+      "date": "2014-09-23",
+      "openInterest": 385788,
+      "mmLong": 110427,
+      "mmShort": 80297,
+      "mmNet": 30130
+    },
+    {
+      "date": "2014-09-30",
+      "openInterest": 379874,
+      "mmLong": 111264,
+      "mmShort": 80341,
+      "mmNet": 30923
+    },
+    {
+      "date": "2014-10-07",
+      "openInterest": 380087,
+      "mmLong": 110064,
+      "mmShort": 80201,
+      "mmNet": 29863
+    },
+    {
+      "date": "2014-10-14",
+      "openInterest": 397855,
+      "mmLong": 123582,
+      "mmShort": 81386,
+      "mmNet": 42196
+    },
+    {
+      "date": "2014-10-21",
+      "openInterest": 411057,
+      "mmLong": 132835,
+      "mmShort": 70347,
+      "mmNet": 62488
+    },
+    {
+      "date": "2014-10-28",
+      "openInterest": 414410,
+      "mmLong": 128420,
+      "mmShort": 68353,
+      "mmNet": 60067
+    },
+    {
+      "date": "2014-11-04",
+      "openInterest": 417377,
+      "mmLong": 113324,
+      "mmShort": 74519,
+      "mmNet": 38805
+    },
+    {
+      "date": "2014-11-11",
+      "openInterest": 443422,
+      "mmLong": 110478,
+      "mmShort": 79863,
+      "mmNet": 30615
+    },
+    {
+      "date": "2014-11-18",
+      "openInterest": 459657,
+      "mmLong": 119566,
+      "mmShort": 71166,
+      "mmNet": 48400
+    },
+    {
+      "date": "2014-11-25",
+      "openInterest": 388145,
+      "mmLong": 113999,
+      "mmShort": 59549,
+      "mmNet": 54450
+    },
+    {
+      "date": "2014-12-02",
+      "openInterest": 368121,
+      "mmLong": 117804,
+      "mmShort": 49170,
+      "mmNet": 68634
+    },
+    {
+      "date": "2014-12-09",
+      "openInterest": 375323,
+      "mmLong": 130648,
+      "mmShort": 39985,
+      "mmNet": 90663
+    },
+    {
+      "date": "2014-12-16",
+      "openInterest": 371743,
+      "mmLong": 127571,
+      "mmShort": 35746,
+      "mmNet": 91825
+    },
+    {
+      "date": "2014-12-23",
+      "openInterest": 375212,
+      "mmLong": 123087,
+      "mmShort": 40890,
+      "mmNet": 82197
+    },
+    {
+      "date": "2014-12-30",
+      "openInterest": 373982,
+      "mmLong": 124928,
+      "mmShort": 37878,
+      "mmNet": 87050
+    },
+    {
+      "date": "2015-01-06",
+      "openInterest": 394021,
+      "mmLong": 128325,
+      "mmShort": 34129,
+      "mmNet": 94196
+    },
+    {
+      "date": "2015-01-13",
+      "openInterest": 402108,
+      "mmLong": 132173,
+      "mmShort": 30232,
+      "mmNet": 101941
+    },
+    {
+      "date": "2015-01-20",
+      "openInterest": 430128,
+      "mmLong": 155602,
+      "mmShort": 26261,
+      "mmNet": 129341
+    },
+    {
+      "date": "2015-01-27",
+      "openInterest": 438279,
+      "mmLong": 173110,
+      "mmShort": 19873,
+      "mmNet": 153237
+    },
+    {
+      "date": "2015-02-03",
+      "openInterest": 419524,
+      "mmLong": 167310,
+      "mmShort": 18984,
+      "mmNet": 148326
+    },
+    {
+      "date": "2015-02-10",
+      "openInterest": 393232,
+      "mmLong": 140835,
+      "mmShort": 21298,
+      "mmNet": 119537
+    },
+    {
+      "date": "2015-02-17",
+      "openInterest": 389530,
+      "mmLong": 128595,
+      "mmShort": 32903,
+      "mmNet": 95692
+    },
+    {
+      "date": "2015-02-24",
+      "openInterest": 399307,
+      "mmLong": 124595,
+      "mmShort": 35108,
+      "mmNet": 89487
+    },
+    {
+      "date": "2015-03-03",
+      "openInterest": 405124,
+      "mmLong": 115279,
+      "mmShort": 42320,
+      "mmNet": 72959
+    },
+    {
+      "date": "2015-03-10",
+      "openInterest": 410918,
+      "mmLong": 107032,
+      "mmShort": 58359,
+      "mmNet": 48673
+    },
+    {
+      "date": "2015-03-17",
+      "openInterest": 429738,
+      "mmLong": 97847,
+      "mmShort": 78623,
+      "mmNet": 19224
+    },
+    {
+      "date": "2015-03-24",
+      "openInterest": 433767,
+      "mmLong": 98784,
+      "mmShort": 87349,
+      "mmNet": 11435
+    },
+    {
+      "date": "2015-03-31",
+      "openInterest": 387585,
+      "mmLong": 103808,
+      "mmShort": 67752,
+      "mmNet": 36056
+    },
+    {
+      "date": "2015-04-07",
+      "openInterest": 390571,
+      "mmLong": 112747,
+      "mmShort": 57072,
+      "mmNet": 55675
+    },
+    {
+      "date": "2015-04-14",
+      "openInterest": 395089,
+      "mmLong": 110439,
+      "mmShort": 62390,
+      "mmNet": 48049
+    },
+    {
+      "date": "2015-04-21",
+      "openInterest": 397379,
+      "mmLong": 108259,
+      "mmShort": 60134,
+      "mmNet": 48125
+    },
+    {
+      "date": "2015-04-28",
+      "openInterest": 403575,
+      "mmLong": 114952,
+      "mmShort": 64369,
+      "mmNet": 50583
+    },
+    {
+      "date": "2015-05-05",
+      "openInterest": 399988,
+      "mmLong": 98957,
+      "mmShort": 76100,
+      "mmNet": 22857
+    },
+    {
+      "date": "2015-05-12",
+      "openInterest": 405612,
+      "mmLong": 104207,
+      "mmShort": 76488,
+      "mmNet": 27719
+    },
+    {
+      "date": "2015-05-19",
+      "openInterest": 428597,
+      "mmLong": 132306,
+      "mmShort": 53689,
+      "mmNet": 78617
+    },
+    {
+      "date": "2015-05-26",
+      "openInterest": 411961,
+      "mmLong": 125069,
+      "mmShort": 58825,
+      "mmNet": 66244
+    },
+    {
+      "date": "2015-06-02",
+      "openInterest": 398724,
+      "mmLong": 125229,
+      "mmShort": 63482,
+      "mmNet": 61747
+    },
+    {
+      "date": "2015-06-09",
+      "openInterest": 406069,
+      "mmLong": 121125,
+      "mmShort": 83486,
+      "mmNet": 37639
+    },
+    {
+      "date": "2015-06-16",
+      "openInterest": 415718,
+      "mmLong": 124527,
+      "mmShort": 89529,
+      "mmNet": 34998
+    },
+    {
+      "date": "2015-06-23",
+      "openInterest": 430978,
+      "mmLong": 124843,
+      "mmShort": 84927,
+      "mmNet": 39916
+    },
+    {
+      "date": "2015-06-30",
+      "openInterest": 442301,
+      "mmLong": 115188,
+      "mmShort": 99565,
+      "mmNet": 15623
+    },
+    {
+      "date": "2015-07-07",
+      "openInterest": 452145,
+      "mmLong": 111482,
+      "mmShort": 109383,
+      "mmNet": 2099
+    },
+    {
+      "date": "2015-07-14",
+      "openInterest": 462664,
+      "mmLong": 108413,
+      "mmShort": 109536,
+      "mmNet": -1123
+    },
+    {
+      "date": "2015-07-21",
+      "openInterest": 459760,
+      "mmLong": 106297,
+      "mmShort": 119853,
+      "mmNet": -13556
+    },
+    {
+      "date": "2015-07-28",
+      "openInterest": 438282,
+      "mmLong": 106284,
+      "mmShort": 120917,
+      "mmNet": -14633
+    },
+    {
+      "date": "2015-08-04",
+      "openInterest": 434273,
+      "mmLong": 103573,
+      "mmShort": 114860,
+      "mmNet": -11287
+    },
+    {
+      "date": "2015-08-11",
+      "openInterest": 435489,
+      "mmLong": 108507,
+      "mmShort": 113937,
+      "mmNet": -5430
+    },
+    {
+      "date": "2015-08-18",
+      "openInterest": 432728,
+      "mmLong": 112075,
+      "mmShort": 104158,
+      "mmNet": 7917
+    },
+    {
+      "date": "2015-08-25",
+      "openInterest": 432154,
+      "mmLong": 119456,
+      "mmShort": 78842,
+      "mmNet": 40614
+    },
+    {
+      "date": "2015-09-01",
+      "openInterest": 410274,
+      "mmLong": 112641,
+      "mmShort": 72044,
+      "mmNet": 40597
+    },
+    {
+      "date": "2015-09-08",
+      "openInterest": 421732,
+      "mmLong": 112684,
+      "mmShort": 85859,
+      "mmNet": 26825
+    },
+    {
+      "date": "2015-09-15",
+      "openInterest": 413333,
+      "mmLong": 104300,
+      "mmShort": 95493,
+      "mmNet": 8807
+    },
+    {
+      "date": "2015-09-22",
+      "openInterest": 419304,
+      "mmLong": 107531,
+      "mmShort": 86702,
+      "mmNet": 20829
+    },
+    {
+      "date": "2015-09-29",
+      "openInterest": 415700,
+      "mmLong": 112633,
+      "mmShort": 72069,
+      "mmNet": 40564
+    },
+    {
+      "date": "2015-10-06",
+      "openInterest": 430228,
+      "mmLong": 115414,
+      "mmShort": 69576,
+      "mmNet": 45838
+    },
+    {
+      "date": "2015-10-13",
+      "openInterest": 435928,
+      "mmLong": 128350,
+      "mmShort": 51137,
+      "mmNet": 77213
+    },
+    {
+      "date": "2015-10-20",
+      "openInterest": 467792,
+      "mmLong": 156199,
+      "mmShort": 39855,
+      "mmNet": 116344
+    },
+    {
+      "date": "2015-10-27",
+      "openInterest": 466780,
+      "mmLong": 147660,
+      "mmShort": 33568,
+      "mmNet": 114092
+    },
+    {
+      "date": "2015-11-03",
+      "openInterest": 443900,
+      "mmLong": 116702,
+      "mmShort": 49495,
+      "mmNet": 67207
+    },
+    {
+      "date": "2015-11-10",
+      "openInterest": 436426,
+      "mmLong": 91880,
+      "mmShort": 75011,
+      "mmNet": 16869
+    },
+    {
+      "date": "2015-11-17",
+      "openInterest": 435376,
+      "mmLong": 90510,
+      "mmShort": 104433,
+      "mmNet": -13923
+    },
+    {
+      "date": "2015-11-24",
+      "openInterest": 397705,
+      "mmLong": 91059,
+      "mmShort": 107723,
+      "mmNet": -16664
+    },
+    {
+      "date": "2015-12-01",
+      "openInterest": 390940,
+      "mmLong": 89982,
+      "mmShort": 110548,
+      "mmNet": -20566
+    },
+    {
+      "date": "2015-12-08",
+      "openInterest": 394128,
+      "mmLong": 92488,
+      "mmShort": 109910,
+      "mmNet": -17422
+    },
+    {
+      "date": "2015-12-15",
+      "openInterest": 390944,
+      "mmLong": 83617,
+      "mmShort": 110836,
+      "mmNet": -27219
+    },
+    {
+      "date": "2015-12-22",
+      "openInterest": 405294,
+      "mmLong": 79979,
+      "mmShort": 100041,
+      "mmNet": -20062
+    },
+    {
+      "date": "2015-12-29",
+      "openInterest": 401880,
+      "mmLong": 76071,
+      "mmShort": 103272,
+      "mmNet": -27201
+    },
+    {
+      "date": "2016-01-05",
+      "openInterest": 413688,
+      "mmLong": 79732,
+      "mmShort": 95659,
+      "mmNet": -15927
+    },
+    {
+      "date": "2016-01-12",
+      "openInterest": 397565,
+      "mmLong": 82908,
+      "mmShort": 82816,
+      "mmNet": 92
+    },
+    {
+      "date": "2016-01-19",
+      "openInterest": 408835,
+      "mmLong": 84054,
+      "mmShort": 83615,
+      "mmNet": 439
+    },
+    {
+      "date": "2016-01-26",
+      "openInterest": 385350,
+      "mmLong": 95745,
+      "mmShort": 78942,
+      "mmNet": 16803
+    },
+    {
+      "date": "2016-02-02",
+      "openInterest": 379185,
+      "mmLong": 100566,
+      "mmShort": 71530,
+      "mmNet": 29036
+    },
+    {
+      "date": "2016-02-09",
+      "openInterest": 410833,
+      "mmLong": 121059,
+      "mmShort": 60423,
+      "mmNet": 60636
+    },
+    {
+      "date": "2016-02-16",
+      "openInterest": 428912,
+      "mmLong": 126219,
+      "mmShort": 45206,
+      "mmNet": 81013
+    },
+    {
+      "date": "2016-02-23",
+      "openInterest": 445290,
+      "mmLong": 141373,
+      "mmShort": 32276,
+      "mmNet": 109097
+    },
+    {
+      "date": "2016-03-01",
+      "openInterest": 450555,
+      "mmLong": 133823,
+      "mmShort": 29453,
+      "mmNet": 104370
+    },
+    {
+      "date": "2016-03-08",
+      "openInterest": 499110,
+      "mmLong": 160317,
+      "mmShort": 32890,
+      "mmNet": 127427
+    },
+    {
+      "date": "2016-03-15",
+      "openInterest": 493086,
+      "mmLong": 159202,
+      "mmShort": 29425,
+      "mmNet": 129777
+    },
+    {
+      "date": "2016-03-22",
+      "openInterest": 510579,
+      "mmLong": 174457,
+      "mmShort": 29558,
+      "mmNet": 144899
+    },
+    {
+      "date": "2016-03-29",
+      "openInterest": 480461,
+      "mmLong": 184135,
+      "mmShort": 29930,
+      "mmNet": 154205
+    },
+    {
+      "date": "2016-04-05",
+      "openInterest": 474094,
+      "mmLong": 186716,
+      "mmShort": 33958,
+      "mmNet": 152758
+    },
+    {
+      "date": "2016-04-12",
+      "openInterest": 504523,
+      "mmLong": 202500,
+      "mmShort": 31866,
+      "mmNet": 170634
+    },
+    {
+      "date": "2016-04-19",
+      "openInterest": 503331,
+      "mmLong": 208661,
+      "mmShort": 34554,
+      "mmNet": 174107
+    },
+    {
+      "date": "2016-04-26",
+      "openInterest": 497884,
+      "mmLong": 206476,
+      "mmShort": 34426,
+      "mmNet": 172050
+    },
+    {
+      "date": "2016-05-03",
+      "openInterest": 565774,
+      "mmLong": 248842,
+      "mmShort": 29947,
+      "mmNet": 218895
+    },
+    {
+      "date": "2016-05-10",
+      "openInterest": 579777,
+      "mmLong": 246782,
+      "mmShort": 35591,
+      "mmNet": 211191
+    },
+    {
+      "date": "2016-05-17",
+      "openInterest": 595077,
+      "mmLong": 247059,
+      "mmShort": 34618,
+      "mmNet": 212441
+    },
+    {
+      "date": "2016-05-24",
+      "openInterest": 542958,
+      "mmLong": 205180,
+      "mmShort": 48719,
+      "mmNet": 156461
+    },
+    {
+      "date": "2016-05-31",
+      "openInterest": 494321,
+      "mmLong": 192160,
+      "mmShort": 43549,
+      "mmNet": 148611
+    },
+    {
+      "date": "2016-06-07",
+      "openInterest": 496330,
+      "mmLong": 212061,
+      "mmShort": 34695,
+      "mmNet": 177366
+    },
+    {
+      "date": "2016-06-14",
+      "openInterest": 545357,
+      "mmLong": 257500,
+      "mmShort": 28260,
+      "mmNet": 229240
+    },
+    {
+      "date": "2016-06-21",
+      "openInterest": 571517,
+      "mmLong": 274936,
+      "mmShort": 24528,
+      "mmNet": 250408
+    },
+    {
+      "date": "2016-06-28",
+      "openInterest": 613792,
+      "mmLong": 285895,
+      "mmShort": 24845,
+      "mmNet": 261050
+    },
+    {
+      "date": "2016-07-05",
+      "openInterest": 652971,
+      "mmLong": 300070,
+      "mmShort": 26994,
+      "mmNet": 273076
+    },
+    {
+      "date": "2016-07-12",
+      "openInterest": 633020,
+      "mmLong": 296106,
+      "mmShort": 36977,
+      "mmNet": 259129
+    },
+    {
+      "date": "2016-07-19",
+      "openInterest": 617069,
+      "mmLong": 287317,
+      "mmShort": 34920,
+      "mmNet": 252397
+    },
+    {
+      "date": "2016-07-26",
+      "openInterest": 576325,
+      "mmLong": 278777,
+      "mmShort": 31356,
+      "mmNet": 247421
+    },
+    {
+      "date": "2016-08-02",
+      "openInterest": 582211,
+      "mmLong": 288542,
+      "mmShort": 33813,
+      "mmNet": 254729
+    },
+    {
+      "date": "2016-08-09",
+      "openInterest": 575399,
+      "mmLong": 281496,
+      "mmShort": 36244,
+      "mmNet": 245252
+    },
+    {
+      "date": "2016-08-16",
+      "openInterest": 572496,
+      "mmLong": 277152,
+      "mmShort": 34425,
+      "mmNet": 242727
+    },
+    {
+      "date": "2016-08-23",
+      "openInterest": 572973,
+      "mmLong": 284550,
+      "mmShort": 30866,
+      "mmNet": 253684
+    },
+    {
+      "date": "2016-08-30",
+      "openInterest": 558398,
+      "mmLong": 266680,
+      "mmShort": 35086,
+      "mmNet": 231594
+    },
+    {
+      "date": "2016-09-06",
+      "openInterest": 590656,
+      "mmLong": 291692,
+      "mmShort": 22157,
+      "mmNet": 269535
+    },
+    {
+      "date": "2016-09-13",
+      "openInterest": 575002,
+      "mmLong": 271631,
+      "mmShort": 28654,
+      "mmNet": 242977
+    },
+    {
+      "date": "2016-09-20",
+      "openInterest": 558791,
+      "mmLong": 246119,
+      "mmShort": 32972,
+      "mmNet": 213147
+    },
+    {
+      "date": "2016-09-27",
+      "openInterest": 583161,
+      "mmLong": 282151,
+      "mmShort": 26974,
+      "mmNet": 255177
+    },
+    {
+      "date": "2016-10-04",
+      "openInterest": 544824,
+      "mmLong": 244765,
+      "mmShort": 44649,
+      "mmNet": 200116
+    },
+    {
+      "date": "2016-10-11",
+      "openInterest": 500328,
+      "mmLong": 203033,
+      "mmShort": 54240,
+      "mmNet": 148793
+    },
+    {
+      "date": "2016-10-18",
+      "openInterest": 497061,
+      "mmLong": 190008,
+      "mmShort": 59054,
+      "mmNet": 130954
+    },
+    {
+      "date": "2016-10-25",
+      "openInterest": 507617,
+      "mmLong": 199094,
+      "mmShort": 55184,
+      "mmNet": 143910
+    },
+    {
+      "date": "2016-11-01",
+      "openInterest": 521506,
+      "mmLong": 203670,
+      "mmShort": 37403,
+      "mmNet": 166267
+    },
+    {
+      "date": "2016-11-08",
+      "openInterest": 528203,
+      "mmLong": 211670,
+      "mmShort": 38033,
+      "mmNet": 173637
+    },
+    {
+      "date": "2016-11-15",
+      "openInterest": 479237,
+      "mmLong": 178132,
+      "mmShort": 43452,
+      "mmNet": 134680
+    },
+    {
+      "date": "2016-11-22",
+      "openInterest": 461062,
+      "mmLong": 171864,
+      "mmShort": 47475,
+      "mmNet": 124389
+    },
+    {
+      "date": "2016-11-29",
+      "openInterest": 405661,
+      "mmLong": 162086,
+      "mmShort": 55145,
+      "mmNet": 106941
+    },
+    {
+      "date": "2016-12-06",
+      "openInterest": 393524,
+      "mmLong": 150856,
+      "mmShort": 68538,
+      "mmNet": 82318
+    },
+    {
+      "date": "2016-12-13",
+      "openInterest": 397034,
+      "mmLong": 146150,
+      "mmShort": 77432,
+      "mmNet": 68718
+    },
+    {
+      "date": "2016-12-20",
+      "openInterest": 398661,
+      "mmLong": 137588,
+      "mmShort": 83783,
+      "mmNet": 53805
+    },
+    {
+      "date": "2016-12-27",
+      "openInterest": 401513,
+      "mmLong": 130595,
+      "mmShort": 87229,
+      "mmNet": 43366
+    },
+    {
+      "date": "2017-01-03",
+      "openInterest": 424673,
+      "mmLong": 127786,
+      "mmShort": 91229,
+      "mmNet": 36557
+    },
+    {
+      "date": "2017-01-10",
+      "openInterest": 444001,
+      "mmLong": 135563,
+      "mmShort": 79884,
+      "mmNet": 55679
+    },
+    {
+      "date": "2017-01-17",
+      "openInterest": 467937,
+      "mmLong": 141566,
+      "mmShort": 82931,
+      "mmNet": 58635
+    },
+    {
+      "date": "2017-01-24",
+      "openInterest": 482374,
+      "mmLong": 135159,
+      "mmShort": 75405,
+      "mmNet": 59754
+    },
+    {
+      "date": "2017-01-31",
+      "openInterest": 398433,
+      "mmLong": 140663,
+      "mmShort": 70826,
+      "mmNet": 69837
+    },
+    {
+      "date": "2017-02-07",
+      "openInterest": 415543,
+      "mmLong": 142542,
+      "mmShort": 72393,
+      "mmNet": 70149
+    },
+    {
+      "date": "2017-02-14",
+      "openInterest": 415128,
+      "mmLong": 135739,
+      "mmShort": 72114,
+      "mmNet": 63625
+    },
+    {
+      "date": "2017-02-21",
+      "openInterest": 427168,
+      "mmLong": 142639,
+      "mmShort": 64597,
+      "mmNet": 78042
+    },
+    {
+      "date": "2017-02-28",
+      "openInterest": 446081,
+      "mmLong": 166437,
+      "mmShort": 52191,
+      "mmNet": 114246
+    },
+    {
+      "date": "2017-03-07",
+      "openInterest": 434401,
+      "mmLong": 150277,
+      "mmShort": 60030,
+      "mmNet": 90247
+    },
+    {
+      "date": "2017-03-14",
+      "openInterest": 426170,
+      "mmLong": 121179,
+      "mmShort": 74805,
+      "mmNet": 46374
+    },
+    {
+      "date": "2017-03-21",
+      "openInterest": 446880,
+      "mmLong": 130259,
+      "mmShort": 74064,
+      "mmNet": 56195
+    },
+    {
+      "date": "2017-03-28",
+      "openInterest": 449418,
+      "mmLong": 150879,
+      "mmShort": 59836,
+      "mmNet": 91043
+    },
+    {
+      "date": "2017-04-04",
+      "openInterest": 427808,
+      "mmLong": 163428,
+      "mmShort": 54302,
+      "mmNet": 109126
+    },
+    {
+      "date": "2017-04-11",
+      "openInterest": 456131,
+      "mmLong": 179841,
+      "mmShort": 46830,
+      "mmNet": 133011
+    },
+    {
+      "date": "2017-04-18",
+      "openInterest": 472263,
+      "mmLong": 199001,
+      "mmShort": 47765,
+      "mmNet": 151236
+    },
+    {
+      "date": "2017-04-25",
+      "openInterest": 475985,
+      "mmLong": 207394,
+      "mmShort": 47014,
+      "mmNet": 160380
+    },
+    {
+      "date": "2017-05-02",
+      "openInterest": 461905,
+      "mmLong": 195331,
+      "mmShort": 51720,
+      "mmNet": 143611
+    },
+    {
+      "date": "2017-05-09",
+      "openInterest": 433033,
+      "mmLong": 151419,
+      "mmShort": 55457,
+      "mmNet": 95962
+    },
+    {
+      "date": "2017-05-16",
+      "openInterest": 435021,
+      "mmLong": 132094,
+      "mmShort": 66226,
+      "mmNet": 65868
+    },
+    {
+      "date": "2017-05-23",
+      "openInterest": 462572,
+      "mmLong": 161893,
+      "mmShort": 50845,
+      "mmNet": 111048
+    },
+    {
+      "date": "2017-05-30",
+      "openInterest": 434246,
+      "mmLong": 175304,
+      "mmShort": 51171,
+      "mmNet": 124133
+    },
+    {
+      "date": "2017-06-06",
+      "openInterest": 494041,
+      "mmLong": 229476,
+      "mmShort": 63427,
+      "mmNet": 166049
+    },
+    {
+      "date": "2017-06-13",
+      "openInterest": 471134,
+      "mmLong": 214955,
+      "mmShort": 67459,
+      "mmNet": 147496
+    },
+    {
+      "date": "2017-06-20",
+      "openInterest": 445841,
+      "mmLong": 165035,
+      "mmShort": 65659,
+      "mmNet": 99376
+    },
+    {
+      "date": "2017-06-27",
+      "openInterest": 453144,
+      "mmLong": 144515,
+      "mmShort": 71860,
+      "mmNet": 72655
+    },
+    {
+      "date": "2017-07-03",
+      "openInterest": 457201,
+      "mmLong": 129780,
+      "mmShort": 96091,
+      "mmNet": 33689
+    },
+    {
+      "date": "2017-07-11",
+      "openInterest": 475669,
+      "mmLong": 123619,
+      "mmShort": 100397,
+      "mmNet": 23222
+    },
+    {
+      "date": "2017-07-18",
+      "openInterest": 484204,
+      "mmLong": 127028,
+      "mmShort": 98115,
+      "mmNet": 28913
+    },
+    {
+      "date": "2017-07-25",
+      "openInterest": 463827,
+      "mmLong": 136359,
+      "mmShort": 62735,
+      "mmNet": 73624
+    },
+    {
+      "date": "2017-08-01",
+      "openInterest": 448709,
+      "mmLong": 158082,
+      "mmShort": 39624,
+      "mmNet": 118458
+    },
+    {
+      "date": "2017-08-08",
+      "openInterest": 448727,
+      "mmLong": 164828,
+      "mmShort": 28843,
+      "mmNet": 135985
+    },
+    {
+      "date": "2017-08-15",
+      "openInterest": 477921,
+      "mmLong": 195433,
+      "mmShort": 18877,
+      "mmNet": 176556
+    },
+    {
+      "date": "2017-08-22",
+      "openInterest": 500443,
+      "mmLong": 209717,
+      "mmShort": 15638,
+      "mmNet": 194079
+    },
+    {
+      "date": "2017-08-29",
+      "openInterest": 538875,
+      "mmLong": 235065,
+      "mmShort": 13939,
+      "mmNet": 221126
+    },
+    {
+      "date": "2017-09-05",
+      "openInterest": 566817,
+      "mmLong": 251489,
+      "mmShort": 14301,
+      "mmNet": 237188
+    },
+    {
+      "date": "2017-09-12",
+      "openInterest": 580606,
+      "mmLong": 270413,
+      "mmShort": 16896,
+      "mmNet": 253517
+    },
+    {
+      "date": "2017-09-19",
+      "openInterest": 570096,
+      "mmLong": 251735,
+      "mmShort": 18353,
+      "mmNet": 233382
+    },
+    {
+      "date": "2017-09-26",
+      "openInterest": 549637,
+      "mmLong": 219134,
+      "mmShort": 23158,
+      "mmNet": 195976
+    },
+    {
+      "date": "2017-10-03",
+      "openInterest": 525127,
+      "mmLong": 204361,
+      "mmShort": 24917,
+      "mmNet": 179444
+    },
+    {
+      "date": "2017-10-10",
+      "openInterest": 520005,
+      "mmLong": 193154,
+      "mmShort": 21824,
+      "mmNet": 171330
+    },
+    {
+      "date": "2017-10-17",
+      "openInterest": 528800,
+      "mmLong": 196555,
+      "mmShort": 27040,
+      "mmNet": 169515
+    },
+    {
+      "date": "2017-10-24",
+      "openInterest": 526674,
+      "mmLong": 192701,
+      "mmShort": 24333,
+      "mmNet": 168368
+    },
+    {
+      "date": "2017-10-31",
+      "openInterest": 531918,
+      "mmLong": 182652,
+      "mmShort": 16687,
+      "mmNet": 165965
+    },
+    {
+      "date": "2017-11-07",
+      "openInterest": 536843,
+      "mmLong": 187782,
+      "mmShort": 17070,
+      "mmNet": 170712
+    },
+    {
+      "date": "2017-11-14",
+      "openInterest": 533054,
+      "mmLong": 190657,
+      "mmShort": 14559,
+      "mmNet": 176098
+    },
+    {
+      "date": "2017-11-21",
+      "openInterest": 531612,
+      "mmLong": 187292,
+      "mmShort": 14137,
+      "mmNet": 173155
+    },
+    {
+      "date": "2017-11-28",
+      "openInterest": 503810,
+      "mmLong": 208518,
+      "mmShort": 9978,
+      "mmNet": 198540
+    },
+    {
+      "date": "2017-12-05",
+      "openInterest": 472795,
+      "mmLong": 167174,
+      "mmShort": 32664,
+      "mmNet": 134510
+    },
+    {
+      "date": "2017-12-12",
+      "openInterest": 446618,
+      "mmLong": 123139,
+      "mmShort": 46913,
+      "mmNet": 76226
+    },
+    {
+      "date": "2017-12-19",
+      "openInterest": 453595,
+      "mmLong": 116642,
+      "mmShort": 35397,
+      "mmNet": 81245
+    },
+    {
+      "date": "2017-12-26",
+      "openInterest": 456470,
+      "mmLong": 127715,
+      "mmShort": 19957,
+      "mmNet": 107758
+    },
+    {
+      "date": "2018-01-02",
+      "openInterest": 500731,
+      "mmLong": 168423,
+      "mmShort": 20249,
+      "mmNet": 148174
+    },
+    {
+      "date": "2018-01-09",
+      "openInterest": 555455,
+      "mmLong": 216115,
+      "mmShort": 20065,
+      "mmNet": 196050
+    },
+    {
+      "date": "2018-01-16",
+      "openInterest": 582333,
+      "mmLong": 227373,
+      "mmShort": 25841,
+      "mmNet": 201532
+    },
+    {
+      "date": "2018-01-23",
+      "openInterest": 582421,
+      "mmLong": 236003,
+      "mmShort": 26467,
+      "mmNet": 209536
+    },
+    {
+      "date": "2018-01-30",
+      "openInterest": 559332,
+      "mmLong": 230597,
+      "mmShort": 23035,
+      "mmNet": 207562
+    },
+    {
+      "date": "2018-02-06",
+      "openInterest": 535321,
+      "mmLong": 206377,
+      "mmShort": 23448,
+      "mmNet": 182929
+    },
+    {
+      "date": "2018-02-13",
+      "openInterest": 511745,
+      "mmLong": 186183,
+      "mmShort": 16426,
+      "mmNet": 169757
+    },
+    {
+      "date": "2018-02-20",
+      "openInterest": 528154,
+      "mmLong": 190398,
+      "mmShort": 14943,
+      "mmNet": 175455
+    },
+    {
+      "date": "2018-02-27",
+      "openInterest": 532860,
+      "mmLong": 177475,
+      "mmShort": 27456,
+      "mmNet": 150019
+    },
+    {
+      "date": "2018-03-06",
+      "openInterest": 508100,
+      "mmLong": 172492,
+      "mmShort": 21786,
+      "mmNet": 150706
+    },
+    {
+      "date": "2018-03-13",
+      "openInterest": 526762,
+      "mmLong": 162337,
+      "mmShort": 26472,
+      "mmNet": 135865
+    },
+    {
+      "date": "2018-03-20",
+      "openInterest": 545499,
+      "mmLong": 148152,
+      "mmShort": 36345,
+      "mmNet": 111807
+    },
+    {
+      "date": "2018-03-27",
+      "openInterest": 529690,
+      "mmLong": 183080,
+      "mmShort": 20917,
+      "mmNet": 162163
+    },
+    {
+      "date": "2018-04-03",
+      "openInterest": 493141,
+      "mmLong": 155590,
+      "mmShort": 28948,
+      "mmNet": 126642
+    },
+    {
+      "date": "2018-04-10",
+      "openInterest": 499588,
+      "mmLong": 154044,
+      "mmShort": 28482,
+      "mmNet": 125562
+    },
+    {
+      "date": "2018-04-17",
+      "openInterest": 510229,
+      "mmLong": 157925,
+      "mmShort": 25287,
+      "mmNet": 132638
+    },
+    {
+      "date": "2018-04-24",
+      "openInterest": 506410,
+      "mmLong": 143258,
+      "mmShort": 43597,
+      "mmNet": 99661
+    },
+    {
+      "date": "2018-05-01",
+      "openInterest": 507756,
+      "mmLong": 119064,
+      "mmShort": 79747,
+      "mmNet": 39317
+    },
+    {
+      "date": "2018-05-08",
+      "openInterest": 491398,
+      "mmLong": 109508,
+      "mmShort": 67869,
+      "mmNet": 41639
+    },
+    {
+      "date": "2018-05-15",
+      "openInterest": 519958,
+      "mmLong": 103256,
+      "mmShort": 84258,
+      "mmNet": 18998
+    },
+    {
+      "date": "2018-05-22",
+      "openInterest": 502942,
+      "mmLong": 91411,
+      "mmShort": 74880,
+      "mmNet": 16531
+    },
+    {
+      "date": "2018-05-29",
+      "openInterest": 469382,
+      "mmLong": 107882,
+      "mmShort": 53881,
+      "mmNet": 54001
+    },
+    {
+      "date": "2018-06-05",
+      "openInterest": 450641,
+      "mmLong": 100027,
+      "mmShort": 49147,
+      "mmNet": 50880
+    },
+    {
+      "date": "2018-06-12",
+      "openInterest": 448695,
+      "mmLong": 104313,
+      "mmShort": 48809,
+      "mmNet": 55504
+    },
+    {
+      "date": "2018-06-19",
+      "openInterest": 468345,
+      "mmLong": 94297,
+      "mmShort": 83769,
+      "mmNet": 10528
+    },
+    {
+      "date": "2018-06-26",
+      "openInterest": 468573,
+      "mmLong": 94845,
+      "mmShort": 94869,
+      "mmNet": -24
+    },
+    {
+      "date": "2018-07-03",
+      "openInterest": 494164,
+      "mmLong": 104275,
+      "mmShort": 105529,
+      "mmNet": -1254
+    },
+    {
+      "date": "2018-07-10",
+      "openInterest": 503593,
+      "mmLong": 107402,
+      "mmShort": 109929,
+      "mmNet": -2527
+    },
+    {
+      "date": "2018-07-17",
+      "openInterest": 528278,
+      "mmLong": 107775,
+      "mmShort": 134224,
+      "mmNet": -26449
+    },
+    {
+      "date": "2018-07-24",
+      "openInterest": 496620,
+      "mmLong": 110249,
+      "mmShort": 146671,
+      "mmNet": -36422
+    },
+    {
+      "date": "2018-07-31",
+      "openInterest": 452655,
+      "mmLong": 110580,
+      "mmShort": 153108,
+      "mmNet": -42528
+    },
+    {
+      "date": "2018-08-07",
+      "openInterest": 459474,
+      "mmLong": 105849,
+      "mmShort": 171965,
+      "mmNet": -66116
+    },
+    {
+      "date": "2018-08-14",
+      "openInterest": 476739,
+      "mmLong": 104803,
+      "mmShort": 188127,
+      "mmNet": -83324
+    },
+    {
+      "date": "2018-08-21",
+      "openInterest": 483730,
+      "mmLong": 107143,
+      "mmShort": 197171,
+      "mmNet": -90028
+    },
+    {
+      "date": "2018-08-28",
+      "openInterest": 479283,
+      "mmLong": 105971,
+      "mmShort": 181743,
+      "mmNet": -75772
+    },
+    {
+      "date": "2018-09-04",
+      "openInterest": 473118,
+      "mmLong": 101651,
+      "mmShort": 184373,
+      "mmNet": -82722
+    },
+    {
+      "date": "2018-09-11",
+      "openInterest": 469450,
+      "mmLong": 100593,
+      "mmShort": 175812,
+      "mmNet": -75219
+    },
+    {
+      "date": "2018-09-18",
+      "openInterest": 469436,
+      "mmLong": 97904,
+      "mmShort": 180367,
+      "mmNet": -82463
+    },
+    {
+      "date": "2018-09-25",
+      "openInterest": 460279,
+      "mmLong": 98513,
+      "mmShort": 182190,
+      "mmNet": -83677
+    },
+    {
+      "date": "2018-10-02",
+      "openInterest": 459776,
+      "mmLong": 100671,
+      "mmShort": 180274,
+      "mmNet": -79603
+    },
+    {
+      "date": "2018-10-09",
+      "openInterest": 465253,
+      "mmLong": 82218,
+      "mmShort": 191672,
+      "mmNet": -109454
+    },
+    {
+      "date": "2018-10-16",
+      "openInterest": 474418,
+      "mmLong": 95333,
+      "mmShort": 144715,
+      "mmNet": -49382
+    },
+    {
+      "date": "2018-10-23",
+      "openInterest": 477832,
+      "mmLong": 99368,
+      "mmShort": 137484,
+      "mmNet": -38116
+    },
+    {
+      "date": "2018-10-30",
+      "openInterest": 474941,
+      "mmLong": 80105,
+      "mmShort": 135628,
+      "mmNet": -55523
+    },
+    {
+      "date": "2018-11-06",
+      "openInterest": 494911,
+      "mmLong": 82188,
+      "mmShort": 129634,
+      "mmNet": -47446
+    },
+    {
+      "date": "2018-11-13",
+      "openInterest": 539520,
+      "mmLong": 79529,
+      "mmShort": 158723,
+      "mmNet": -79194
+    },
+    {
+      "date": "2018-11-20",
+      "openInterest": 525940,
+      "mmLong": 84356,
+      "mmShort": 136207,
+      "mmNet": -51851
+    },
+    {
+      "date": "2018-11-27",
+      "openInterest": 442801,
+      "mmLong": 79992,
+      "mmShort": 138382,
+      "mmNet": -58390
+    },
+    {
+      "date": "2018-12-04",
+      "openInterest": 399919,
+      "mmLong": 99414,
+      "mmShort": 109201,
+      "mmNet": -9787
+    },
+    {
+      "date": "2018-12-11",
+      "openInterest": 402250,
+      "mmLong": 89942,
+      "mmShort": 90008,
+      "mmNet": -66
+    },
+    {
+      "date": "2018-12-18",
+      "openInterest": 412485,
+      "mmLong": 100828,
+      "mmShort": 89630,
+      "mmNet": 11198
+    },
+    {
+      "date": "2018-12-24",
+      "openInterest": 442727,
+      "mmLong": 119146,
+      "mmShort": 77178,
+      "mmNet": 41968
+    },
+    {
+      "date": "2018-12-31",
+      "openInterest": 451360,
+      "mmLong": 121205,
+      "mmShort": 71021,
+      "mmNet": 50184
+    },
+    {
+      "date": "2019-01-08",
+      "openInterest": 455232,
+      "mmLong": 112690,
+      "mmShort": 80219,
+      "mmNet": 32471
+    },
+    {
+      "date": "2019-01-15",
+      "openInterest": 501605,
+      "mmLong": 115651,
+      "mmShort": 90716,
+      "mmNet": 24935
+    },
+    {
+      "date": "2019-01-22",
+      "openInterest": 513509,
+      "mmLong": 105295,
+      "mmShort": 89085,
+      "mmNet": 16210
+    },
+    {
+      "date": "2019-01-29",
+      "openInterest": 483390,
+      "mmLong": 126404,
+      "mmShort": 94007,
+      "mmNet": 32397
+    },
+    {
+      "date": "2019-02-05",
+      "openInterest": 479736,
+      "mmLong": 134954,
+      "mmShort": 90079,
+      "mmNet": 44875
+    },
+    {
+      "date": "2019-02-12",
+      "openInterest": 476083,
+      "mmLong": 132365,
+      "mmShort": 89746,
+      "mmNet": 42619
+    },
+    {
+      "date": "2019-02-19",
+      "openInterest": 504639,
+      "mmLong": 166411,
+      "mmShort": 84034,
+      "mmNet": 82377
+    },
+    {
+      "date": "2019-02-26",
+      "openInterest": 501268,
+      "mmLong": 154217,
+      "mmShort": 75658,
+      "mmNet": 78559
+    },
+    {
+      "date": "2019-03-05",
+      "openInterest": 471311,
+      "mmLong": 125903,
+      "mmShort": 94656,
+      "mmNet": 31247
+    },
+    {
+      "date": "2019-03-12",
+      "openInterest": 530030,
+      "mmLong": 123293,
+      "mmShort": 105886,
+      "mmNet": 17407
+    },
+    {
+      "date": "2019-03-19",
+      "openInterest": 514163,
+      "mmLong": 123909,
+      "mmShort": 93434,
+      "mmNet": 30475
+    },
+    {
+      "date": "2019-03-26",
+      "openInterest": 509575,
+      "mmLong": 135373,
+      "mmShort": 77386,
+      "mmNet": 57987
+    },
+    {
+      "date": "2019-04-02",
+      "openInterest": 440170,
+      "mmLong": 110816,
+      "mmShort": 86198,
+      "mmNet": 24618
+    },
+    {
+      "date": "2019-04-09",
+      "openInterest": 447539,
+      "mmLong": 117917,
+      "mmShort": 80880,
+      "mmNet": 37037
+    },
+    {
+      "date": "2019-04-16",
+      "openInterest": 440581,
+      "mmLong": 96196,
+      "mmShort": 111583,
+      "mmNet": -15387
+    },
+    {
+      "date": "2019-04-23",
+      "openInterest": 440048,
+      "mmLong": 88989,
+      "mmShort": 122818,
+      "mmNet": -33829
+    },
+    {
+      "date": "2019-04-30",
+      "openInterest": 430011,
+      "mmLong": 95159,
+      "mmShort": 95083,
+      "mmNet": 76
+    },
+    {
+      "date": "2019-05-07",
+      "openInterest": 450039,
+      "mmLong": 102975,
+      "mmShort": 93428,
+      "mmNet": 9547
+    },
+    {
+      "date": "2019-05-14",
+      "openInterest": 517995,
+      "mmLong": 138467,
+      "mmShort": 85921,
+      "mmNet": 52546
+    },
+    {
+      "date": "2019-05-21",
+      "openInterest": 508643,
+      "mmLong": 114986,
+      "mmShort": 99049,
+      "mmNet": 15937
+    },
+    {
+      "date": "2019-05-28",
+      "openInterest": 505126,
+      "mmLong": 119314,
+      "mmShort": 93040,
+      "mmNet": 26274
+    },
+    {
+      "date": "2019-06-04",
+      "openInterest": 481495,
+      "mmLong": 159663,
+      "mmShort": 63481,
+      "mmNet": 96182
+    },
+    {
+      "date": "2019-06-11",
+      "openInterest": 496663,
+      "mmLong": 169640,
+      "mmShort": 40480,
+      "mmNet": 129160
+    },
+    {
+      "date": "2019-06-18",
+      "openInterest": 525636,
+      "mmLong": 191766,
+      "mmShort": 41250,
+      "mmNet": 150516
+    },
+    {
+      "date": "2019-06-25",
+      "openInterest": 577605,
+      "mmLong": 204918,
+      "mmShort": 27177,
+      "mmNet": 177741
+    },
+    {
+      "date": "2019-07-02",
+      "openInterest": 605949,
+      "mmLong": 214186,
+      "mmShort": 20099,
+      "mmNet": 194087
+    },
+    {
+      "date": "2019-07-09",
+      "openInterest": 598977,
+      "mmLong": 208301,
+      "mmShort": 25690,
+      "mmNet": 182611
+    },
+    {
+      "date": "2019-07-16",
+      "openInterest": 601900,
+      "mmLong": 211322,
+      "mmShort": 31263,
+      "mmNet": 180059
+    },
+    {
+      "date": "2019-07-23",
+      "openInterest": 616859,
+      "mmLong": 208153,
+      "mmShort": 29980,
+      "mmNet": 178173
+    },
+    {
+      "date": "2019-07-30",
+      "openInterest": 563298,
+      "mmLong": 215581,
+      "mmShort": 29868,
+      "mmNet": 185713
+    },
+    {
+      "date": "2019-08-06",
+      "openInterest": 600317,
+      "mmLong": 248687,
+      "mmShort": 21854,
+      "mmNet": 226833
+    },
+    {
+      "date": "2019-08-13",
+      "openInterest": 593962,
+      "mmLong": 245631,
+      "mmShort": 22020,
+      "mmNet": 223611
+    },
+    {
+      "date": "2019-08-20",
+      "openInterest": 594807,
+      "mmLong": 249696,
+      "mmShort": 19850,
+      "mmNet": 229846
+    },
+    {
+      "date": "2019-08-27",
+      "openInterest": 636183,
+      "mmLong": 258269,
+      "mmShort": 31553,
+      "mmNet": 226716
+    },
+    {
+      "date": "2019-09-03",
+      "openInterest": 634358,
+      "mmLong": 265175,
+      "mmShort": 33549,
+      "mmNet": 231626
+    },
+    {
+      "date": "2019-09-10",
+      "openInterest": 614753,
+      "mmLong": 239475,
+      "mmShort": 33294,
+      "mmNet": 206181
+    },
+    {
+      "date": "2019-09-17",
+      "openInterest": 630990,
+      "mmLong": 241936,
+      "mmShort": 28080,
+      "mmNet": 213856
+    },
+    {
+      "date": "2019-09-24",
+      "openInterest": 658944,
+      "mmLong": 265508,
+      "mmShort": 27637,
+      "mmNet": 237871
+    },
+    {
+      "date": "2019-10-01",
+      "openInterest": 604885,
+      "mmLong": 219990,
+      "mmShort": 29179,
+      "mmNet": 190811
+    },
+    {
+      "date": "2019-10-08",
+      "openInterest": 616957,
+      "mmLong": 231976,
+      "mmShort": 31475,
+      "mmNet": 200501
+    },
+    {
+      "date": "2019-10-15",
+      "openInterest": 607387,
+      "mmLong": 213987,
+      "mmShort": 38200,
+      "mmNet": 175787
+    },
+    {
+      "date": "2019-10-22",
+      "openInterest": 625528,
+      "mmLong": 218317,
+      "mmShort": 33879,
+      "mmNet": 184438
+    },
+    {
+      "date": "2019-10-29",
+      "openInterest": 643442,
+      "mmLong": 230664,
+      "mmShort": 32106,
+      "mmNet": 198558
+    },
+    {
+      "date": "2019-11-05",
+      "openInterest": 690181,
+      "mmLong": 233167,
+      "mmShort": 35920,
+      "mmNet": 197247
+    },
+    {
+      "date": "2019-11-12",
+      "openInterest": 708463,
+      "mmLong": 209432,
+      "mmShort": 33991,
+      "mmNet": 175441
+    },
+    {
+      "date": "2019-11-19",
+      "openInterest": 719211,
+      "mmLong": 221795,
+      "mmShort": 26596,
+      "mmNet": 195199
+    },
+    {
+      "date": "2019-11-26",
+      "openInterest": 669268,
+      "mmLong": 218724,
+      "mmShort": 24437,
+      "mmNet": 194287
+    },
+    {
+      "date": "2019-12-03",
+      "openInterest": 701016,
+      "mmLong": 232276,
+      "mmShort": 24314,
+      "mmNet": 207962
+    },
+    {
+      "date": "2019-12-10",
+      "openInterest": 690003,
+      "mmLong": 212929,
+      "mmShort": 29281,
+      "mmNet": 183648
+    },
+    {
+      "date": "2019-12-17",
+      "openInterest": 716987,
+      "mmLong": 228616,
+      "mmShort": 26895,
+      "mmNet": 201721
+    },
+    {
+      "date": "2019-12-24",
+      "openInterest": 748737,
+      "mmLong": 245366,
+      "mmShort": 26520,
+      "mmNet": 218846
+    },
+    {
+      "date": "2019-12-31",
+      "openInterest": 786166,
+      "mmLong": 258357,
+      "mmShort": 25625,
+      "mmNet": 232732
+    },
+    {
+      "date": "2020-01-07",
+      "openInterest": 785857,
+      "mmLong": 261083,
+      "mmShort": 31326,
+      "mmNet": 229757
+    },
+    {
+      "date": "2020-01-14",
+      "openInterest": 796883,
+      "mmLong": 262402,
+      "mmShort": 31943,
+      "mmNet": 230459
+    },
+    {
+      "date": "2020-01-21",
+      "openInterest": 793829,
+      "mmLong": 258269,
+      "mmShort": 34437,
+      "mmNet": 223832
+    },
+    {
+      "date": "2020-01-28",
+      "openInterest": 715539,
+      "mmLong": 254259,
+      "mmShort": 34321,
+      "mmNet": 219938
+    },
+    {
+      "date": "2020-02-04",
+      "openInterest": 654572,
+      "mmLong": 223762,
+      "mmShort": 42152,
+      "mmNet": 181610
+    },
+    {
+      "date": "2020-02-11",
+      "openInterest": 658024,
+      "mmLong": 231499,
+      "mmShort": 35828,
+      "mmNet": 195671
+    },
+    {
+      "date": "2020-02-18",
+      "openInterest": 715317,
+      "mmLong": 278286,
+      "mmShort": 39740,
+      "mmNet": 238546
+    },
+    {
+      "date": "2020-02-25",
+      "openInterest": 732917,
+      "mmLong": 263218,
+      "mmShort": 32372,
+      "mmNet": 230846
+    },
+    {
+      "date": "2020-03-03",
+      "openInterest": 691985,
+      "mmLong": 242921,
+      "mmShort": 27560,
+      "mmNet": 215361
+    },
+    {
+      "date": "2020-03-10",
+      "openInterest": 633470,
+      "mmLong": 220642,
+      "mmShort": 10457,
+      "mmNet": 210185
+    },
+    {
+      "date": "2020-03-17",
+      "openInterest": 573925,
+      "mmLong": 164979,
+      "mmShort": 10900,
+      "mmNet": 154079
+    },
+    {
+      "date": "2020-03-24",
+      "openInterest": 547334,
+      "mmLong": 158965,
+      "mmShort": 1556,
+      "mmNet": 157409
+    },
+    {
+      "date": "2020-03-31",
+      "openInterest": 495652,
+      "mmLong": 156820,
+      "mmShort": 4222,
+      "mmNet": 152598
+    },
+    {
+      "date": "2020-04-07",
+      "openInterest": 480050,
+      "mmLong": 157005,
+      "mmShort": 4523,
+      "mmNet": 152482
+    },
+    {
+      "date": "2020-04-14",
+      "openInterest": 489965,
+      "mmLong": 162412,
+      "mmShort": 7168,
+      "mmNet": 155244
+    },
+    {
+      "date": "2020-04-21",
+      "openInterest": 493158,
+      "mmLong": 155492,
+      "mmShort": 9221,
+      "mmNet": 146271
+    },
+    {
+      "date": "2020-04-28",
+      "openInterest": 500816,
+      "mmLong": 154025,
+      "mmShort": 7619,
+      "mmNet": 146406
+    },
+    {
+      "date": "2020-05-05",
+      "openInterest": 490343,
+      "mmLong": 142326,
+      "mmShort": 9085,
+      "mmNet": 133241
+    },
+    {
+      "date": "2020-05-12",
+      "openInterest": 496739,
+      "mmLong": 144015,
+      "mmShort": 21798,
+      "mmNet": 122217
+    },
+    {
+      "date": "2020-05-19",
+      "openInterest": 528205,
+      "mmLong": 153961,
+      "mmShort": 26897,
+      "mmNet": 127064
+    },
+    {
+      "date": "2020-05-26",
+      "openInterest": 519374,
+      "mmLong": 145566,
+      "mmShort": 32485,
+      "mmNet": 113081
+    },
+    {
+      "date": "2020-06-02",
+      "openInterest": 475745,
+      "mmLong": 133655,
+      "mmShort": 33300,
+      "mmNet": 100355
+    },
+    {
+      "date": "2020-06-09",
+      "openInterest": 475661,
+      "mmLong": 126407,
+      "mmShort": 35230,
+      "mmNet": 91177
+    },
+    {
+      "date": "2020-06-16",
+      "openInterest": 489563,
+      "mmLong": 135945,
+      "mmShort": 31257,
+      "mmNet": 104688
+    },
+    {
+      "date": "2020-06-23",
+      "openInterest": 532101,
+      "mmLong": 161593,
+      "mmShort": 32078,
+      "mmNet": 129515
+    },
+    {
+      "date": "2020-06-30",
+      "openInterest": 561628,
+      "mmLong": 173526,
+      "mmShort": 34971,
+      "mmNet": 138555
+    },
+    {
+      "date": "2020-07-07",
+      "openInterest": 572776,
+      "mmLong": 179810,
+      "mmShort": 40467,
+      "mmNet": 139343
+    },
+    {
+      "date": "2020-07-14",
+      "openInterest": 580175,
+      "mmLong": 177400,
+      "mmShort": 42427,
+      "mmNet": 134973
+    },
+    {
+      "date": "2020-07-21",
+      "openInterest": 603138,
+      "mmLong": 181256,
+      "mmShort": 40987,
+      "mmNet": 140269
+    },
+    {
+      "date": "2020-07-28",
+      "openInterest": 598629,
+      "mmLong": 159894,
+      "mmShort": 42758,
+      "mmNet": 117136
+    },
+    {
+      "date": "2020-08-04",
+      "openInterest": 561837,
+      "mmLong": 165357,
+      "mmShort": 51885,
+      "mmNet": 113472
+    },
+    {
+      "date": "2020-08-11",
+      "openInterest": 553345,
+      "mmLong": 155418,
+      "mmShort": 57726,
+      "mmNet": 97692
+    },
+    {
+      "date": "2020-08-18",
+      "openInterest": 544010,
+      "mmLong": 151016,
+      "mmShort": 55578,
+      "mmNet": 95438
+    },
+    {
+      "date": "2020-08-25",
+      "openInterest": 549282,
+      "mmLong": 145055,
+      "mmShort": 58206,
+      "mmNet": 86849
+    },
+    {
+      "date": "2020-09-01",
+      "openInterest": 547704,
+      "mmLong": 147175,
+      "mmShort": 49433,
+      "mmNet": 97742
+    },
+    {
+      "date": "2020-09-08",
+      "openInterest": 557457,
+      "mmLong": 155528,
+      "mmShort": 51236,
+      "mmNet": 104292
+    },
+    {
+      "date": "2020-09-15",
+      "openInterest": 578925,
+      "mmLong": 166571,
+      "mmShort": 55473,
+      "mmNet": 111098
+    },
+    {
+      "date": "2020-09-22",
+      "openInterest": 575877,
+      "mmLong": 144670,
+      "mmShort": 63222,
+      "mmNet": 81448
+    },
+    {
+      "date": "2020-09-29",
+      "openInterest": 562396,
+      "mmLong": 140320,
+      "mmShort": 45948,
+      "mmNet": 94372
+    },
+    {
+      "date": "2020-10-06",
+      "openInterest": 555555,
+      "mmLong": 139350,
+      "mmShort": 44738,
+      "mmNet": 94612
+    },
+    {
+      "date": "2020-10-13",
+      "openInterest": 553197,
+      "mmLong": 138169,
+      "mmShort": 56388,
+      "mmNet": 81781
+    },
+    {
+      "date": "2020-10-20",
+      "openInterest": 562993,
+      "mmLong": 149108,
+      "mmShort": 58543,
+      "mmNet": 90565
+    },
+    {
+      "date": "2020-10-27",
+      "openInterest": 560900,
+      "mmLong": 149140,
+      "mmShort": 47265,
+      "mmNet": 101875
+    },
+    {
+      "date": "2020-11-03",
+      "openInterest": 544774,
+      "mmLong": 140094,
+      "mmShort": 49399,
+      "mmNet": 90695
+    },
+    {
+      "date": "2020-11-10",
+      "openInterest": 547449,
+      "mmLong": 130105,
+      "mmShort": 50322,
+      "mmNet": 79783
+    },
+    {
+      "date": "2020-11-17",
+      "openInterest": 557533,
+      "mmLong": 139550,
+      "mmShort": 49103,
+      "mmNet": 90447
+    },
+    {
+      "date": "2020-11-24",
+      "openInterest": 555253,
+      "mmLong": 137503,
+      "mmShort": 52155,
+      "mmNet": 85348
+    },
+    {
+      "date": "2020-12-01",
+      "openInterest": 538042,
+      "mmLong": 134446,
+      "mmShort": 48903,
+      "mmNet": 85543
+    },
+    {
+      "date": "2020-12-08",
+      "openInterest": 549520,
+      "mmLong": 147844,
+      "mmShort": 49033,
+      "mmNet": 98811
+    },
+    {
+      "date": "2020-12-15",
+      "openInterest": 550366,
+      "mmLong": 151901,
+      "mmShort": 50022,
+      "mmNet": 101879
+    },
+    {
+      "date": "2020-12-21",
+      "openInterest": 560769,
+      "mmLong": 158194,
+      "mmShort": 50070,
+      "mmNet": 108124
+    },
+    {
+      "date": "2020-12-29",
+      "openInterest": 556414,
+      "mmLong": 159673,
+      "mmShort": 50678,
+      "mmNet": 108995
+    },
+    {
+      "date": "2021-01-05",
+      "openInterest": 568888,
+      "mmLong": 167096,
+      "mmShort": 50527,
+      "mmNet": 116569
+    },
+    {
+      "date": "2021-01-12",
+      "openInterest": 555538,
+      "mmLong": 131057,
+      "mmShort": 52823,
+      "mmNet": 78234
+    },
+    {
+      "date": "2021-01-19",
+      "openInterest": 541330,
+      "mmLong": 127161,
+      "mmShort": 49090,
+      "mmNet": 78071
+    },
+    {
+      "date": "2021-01-26",
+      "openInterest": 534574,
+      "mmLong": 142815,
+      "mmShort": 46416,
+      "mmNet": 96399
+    },
+    {
+      "date": "2021-02-02",
+      "openInterest": 520011,
+      "mmLong": 137062,
+      "mmShort": 49284,
+      "mmNet": 87778
+    },
+    {
+      "date": "2021-02-09",
+      "openInterest": 506741,
+      "mmLong": 134733,
+      "mmShort": 47093,
+      "mmNet": 87640
+    },
+    {
+      "date": "2021-02-16",
+      "openInterest": 503016,
+      "mmLong": 125997,
+      "mmShort": 58041,
+      "mmNet": 67956
+    },
+    {
+      "date": "2021-02-23",
+      "openInterest": 481125,
+      "mmLong": 125124,
+      "mmShort": 56001,
+      "mmNet": 69123
+    },
+    {
+      "date": "2021-03-02",
+      "openInterest": 467008,
+      "mmLong": 106608,
+      "mmShort": 60648,
+      "mmNet": 45960
+    },
+    {
+      "date": "2021-03-09",
+      "openInterest": 473871,
+      "mmLong": 96223,
+      "mmShort": 66793,
+      "mmNet": 29430
+    },
+    {
+      "date": "2021-03-16",
+      "openInterest": 476467,
+      "mmLong": 100669,
+      "mmShort": 59548,
+      "mmNet": 41121
+    },
+    {
+      "date": "2021-03-23",
+      "openInterest": 485457,
+      "mmLong": 107941,
+      "mmShort": 64420,
+      "mmNet": 43521
+    },
+    {
+      "date": "2021-03-30",
+      "openInterest": 467321,
+      "mmLong": 113009,
+      "mmShort": 69936,
+      "mmNet": 43073
+    },
+    {
+      "date": "2021-04-06",
+      "openInterest": 463353,
+      "mmLong": 121563,
+      "mmShort": 55091,
+      "mmNet": 66472
+    },
+    {
+      "date": "2021-04-13",
+      "openInterest": 460733,
+      "mmLong": 112070,
+      "mmShort": 58263,
+      "mmNet": 53807
+    },
+    {
+      "date": "2021-04-20",
+      "openInterest": 471738,
+      "mmLong": 116843,
+      "mmShort": 60419,
+      "mmNet": 56424
+    },
+    {
+      "date": "2021-04-27",
+      "openInterest": 473305,
+      "mmLong": 117144,
+      "mmShort": 66493,
+      "mmNet": 50651
+    },
+    {
+      "date": "2021-05-04",
+      "openInterest": 470341,
+      "mmLong": 117434,
+      "mmShort": 63809,
+      "mmNet": 53625
+    },
+    {
+      "date": "2021-05-11",
+      "openInterest": 498693,
+      "mmLong": 131295,
+      "mmShort": 49680,
+      "mmNet": 81615
+    },
+    {
+      "date": "2021-05-18",
+      "openInterest": 520410,
+      "mmLong": 141776,
+      "mmShort": 49786,
+      "mmNet": 91990
+    },
+    {
+      "date": "2021-05-25",
+      "openInterest": 510164,
+      "mmLong": 143862,
+      "mmShort": 36607,
+      "mmNet": 107255
+    },
+    {
+      "date": "2021-06-01",
+      "openInterest": 489198,
+      "mmLong": 147270,
+      "mmShort": 37297,
+      "mmNet": 109973
+    },
+    {
+      "date": "2021-06-08",
+      "openInterest": 491858,
+      "mmLong": 145037,
+      "mmShort": 37373,
+      "mmNet": 107664
+    },
+    {
+      "date": "2021-06-15",
+      "openInterest": 480127,
+      "mmLong": 138546,
+      "mmShort": 41754,
+      "mmNet": 96792
+    },
+    {
+      "date": "2021-06-22",
+      "openInterest": 453940,
+      "mmLong": 110038,
+      "mmShort": 47502,
+      "mmNet": 62536
+    },
+    {
+      "date": "2021-06-29",
+      "openInterest": 453360,
+      "mmLong": 115438,
+      "mmShort": 54056,
+      "mmNet": 61382
+    },
+    {
+      "date": "2021-07-06",
+      "openInterest": 465811,
+      "mmLong": 131218,
+      "mmShort": 53258,
+      "mmNet": 77960
+    },
+    {
+      "date": "2021-07-13",
+      "openInterest": 495798,
+      "mmLong": 135938,
+      "mmShort": 49647,
+      "mmNet": 86291
+    },
+    {
+      "date": "2021-07-20",
+      "openInterest": 490520,
+      "mmLong": 135163,
+      "mmShort": 44735,
+      "mmNet": 90428
+    },
+    {
+      "date": "2021-07-27",
+      "openInterest": 500187,
+      "mmLong": 131635,
+      "mmShort": 41405,
+      "mmNet": 90230
+    },
+    {
+      "date": "2021-08-03",
+      "openInterest": 485663,
+      "mmLong": 132920,
+      "mmShort": 43047,
+      "mmNet": 89873
+    },
+    {
+      "date": "2021-08-10",
+      "openInterest": 477232,
+      "mmLong": 111892,
+      "mmShort": 76489,
+      "mmNet": 35403
+    },
+    {
+      "date": "2021-08-17",
+      "openInterest": 485485,
+      "mmLong": 117272,
+      "mmShort": 58194,
+      "mmNet": 59078
+    },
+    {
+      "date": "2021-08-24",
+      "openInterest": 504735,
+      "mmLong": 126636,
+      "mmShort": 51192,
+      "mmNet": 75444
+    },
+    {
+      "date": "2021-08-31",
+      "openInterest": 507113,
+      "mmLong": 136555,
+      "mmShort": 54878,
+      "mmNet": 81677
+    },
+    {
+      "date": "2021-09-07",
+      "openInterest": 506772,
+      "mmLong": 129044,
+      "mmShort": 61449,
+      "mmNet": 67595
+    },
+    {
+      "date": "2021-09-14",
+      "openInterest": 506356,
+      "mmLong": 130837,
+      "mmShort": 59615,
+      "mmNet": 71222
+    },
+    {
+      "date": "2021-09-21",
+      "openInterest": 492765,
+      "mmLong": 119777,
+      "mmShort": 72933,
+      "mmNet": 46844
+    },
+    {
+      "date": "2021-09-28",
+      "openInterest": 490858,
+      "mmLong": 118923,
+      "mmShort": 88062,
+      "mmNet": 30861
+    },
+    {
+      "date": "2021-10-05",
+      "openInterest": 483789,
+      "mmLong": 126745,
+      "mmShort": 72579,
+      "mmNet": 54166
+    },
+    {
+      "date": "2021-10-12",
+      "openInterest": 484382,
+      "mmLong": 131668,
+      "mmShort": 73149,
+      "mmNet": 58519
+    },
+    {
+      "date": "2021-10-19",
+      "openInterest": 485974,
+      "mmLong": 124560,
+      "mmShort": 66761,
+      "mmNet": 57799
+    },
+    {
+      "date": "2021-10-26",
+      "openInterest": 509794,
+      "mmLong": 141280,
+      "mmShort": 54918,
+      "mmNet": 86362
+    },
+    {
+      "date": "2021-11-02",
+      "openInterest": 507616,
+      "mmLong": 136944,
+      "mmShort": 51705,
+      "mmNet": 85239
+    },
+    {
+      "date": "2021-11-09",
+      "openInterest": 571025,
+      "mmLong": 168133,
+      "mmShort": 42523,
+      "mmNet": 125610
+    },
+    {
+      "date": "2021-11-16",
+      "openInterest": 612612,
+      "mmLong": 185468,
+      "mmShort": 43083,
+      "mmNet": 142385
+    },
+    {
+      "date": "2021-11-23",
+      "openInterest": 559823,
+      "mmLong": 152273,
+      "mmShort": 46934,
+      "mmNet": 105339
+    },
+    {
+      "date": "2021-11-30",
+      "openInterest": 531868,
+      "mmLong": 137469,
+      "mmShort": 45384,
+      "mmNet": 92085
+    },
+    {
+      "date": "2021-12-07",
+      "openInterest": 499307,
+      "mmLong": 125067,
+      "mmShort": 44326,
+      "mmNet": 80741
+    },
+    {
+      "date": "2021-12-14",
+      "openInterest": 503709,
+      "mmLong": 121492,
+      "mmShort": 58075,
+      "mmNet": 63417
+    },
+    {
+      "date": "2021-12-21",
+      "openInterest": 500846,
+      "mmLong": 124120,
+      "mmShort": 52372,
+      "mmNet": 71748
+    },
+    {
+      "date": "2021-12-28",
+      "openInterest": 508912,
+      "mmLong": 130389,
+      "mmShort": 46726,
+      "mmNet": 83663
+    },
+    {
+      "date": "2022-01-04",
+      "openInterest": 502717,
+      "mmLong": 124252,
+      "mmShort": 44744,
+      "mmNet": 79508
+    },
+    {
+      "date": "2022-01-11",
+      "openInterest": 546516,
+      "mmLong": 119297,
+      "mmShort": 44987,
+      "mmNet": 74310
+    },
+    {
+      "date": "2022-01-18",
+      "openInterest": 539204,
+      "mmLong": 119807,
+      "mmShort": 48014,
+      "mmNet": 71793
+    },
+    {
+      "date": "2022-01-25",
+      "openInterest": 572078,
+      "mmLong": 140640,
+      "mmShort": 39265,
+      "mmNet": 101375
+    },
+    {
+      "date": "2022-02-01",
+      "openInterest": 515331,
+      "mmLong": 108309,
+      "mmShort": 58395,
+      "mmNet": 49914
+    },
+    {
+      "date": "2022-02-08",
+      "openInterest": 512842,
+      "mmLong": 117234,
+      "mmShort": 47767,
+      "mmNet": 69467
+    },
+    {
+      "date": "2022-02-15",
+      "openInterest": 558645,
+      "mmLong": 151530,
+      "mmShort": 43824,
+      "mmNet": 107706
+    },
+    {
+      "date": "2022-02-22",
+      "openInterest": 611488,
+      "mmLong": 183356,
+      "mmShort": 44380,
+      "mmNet": 138976
+    },
+    {
+      "date": "2022-03-01",
+      "openInterest": 615600,
+      "mmLong": 187215,
+      "mmShort": 38594,
+      "mmNet": 148621
+    },
+    {
+      "date": "2022-03-08",
+      "openInterest": 638502,
+      "mmLong": 181510,
+      "mmShort": 38537,
+      "mmNet": 142973
+    },
+    {
+      "date": "2022-03-15",
+      "openInterest": 617605,
+      "mmLong": 165597,
+      "mmShort": 39060,
+      "mmNet": 126537
+    },
+    {
+      "date": "2022-03-22",
+      "openInterest": 605191,
+      "mmLong": 152589,
+      "mmShort": 37457,
+      "mmNet": 115132
+    },
+    {
+      "date": "2022-03-29",
+      "openInterest": 574521,
+      "mmLong": 146486,
+      "mmShort": 38184,
+      "mmNet": 108302
+    },
+    {
+      "date": "2022-04-05",
+      "openInterest": 560666,
+      "mmLong": 148320,
+      "mmShort": 46693,
+      "mmNet": 101627
+    },
+    {
+      "date": "2022-04-12",
+      "openInterest": 577639,
+      "mmLong": 165244,
+      "mmShort": 48219,
+      "mmNet": 117025
+    },
+    {
+      "date": "2022-04-19",
+      "openInterest": 575202,
+      "mmLong": 157560,
+      "mmShort": 56294,
+      "mmNet": 101266
+    },
+    {
+      "date": "2022-04-26",
+      "openInterest": 557785,
+      "mmLong": 138215,
+      "mmShort": 57098,
+      "mmNet": 81117
+    },
+    {
+      "date": "2022-05-03",
+      "openInterest": 560441,
+      "mmLong": 128828,
+      "mmShort": 60981,
+      "mmNet": 67847
+    },
+    {
+      "date": "2022-05-10",
+      "openInterest": 571447,
+      "mmLong": 123931,
+      "mmShort": 61939,
+      "mmNet": 61992
+    },
+    {
+      "date": "2022-05-17",
+      "openInterest": 555756,
+      "mmLong": 115572,
+      "mmShort": 72212,
+      "mmNet": 43360
+    },
+    {
+      "date": "2022-05-24",
+      "openInterest": 530098,
+      "mmLong": 121174,
+      "mmShort": 60117,
+      "mmNet": 61057
+    },
+    {
+      "date": "2022-05-31",
+      "openInterest": 513722,
+      "mmLong": 112731,
+      "mmShort": 61938,
+      "mmNet": 50793
+    },
+    {
+      "date": "2022-06-07",
+      "openInterest": 494130,
+      "mmLong": 115215,
+      "mmShort": 57684,
+      "mmNet": 57531
+    },
+    {
+      "date": "2022-06-14",
+      "openInterest": 497456,
+      "mmLong": 109111,
+      "mmShort": 72206,
+      "mmNet": 36905
+    },
+    {
+      "date": "2022-06-21",
+      "openInterest": 500276,
+      "mmLong": 113220,
+      "mmShort": 63417,
+      "mmNet": 49803
+    },
+    {
+      "date": "2022-06-28",
+      "openInterest": 497005,
+      "mmLong": 110850,
+      "mmShort": 74748,
+      "mmNet": 36102
+    },
+    {
+      "date": "2022-07-05",
+      "openInterest": 498210,
+      "mmLong": 103472,
+      "mmShort": 86438,
+      "mmNet": 17034
+    },
+    {
+      "date": "2022-07-12",
+      "openInterest": 542493,
+      "mmLong": 91669,
+      "mmShort": 97802,
+      "mmNet": -6133
+    },
+    {
+      "date": "2022-07-19",
+      "openInterest": 524786,
+      "mmLong": 91056,
+      "mmShort": 109794,
+      "mmNet": -18738
+    },
+    {
+      "date": "2022-07-26",
+      "openInterest": 487515,
+      "mmLong": 92216,
+      "mmShort": 111309,
+      "mmNet": -19093
+    },
+    {
+      "date": "2022-08-02",
+      "openInterest": 459649,
+      "mmLong": 96634,
+      "mmShort": 80779,
+      "mmNet": 15855
+    },
+    {
+      "date": "2022-08-09",
+      "openInterest": 453540,
+      "mmLong": 100013,
+      "mmShort": 59279,
+      "mmNet": 40734
+    },
+    {
+      "date": "2022-08-16",
+      "openInterest": 453960,
+      "mmLong": 96765,
+      "mmShort": 60392,
+      "mmNet": 36373
+    },
+    {
+      "date": "2022-08-23",
+      "openInterest": 457762,
+      "mmLong": 95850,
+      "mmShort": 73739,
+      "mmNet": 22111
+    },
+    {
+      "date": "2022-08-30",
+      "openInterest": 459165,
+      "mmLong": 91761,
+      "mmShort": 79973,
+      "mmNet": 11788
+    },
+    {
+      "date": "2022-09-06",
+      "openInterest": 465908,
+      "mmLong": 85842,
+      "mmShort": 92804,
+      "mmNet": -6962
+    },
+    {
+      "date": "2022-09-13",
+      "openInterest": 463674,
+      "mmLong": 80300,
+      "mmShort": 98637,
+      "mmNet": -18337
+    },
+    {
+      "date": "2022-09-20",
+      "openInterest": 469395,
+      "mmLong": 78544,
+      "mmShort": 115239,
+      "mmNet": -36695
+    },
+    {
+      "date": "2022-09-27",
+      "openInterest": 457061,
+      "mmLong": 74171,
+      "mmShort": 117265,
+      "mmNet": -43094
+    },
+    {
+      "date": "2022-10-04",
+      "openInterest": 437065,
+      "mmLong": 82806,
+      "mmShort": 89681,
+      "mmNet": -6875
+    },
+    {
+      "date": "2022-10-11",
+      "openInterest": 431395,
+      "mmLong": 78365,
+      "mmShort": 83945,
+      "mmNet": -5580
+    },
+    {
+      "date": "2022-10-18",
+      "openInterest": 434701,
+      "mmLong": 73344,
+      "mmShort": 99042,
+      "mmNet": -25698
+    },
+    {
+      "date": "2022-10-25",
+      "openInterest": 456072,
+      "mmLong": 72016,
+      "mmShort": 110804,
+      "mmNet": -38788
+    },
+    {
+      "date": "2022-11-01",
+      "openInterest": 467276,
+      "mmLong": 78213,
+      "mmShort": 119614,
+      "mmNet": -41401
+    },
+    {
+      "date": "2022-11-08",
+      "openInterest": 488471,
+      "mmLong": 88059,
+      "mmShort": 104405,
+      "mmNet": -16346
+    },
+    {
+      "date": "2022-11-15",
+      "openInterest": 495171,
+      "mmLong": 95065,
+      "mmShort": 69608,
+      "mmNet": 25457
+    },
+    {
+      "date": "2022-11-22",
+      "openInterest": 449542,
+      "mmLong": 92161,
+      "mmShort": 72730,
+      "mmNet": 19431
+    },
+    {
+      "date": "2022-11-29",
+      "openInterest": 433661,
+      "mmLong": 88032,
+      "mmShort": 73312,
+      "mmNet": 14720
+    },
+    {
+      "date": "2022-12-06",
+      "openInterest": 422100,
+      "mmLong": 93629,
+      "mmShort": 70142,
+      "mmNet": 23487
+    },
+    {
+      "date": "2022-12-13",
+      "openInterest": 437040,
+      "mmLong": 103737,
+      "mmShort": 66288,
+      "mmNet": 37449
+    },
+    {
+      "date": "2022-12-20",
+      "openInterest": 436653,
+      "mmLong": 104813,
+      "mmShort": 65718,
+      "mmNet": 39095
+    },
+    {
+      "date": "2022-12-27",
+      "openInterest": 440040,
+      "mmLong": 106983,
+      "mmShort": 56106,
+      "mmNet": 50877
+    },
+    {
+      "date": "2023-01-03",
+      "openInterest": 449393,
+      "mmLong": 109140,
+      "mmShort": 54559,
+      "mmNet": 54581
+    },
+    {
+      "date": "2023-01-10",
+      "openInterest": 481519,
+      "mmLong": 116604,
+      "mmShort": 54795,
+      "mmNet": 61809
+    },
+    {
+      "date": "2023-01-17",
+      "openInterest": 491818,
+      "mmLong": 124222,
+      "mmShort": 54845,
+      "mmNet": 69377
+    },
+    {
+      "date": "2023-01-24",
+      "openInterest": 499927,
+      "mmLong": 131501,
+      "mmShort": 51622,
+      "mmNet": 79879
+    },
+    {
+      "date": "2023-01-31",
+      "openInterest": 471642,
+      "mmLong": 138125,
+      "mmShort": 53678,
+      "mmNet": 84447
+    },
+    {
+      "date": "2023-02-07",
+      "openInterest": 439755,
+      "mmLong": 115521,
+      "mmShort": 55945,
+      "mmNet": 59576
+    },
+    {
+      "date": "2023-02-14",
+      "openInterest": 426116,
+      "mmLong": 106106,
+      "mmShort": 64933,
+      "mmNet": 41173
+    },
+    {
+      "date": "2023-02-21",
+      "openInterest": 422648,
+      "mmLong": 104710,
+      "mmShort": 68004,
+      "mmNet": 36706
+    },
+    {
+      "date": "2023-02-28",
+      "openInterest": 426890,
+      "mmLong": 99425,
+      "mmShort": 72850,
+      "mmNet": 26575
+    },
+    {
+      "date": "2023-03-07",
+      "openInterest": 458474,
+      "mmLong": 103439,
+      "mmShort": 89040,
+      "mmNet": 14399
+    },
+    {
+      "date": "2023-03-14",
+      "openInterest": 459064,
+      "mmLong": 118560,
+      "mmShort": 58839,
+      "mmNet": 59721
+    },
+    {
+      "date": "2023-03-21",
+      "openInterest": 469874,
+      "mmLong": 125090,
+      "mmShort": 43861,
+      "mmNet": 81229
+    },
+    {
+      "date": "2023-03-28",
+      "openInterest": 478611,
+      "mmLong": 130530,
+      "mmShort": 31370,
+      "mmNet": 99160
+    },
+    {
+      "date": "2023-04-04",
+      "openInterest": 476592,
+      "mmLong": 142348,
+      "mmShort": 32217,
+      "mmNet": 110131
+    },
+    {
+      "date": "2023-04-11",
+      "openInterest": 476567,
+      "mmLong": 135015,
+      "mmShort": 30409,
+      "mmNet": 104606
+    },
+    {
+      "date": "2023-04-18",
+      "openInterest": 482254,
+      "mmLong": 137170,
+      "mmShort": 34474,
+      "mmNet": 102696
+    },
+    {
+      "date": "2023-04-25",
+      "openInterest": 473209,
+      "mmLong": 135979,
+      "mmShort": 33176,
+      "mmNet": 102803
+    },
+    {
+      "date": "2023-05-02",
+      "openInterest": 493804,
+      "mmLong": 143191,
+      "mmShort": 29401,
+      "mmNet": 113790
+    },
+    {
+      "date": "2023-05-09",
+      "openInterest": 518951,
+      "mmLong": 143463,
+      "mmShort": 32477,
+      "mmNet": 110986
+    },
+    {
+      "date": "2023-05-16",
+      "openInterest": 521832,
+      "mmLong": 139786,
+      "mmShort": 35803,
+      "mmNet": 103983
+    },
+    {
+      "date": "2023-05-23",
+      "openInterest": 479080,
+      "mmLong": 128550,
+      "mmShort": 35411,
+      "mmNet": 93139
+    },
+    {
+      "date": "2023-05-30",
+      "openInterest": 449515,
+      "mmLong": 122904,
+      "mmShort": 36201,
+      "mmNet": 86703
+    },
+    {
+      "date": "2023-06-06",
+      "openInterest": 436301,
+      "mmLong": 120985,
+      "mmShort": 27557,
+      "mmNet": 93428
+    },
+    {
+      "date": "2023-06-13",
+      "openInterest": 432898,
+      "mmLong": 110512,
+      "mmShort": 35869,
+      "mmNet": 74643
+    },
+    {
+      "date": "2023-06-20",
+      "openInterest": 438037,
+      "mmLong": 110314,
+      "mmShort": 34275,
+      "mmNet": 76039
+    },
+    {
+      "date": "2023-06-27",
+      "openInterest": 431861,
+      "mmLong": 108209,
+      "mmShort": 38534,
+      "mmNet": 69675
+    },
+    {
+      "date": "2023-07-03",
+      "openInterest": 448063,
+      "mmLong": 123017,
+      "mmShort": 39869,
+      "mmNet": 83148
+    },
+    {
+      "date": "2023-07-11",
+      "openInterest": 483170,
+      "mmLong": 124394,
+      "mmShort": 41951,
+      "mmNet": 82443
+    },
+    {
+      "date": "2023-07-18",
+      "openInterest": 482104,
+      "mmLong": 147644,
+      "mmShort": 32326,
+      "mmNet": 115318
+    },
+    {
+      "date": "2023-07-25",
+      "openInterest": 476176,
+      "mmLong": 132603,
+      "mmShort": 37316,
+      "mmNet": 95287
+    },
+    {
+      "date": "2023-08-01",
+      "openInterest": 439383,
+      "mmLong": 123802,
+      "mmShort": 43793,
+      "mmNet": 80009
+    },
+    {
+      "date": "2023-08-08",
+      "openInterest": 427759,
+      "mmLong": 114585,
+      "mmShort": 55979,
+      "mmNet": 58606
+    },
+    {
+      "date": "2023-08-15",
+      "openInterest": 433611,
+      "mmLong": 113146,
+      "mmShort": 83610,
+      "mmNet": 29536
+    },
+    {
+      "date": "2023-08-22",
+      "openInterest": 430239,
+      "mmLong": 105085,
+      "mmShort": 95976,
+      "mmNet": 9109
+    },
+    {
+      "date": "2023-08-29",
+      "openInterest": 442806,
+      "mmLong": 120609,
+      "mmShort": 81367,
+      "mmNet": 39242
+    },
+    {
+      "date": "2023-09-05",
+      "openInterest": 438672,
+      "mmLong": 120222,
+      "mmShort": 69857,
+      "mmNet": 50365
+    },
+    {
+      "date": "2023-09-12",
+      "openInterest": 441221,
+      "mmLong": 117737,
+      "mmShort": 83166,
+      "mmNet": 34571
+    },
+    {
+      "date": "2023-09-19",
+      "openInterest": 438078,
+      "mmLong": 121172,
+      "mmShort": 73782,
+      "mmNet": 47390
+    },
+    {
+      "date": "2023-09-26",
+      "openInterest": 435620,
+      "mmLong": 114668,
+      "mmShort": 91230,
+      "mmNet": 23438
+    },
+    {
+      "date": "2023-10-03",
+      "openInterest": 431226,
+      "mmLong": 100500,
+      "mmShort": 108061,
+      "mmNet": -7561
+    },
+    {
+      "date": "2023-10-10",
+      "openInterest": 436499,
+      "mmLong": 93934,
+      "mmShort": 120701,
+      "mmNet": -26767
+    },
+    {
+      "date": "2023-10-17",
+      "openInterest": 439581,
+      "mmLong": 104708,
+      "mmShort": 89605,
+      "mmNet": 15103
+    },
+    {
+      "date": "2023-10-24",
+      "openInterest": 463476,
+      "mmLong": 122456,
+      "mmShort": 66708,
+      "mmNet": 55748
+    },
+    {
+      "date": "2023-10-31",
+      "openInterest": 475808,
+      "mmLong": 140111,
+      "mmShort": 65271,
+      "mmNet": 74840
+    },
+    {
+      "date": "2023-11-07",
+      "openInterest": 484347,
+      "mmLong": 140609,
+      "mmShort": 62374,
+      "mmNet": 78235
+    },
+    {
+      "date": "2023-11-14",
+      "openInterest": 486634,
+      "mmLong": 132924,
+      "mmShort": 68609,
+      "mmNet": 64315
+    },
+    {
+      "date": "2023-11-21",
+      "openInterest": 508429,
+      "mmLong": 144381,
+      "mmShort": 65246,
+      "mmNet": 79135
+    },
+    {
+      "date": "2023-11-28",
+      "openInterest": 505658,
+      "mmLong": 169695,
+      "mmShort": 54802,
+      "mmNet": 114893
+    },
+    {
+      "date": "2023-12-05",
+      "openInterest": 487469,
+      "mmLong": 159907,
+      "mmShort": 50520,
+      "mmNet": 109387
+    },
+    {
+      "date": "2023-12-12",
+      "openInterest": 469939,
+      "mmLong": 149634,
+      "mmShort": 54106,
+      "mmNet": 95528
+    },
+    {
+      "date": "2023-12-19",
+      "openInterest": 481203,
+      "mmLong": 155697,
+      "mmShort": 47421,
+      "mmNet": 108276
+    },
+    {
+      "date": "2023-12-26",
+      "openInterest": 491343,
+      "mmLong": 152801,
+      "mmShort": 46347,
+      "mmNet": 106454
+    },
+    {
+      "date": "2024-01-02",
+      "openInterest": 500364,
+      "mmLong": 154384,
+      "mmShort": 45235,
+      "mmNet": 109149
+    },
+    {
+      "date": "2024-01-09",
+      "openInterest": 489849,
+      "mmLong": 134333,
+      "mmShort": 45874,
+      "mmNet": 88459
+    },
+    {
+      "date": "2024-01-16",
+      "openInterest": 489334,
+      "mmLong": 130931,
+      "mmShort": 47702,
+      "mmNet": 83229
+    },
+    {
+      "date": "2024-01-23",
+      "openInterest": 465872,
+      "mmLong": 111298,
+      "mmShort": 50265,
+      "mmNet": 61033
+    },
+    {
+      "date": "2024-01-30",
+      "openInterest": 430328,
+      "mmLong": 108093,
+      "mmShort": 52069,
+      "mmNet": 56024
+    },
+    {
+      "date": "2024-02-06",
+      "openInterest": 419121,
+      "mmLong": 114316,
+      "mmShort": 46247,
+      "mmNet": 68069
+    },
+    {
+      "date": "2024-02-13",
+      "openInterest": 420812,
+      "mmLong": 100642,
+      "mmShort": 66466,
+      "mmNet": 34176
+    },
+    {
+      "date": "2024-02-20",
+      "openInterest": 407063,
+      "mmLong": 98840,
+      "mmShort": 48917,
+      "mmNet": 49923
+    },
+    {
+      "date": "2024-02-27",
+      "openInterest": 411195,
+      "mmLong": 103885,
+      "mmShort": 47732,
+      "mmNet": 56153
+    },
+    {
+      "date": "2024-03-05",
+      "openInterest": 471616,
+      "mmLong": 145106,
+      "mmShort": 35343,
+      "mmNet": 109763
+    },
+    {
+      "date": "2024-03-12",
+      "openInterest": 516057,
+      "mmLong": 173994,
+      "mmShort": 32911,
+      "mmNet": 141083
+    },
+    {
+      "date": "2024-03-19",
+      "openInterest": 535047,
+      "mmLong": 172588,
+      "mmShort": 29692,
+      "mmNet": 142896
+    },
+    {
+      "date": "2024-03-26",
+      "openInterest": 503642,
+      "mmLong": 163006,
+      "mmShort": 27211,
+      "mmNet": 135795
+    },
+    {
+      "date": "2024-04-02",
+      "openInterest": 500045,
+      "mmLong": 173073,
+      "mmShort": 25993,
+      "mmNet": 147080
+    },
+    {
+      "date": "2024-04-09",
+      "openInterest": 505214,
+      "mmLong": 174617,
+      "mmShort": 32885,
+      "mmNet": 141732
+    },
+    {
+      "date": "2024-04-16",
+      "openInterest": 517193,
+      "mmLong": 169910,
+      "mmShort": 35174,
+      "mmNet": 134736
+    },
+    {
+      "date": "2024-04-23",
+      "openInterest": 516249,
+      "mmLong": 176400,
+      "mmShort": 34261,
+      "mmNet": 142139
+    },
+    {
+      "date": "2024-04-30",
+      "openInterest": 519791,
+      "mmLong": 171853,
+      "mmShort": 36826,
+      "mmNet": 135027
+    },
+    {
+      "date": "2024-05-07",
+      "openInterest": 529835,
+      "mmLong": 164780,
+      "mmShort": 38681,
+      "mmNet": 126099
+    },
+    {
+      "date": "2024-05-14",
+      "openInterest": 522952,
+      "mmLong": 171868,
+      "mmShort": 41433,
+      "mmNet": 130435
+    },
+    {
+      "date": "2024-05-21",
+      "openInterest": 530591,
+      "mmLong": 190605,
+      "mmShort": 42082,
+      "mmNet": 148523
+    },
+    {
+      "date": "2024-05-28",
+      "openInterest": 485430,
+      "mmLong": 174444,
+      "mmShort": 25616,
+      "mmNet": 148828
+    },
+    {
+      "date": "2024-06-04",
+      "openInterest": 447488,
+      "mmLong": 172560,
+      "mmShort": 20261,
+      "mmNet": 152299
+    },
+    {
+      "date": "2024-06-11",
+      "openInterest": 436857,
+      "mmLong": 168424,
+      "mmShort": 15459,
+      "mmNet": 152965
+    },
+    {
+      "date": "2024-06-18",
+      "openInterest": 444345,
+      "mmLong": 177639,
+      "mmShort": 17018,
+      "mmNet": 160621
+    },
+    {
+      "date": "2024-06-25",
+      "openInterest": 452190,
+      "mmLong": 174756,
+      "mmShort": 16554,
+      "mmNet": 158202
+    },
+    {
+      "date": "2024-07-02",
+      "openInterest": 454730,
+      "mmLong": 167688,
+      "mmShort": 16873,
+      "mmNet": 150815
+    },
+    {
+      "date": "2024-07-09",
+      "openInterest": 516324,
+      "mmLong": 181982,
+      "mmShort": 24515,
+      "mmNet": 157467
+    },
+    {
+      "date": "2024-07-16",
+      "openInterest": 579862,
+      "mmLong": 216502,
+      "mmShort": 31970,
+      "mmNet": 184532
+    },
+    {
+      "date": "2024-07-23",
+      "openInterest": 572306,
+      "mmLong": 197802,
+      "mmShort": 34942,
+      "mmNet": 162860
+    },
+    {
+      "date": "2024-07-30",
+      "openInterest": 510914,
+      "mmLong": 185586,
+      "mmShort": 33222,
+      "mmNet": 152364
+    },
+    {
+      "date": "2024-08-06",
+      "openInterest": 480645,
+      "mmLong": 180303,
+      "mmShort": 29517,
+      "mmNet": 150786
+    },
+    {
+      "date": "2024-08-13",
+      "openInterest": 505872,
+      "mmLong": 203844,
+      "mmShort": 25929,
+      "mmNet": 177915
+    },
+    {
+      "date": "2024-08-20",
+      "openInterest": 532867,
+      "mmLong": 222142,
+      "mmShort": 28837,
+      "mmNet": 193305
+    },
+    {
+      "date": "2024-08-27",
+      "openInterest": 521759,
+      "mmLong": 217976,
+      "mmShort": 17685,
+      "mmNet": 200291
+    },
+    {
+      "date": "2024-09-03",
+      "openInterest": 511136,
+      "mmLong": 212086,
+      "mmShort": 19996,
+      "mmNet": 192090
+    },
+    {
+      "date": "2024-09-10",
+      "openInterest": 511501,
+      "mmLong": 213645,
+      "mmShort": 23190,
+      "mmNet": 190455
+    },
+    {
+      "date": "2024-09-17",
+      "openInterest": 537627,
+      "mmLong": 241844,
+      "mmShort": 25489,
+      "mmNet": 216355
+    },
+    {
+      "date": "2024-09-24",
+      "openInterest": 564640,
+      "mmLong": 256435,
+      "mmShort": 37406,
+      "mmNet": 219029
+    },
+    {
+      "date": "2024-10-01",
+      "openInterest": 533107,
+      "mmLong": 247867,
+      "mmShort": 33405,
+      "mmNet": 214462
+    },
+    {
+      "date": "2024-10-08",
+      "openInterest": 520316,
+      "mmLong": 227596,
+      "mmShort": 33537,
+      "mmNet": 194059
+    },
+    {
+      "date": "2024-10-15",
+      "openInterest": 541232,
+      "mmLong": 233871,
+      "mmShort": 34450,
+      "mmNet": 199421
+    },
+    {
+      "date": "2024-10-22",
+      "openInterest": 573760,
+      "mmLong": 242427,
+      "mmShort": 37267,
+      "mmNet": 205160
+    },
+    {
+      "date": "2024-10-29",
+      "openInterest": 579468,
+      "mmLong": 234856,
+      "mmShort": 39683,
+      "mmNet": 195173
+    },
+    {
+      "date": "2024-11-05",
+      "openInterest": 558034,
+      "mmLong": 219687,
+      "mmShort": 36684,
+      "mmNet": 183003
+    },
+    {
+      "date": "2024-11-12",
+      "openInterest": 535981,
+      "mmLong": 203661,
+      "mmShort": 38365,
+      "mmNet": 165296
+    },
+    {
+      "date": "2024-11-19",
+      "openInterest": 502952,
+      "mmLong": 193355,
+      "mmShort": 38181,
+      "mmNet": 155174
+    },
+    {
+      "date": "2024-11-26",
+      "openInterest": 472660,
+      "mmLong": 203596,
+      "mmShort": 24306,
+      "mmNet": 179290
+    },
+    {
+      "date": "2024-12-03",
+      "openInterest": 462040,
+      "mmLong": 203580,
+      "mmShort": 22845,
+      "mmNet": 180735
+    },
+    {
+      "date": "2024-12-10",
+      "openInterest": 483346,
+      "mmLong": 218482,
+      "mmShort": 22404,
+      "mmNet": 196078
+    },
+    {
+      "date": "2024-12-17",
+      "openInterest": 466571,
+      "mmLong": 201880,
+      "mmShort": 18378,
+      "mmNet": 183502
+    },
+    {
+      "date": "2024-12-24",
+      "openInterest": 454646,
+      "mmLong": 186099,
+      "mmShort": 20602,
+      "mmNet": 165497
+    },
+    {
+      "date": "2024-12-31",
+      "openInterest": 458584,
+      "mmLong": 182128,
+      "mmShort": 15959,
+      "mmNet": 166169
+    },
+    {
+      "date": "2025-01-07",
+      "openInterest": 477043,
+      "mmLong": 191873,
+      "mmShort": 14232,
+      "mmNet": 177641
+    },
+    {
+      "date": "2025-01-14",
+      "openInterest": 526467,
+      "mmLong": 206968,
+      "mmShort": 11346,
+      "mmNet": 195622
+    },
+    {
+      "date": "2025-01-21",
+      "openInterest": 571387,
+      "mmLong": 226964,
+      "mmShort": 11095,
+      "mmNet": 215869
+    },
+    {
+      "date": "2025-01-28",
+      "openInterest": 577505,
+      "mmLong": 227871,
+      "mmShort": 17331,
+      "mmNet": 210540
+    },
+    {
+      "date": "2025-02-04",
+      "openInterest": 542004,
+      "mmLong": 240485,
+      "mmShort": 30952,
+      "mmNet": 209533
+    },
+    {
+      "date": "2025-02-11",
+      "openInterest": 528719,
+      "mmLong": 229071,
+      "mmShort": 34268,
+      "mmNet": 194803
+    },
+    {
+      "date": "2025-02-18",
+      "openInterest": 522330,
+      "mmLong": 222538,
+      "mmShort": 37209,
+      "mmNet": 185329
+    },
+    {
+      "date": "2025-02-25",
+      "openInterest": 512179,
+      "mmLong": 212694,
+      "mmShort": 32882,
+      "mmNet": 179812
+    },
+    {
+      "date": "2025-03-04",
+      "openInterest": 489270,
+      "mmLong": 204965,
+      "mmShort": 38307,
+      "mmNet": 166658
+    },
+    {
+      "date": "2025-03-11",
+      "openInterest": 511276,
+      "mmLong": 204907,
+      "mmShort": 37331,
+      "mmNet": 167576
+    },
+    {
+      "date": "2025-03-18",
+      "openInterest": 533566,
+      "mmLong": 220879,
+      "mmShort": 37045,
+      "mmNet": 183834
+    },
+    {
+      "date": "2025-03-25",
+      "openInterest": 511482,
+      "mmLong": 213505,
+      "mmShort": 38773,
+      "mmNet": 174732
+    },
+    {
+      "date": "2025-04-01",
+      "openInterest": 498746,
+      "mmLong": 204833,
+      "mmShort": 62834,
+      "mmNet": 141999
+    },
+    {
+      "date": "2025-04-08",
+      "openInterest": 445468,
+      "mmLong": 175393,
+      "mmShort": 44407,
+      "mmNet": 130986
+    },
+    {
+      "date": "2025-04-15",
+      "openInterest": 456628,
+      "mmLong": 168400,
+      "mmShort": 43546,
+      "mmNet": 124854
+    },
+    {
+      "date": "2025-04-22",
+      "openInterest": 465351,
+      "mmLong": 166360,
+      "mmShort": 45458,
+      "mmNet": 120902
+    },
+    {
+      "date": "2025-04-29",
+      "openInterest": 451868,
+      "mmLong": 150715,
+      "mmShort": 44820,
+      "mmNet": 105895
+    },
+    {
+      "date": "2025-05-06",
+      "openInterest": 452414,
+      "mmLong": 144383,
+      "mmShort": 42292,
+      "mmNet": 102091
+    },
+    {
+      "date": "2025-05-13",
+      "openInterest": 440842,
+      "mmLong": 144410,
+      "mmShort": 43183,
+      "mmNet": 101227
+    },
+    {
+      "date": "2025-05-20",
+      "openInterest": 448000,
+      "mmLong": 149149,
+      "mmShort": 41520,
+      "mmNet": 107629
+    },
+    {
+      "date": "2025-05-27",
+      "openInterest": 437538,
+      "mmLong": 147502,
+      "mmShort": 36686,
+      "mmNet": 110816
+    },
+    {
+      "date": "2025-06-03",
+      "openInterest": 415941,
+      "mmLong": 159966,
+      "mmShort": 36384,
+      "mmNet": 123582
+    },
+    {
+      "date": "2025-06-10",
+      "openInterest": 417143,
+      "mmLong": 160680,
+      "mmShort": 36589,
+      "mmNet": 124091
+    },
+    {
+      "date": "2025-06-17",
+      "openInterest": 441214,
+      "mmLong": 167646,
+      "mmShort": 37135,
+      "mmNet": 130511
+    },
+    {
+      "date": "2025-06-24",
+      "openInterest": 434958,
+      "mmLong": 163829,
+      "mmShort": 38701,
+      "mmNet": 125128
+    },
+    {
+      "date": "2025-07-01",
+      "openInterest": 437662,
+      "mmLong": 165086,
+      "mmShort": 34726,
+      "mmNet": 130360
+    },
+    {
+      "date": "2025-07-08",
+      "openInterest": 443144,
+      "mmLong": 164685,
+      "mmShort": 35743,
+      "mmNet": 128942
+    },
+    {
+      "date": "2025-07-15",
+      "openInterest": 448531,
+      "mmLong": 172657,
+      "mmShort": 35930,
+      "mmNet": 136727
+    },
+    {
+      "date": "2025-07-22",
+      "openInterest": 489423,
+      "mmLong": 194753,
+      "mmShort": 34819,
+      "mmNet": 159934
+    },
+    {
+      "date": "2025-07-29",
+      "openInterest": 445259,
+      "mmLong": 170918,
+      "mmShort": 36662,
+      "mmNet": 134256
+    },
+    {
+      "date": "2025-08-05",
+      "openInterest": 449647,
+      "mmLong": 186304,
+      "mmShort": 32317,
+      "mmNet": 153987
+    },
+    {
+      "date": "2025-08-12",
+      "openInterest": 446152,
+      "mmLong": 182337,
+      "mmShort": 34050,
+      "mmNet": 148287
+    },
+    {
+      "date": "2025-08-19",
+      "openInterest": 438541,
+      "mmLong": 173388,
+      "mmShort": 36003,
+      "mmNet": 137385
+    },
+    {
+      "date": "2025-08-26",
+      "openInterest": 443760,
+      "mmLong": 175494,
+      "mmShort": 33577,
+      "mmNet": 141917
+    },
+    {
+      "date": "2025-09-02",
+      "openInterest": 492908,
+      "mmLong": 196127,
+      "mmShort": 34625,
+      "mmNet": 161502
+    },
+    {
+      "date": "2025-09-09",
+      "openInterest": 509625,
+      "mmLong": 198907,
+      "mmShort": 35388,
+      "mmNet": 163519
+    },
+    {
+      "date": "2025-09-16",
+      "openInterest": 516221,
+      "mmLong": 195347,
+      "mmShort": 36376,
+      "mmNet": 158971
+    },
+    {
+      "date": "2025-09-23",
+      "openInterest": 528789,
+      "mmLong": 198826,
+      "mmShort": 38277,
+      "mmNet": 160549
+    },
+    {
+      "date": "2025-09-30",
+      "openInterest": 493748,
+      "mmLong": 184199,
+      "mmShort": 38972,
+      "mmNet": 145227
+    },
+    {
+      "date": "2025-10-07",
+      "openInterest": 485559,
+      "mmLong": 170587,
+      "mmShort": 40828,
+      "mmNet": 129759
+    },
+    {
+      "date": "2025-10-14",
+      "openInterest": 485788,
+      "mmLong": 152187,
+      "mmShort": 43877,
+      "mmNet": 108310
+    },
+    {
+      "date": "2025-10-21",
+      "openInterest": 472421,
+      "mmLong": 135503,
+      "mmShort": 43276,
+      "mmNet": 92227
+    },
+    {
+      "date": "2025-10-28",
+      "openInterest": 457122,
+      "mmLong": 138605,
+      "mmShort": 34446,
+      "mmNet": 104159
+    },
+    {
+      "date": "2025-11-04",
+      "openInterest": 450399,
+      "mmLong": 130688,
+      "mmShort": 30143,
+      "mmNet": 100545
+    },
+    {
+      "date": "2025-11-10",
+      "openInterest": 459997,
+      "mmLong": 134155,
+      "mmShort": 30068,
+      "mmNet": 104087
+    },
+    {
+      "date": "2025-11-18",
+      "openInterest": 471953,
+      "mmLong": 130222,
+      "mmShort": 32017,
+      "mmNet": 98205
+    },
+    {
+      "date": "2025-11-25",
+      "openInterest": 432946,
+      "mmLong": 136979,
+      "mmShort": 27670,
+      "mmNet": 109309
+    },
+    {
+      "date": "2025-12-02",
+      "openInterest": 418490,
+      "mmLong": 140143,
+      "mmShort": 19819,
+      "mmNet": 120324
+    },
+    {
+      "date": "2025-12-09",
+      "openInterest": 432569,
+      "mmLong": 143383,
+      "mmShort": 19835,
+      "mmNet": 123548
+    },
+    {
+      "date": "2025-12-16",
+      "openInterest": 471093,
+      "mmLong": 152873,
+      "mmShort": 20277,
+      "mmNet": 132596
+    },
+    {
+      "date": "2025-12-23",
+      "openInterest": 492103,
+      "mmLong": 160581,
+      "mmShort": 24311,
+      "mmNet": 136270
+    },
+    {
+      "date": "2025-12-30",
+      "openInterest": 481866,
+      "mmLong": 148642,
+      "mmShort": 22602,
+      "mmNet": 126040
+    },
+    {
+      "date": "2026-01-06",
+      "openInterest": 488116,
+      "mmLong": 146445,
+      "mmShort": 23232,
+      "mmNet": 123213
+    },
+    {
+      "date": "2026-01-13",
+      "openInterest": 527455,
+      "mmLong": 158825,
+      "mmShort": 24080,
+      "mmNet": 134745
+    },
+    {
+      "date": "2026-01-20",
+      "openInterest": 528004,
+      "mmLong": 163668,
+      "mmShort": 26224,
+      "mmNet": 137444
+    },
+    {
+      "date": "2026-01-27",
+      "openInterest": 488463,
+      "mmLong": 143321,
+      "mmShort": 25162,
+      "mmNet": 118159
+    },
+    {
+      "date": "2026-02-03",
+      "openInterest": 409694,
+      "mmLong": 118936,
+      "mmShort": 26864,
+      "mmNet": 92072
+    },
+    {
+      "date": "2026-02-10",
+      "openInterest": 404391,
+      "mmLong": 119232,
+      "mmShort": 27210,
+      "mmNet": 92022
+    },
+    {
+      "date": "2026-02-17",
+      "openInterest": 407078,
+      "mmLong": 123011,
+      "mmShort": 27118,
+      "mmNet": 95893
+    },
+    {
+      "date": "2026-02-24",
+      "openInterest": 420182,
+      "mmLong": 121233,
+      "mmShort": 25259,
+      "mmNet": 95974
+    },
+    {
+      "date": "2026-03-03",
+      "openInterest": 409789,
+      "mmLong": 123456,
+      "mmShort": 25539,
+      "mmNet": 97917
+    },
+    {
+      "date": "2026-03-10",
+      "openInterest": 413956,
+      "mmLong": 125077,
+      "mmShort": 26678,
+      "mmNet": 98399
+    },
+    {
+      "date": "2026-03-17",
+      "openInterest": 411388,
+      "mmLong": 130147,
+      "mmShort": 28104,
+      "mmNet": 102043
+    },
+    {
+      "date": "2026-03-24",
+      "openInterest": 403925,
+      "mmLong": 119562,
+      "mmShort": 27941,
+      "mmNet": 91621
+    },
+    {
+      "date": "2026-03-31",
+      "openInterest": 361409,
+      "mmLong": 120092,
+      "mmShort": 27278,
+      "mmNet": 92814
+    },
+    {
+      "date": "2026-04-07",
+      "openInterest": 354877,
+      "mmLong": 120726,
+      "mmShort": 30694,
+      "mmNet": 90032
+    },
+    {
+      "date": "2026-04-14",
+      "openInterest": 362274,
+      "mmLong": 125422,
+      "mmShort": 30281,
+      "mmNet": 95141
+    },
+    {
+      "date": "2026-04-21",
+      "openInterest": 365842,
+      "mmLong": 123681,
+      "mmShort": 30705,
+      "mmNet": 92976
+    },
+    {
+      "date": "2026-04-28",
+      "openInterest": 369530,
+      "mmLong": 122257,
+      "mmShort": 32505,
+      "mmNet": 89752
+    },
+    {
+      "date": "2026-05-05",
+      "openInterest": 367932,
+      "mmLong": 123353,
+      "mmShort": 29099,
+      "mmNet": 94254
+    },
+    {
+      "date": "2026-05-12",
+      "openInterest": 376496,
+      "mmLong": 127242,
+      "mmShort": 29227,
+      "mmNet": 98015
+    },
+    {
+      "date": "2026-05-19",
+      "openInterest": 379325,
+      "mmLong": 122894,
+      "mmShort": 29354,
+      "mmNet": 93540
+    },
+    {
+      "date": "2026-05-26",
+      "openInterest": 353489,
+      "mmLong": 124277,
+      "mmShort": 26831,
+      "mmNet": 97446
+    },
+    {
+      "date": "2026-06-02",
+      "openInterest": 326052,
+      "mmLong": 129367,
+      "mmShort": 17188,
+      "mmNet": 112179
+    },
+    {
+      "date": "2026-06-09",
+      "openInterest": 332709,
+      "mmLong": 126280,
+      "mmShort": 20417,
+      "mmNet": 105863
+    },
+    {
+      "date": "2026-06-16",
+      "openInterest": 339330,
+      "mmLong": 128043,
+      "mmShort": 14322,
+      "mmNet": 113721
+    },
+    {
+      "date": "2026-06-23",
+      "openInterest": 352167,
+      "mmLong": 131102,
+      "mmShort": 15707,
+      "mmNet": 115395
+    },
+    {
+      "date": "2026-06-30",
+      "openInterest": 369541,
+      "mmLong": 134577,
+      "mmShort": 14486,
+      "mmNet": 120091
+    },
+    {
+      "date": "2026-07-07",
+      "openInterest": 371776,
+      "mmLong": 134941,
+      "mmShort": 18780,
+      "mmNet": 116161
+    },
+    {
+      "date": "2026-07-14",
+      "openInterest": 383689,
+      "mmLong": 136905,
+      "mmShort": 16126,
+      "mmNet": 120779
+    },
+    {
+      "date": "2026-07-21",
+      "openInterest": 383368,
+      "mmLong": 141487,
+      "mmShort": 16656,
+      "mmNet": 124831
+    },
+    {
+      "date": "2026-07-28",
+      "openInterest": 384603,
+      "mmLong": 135093,
+      "mmShort": 15298,
+      "mmNet": 119795
+    },
+    {
+      "date": "2026-08-04",
+      "openInterest": 371551,
+      "mmLong": 139809,
+      "mmShort": 9043,
+      "mmNet": 130766
+    },
+    {
+      "date": "2026-08-11",
+      "openInterest": 400309,
+      "mmLong": 148634,
+      "mmShort": 10972,
+      "mmNet": 137662
+    },
+    {
+      "date": "2026-08-18",
+      "openInterest": 406260,
+      "mmLong": 154595,
+      "mmShort": 12947,
+      "mmNet": 141648
+    },
+    {
+      "date": "2026-08-25",
+      "openInterest": 427957,
+      "mmLong": 159819,
+      "mmShort": 15072,
+      "mmNet": 144747
+    },
+    {
+      "date": "2026-09-01",
+      "openInterest": 415196,
+      "mmLong": 149721,
+      "mmShort": 12950,
+      "mmNet": 136771
+    },
+    {
+      "date": "2026-09-08",
+      "openInterest": 411227,
+      "mmLong": 145804,
+      "mmShort": 10832,
+      "mmNet": 134972
+    },
+    {
+      "date": "2026-09-15",
+      "openInterest": 409899,
+      "mmLong": 142394,
+      "mmShort": 9278,
+      "mmNet": 133116
+    },
+    {
+      "date": "2026-09-22",
+      "openInterest": 412800,
+      "mmLong": 135699,
+      "mmShort": 8310,
+      "mmNet": 127389
+    },
+    {
+      "date": "2026-09-29",
+      "openInterest": 406456,
+      "mmLong": 131711,
+      "mmShort": 11393,
+      "mmNet": 120318
+    },
+    {
+      "date": "2026-10-06",
+      "openInterest": 396109,
+      "mmLong": 127101,
+      "mmShort": 16114,
+      "mmNet": 110987
+    },
+    {
+      "date": "2026-10-13",
+      "openInterest": 396345,
+      "mmLong": 124747,
+      "mmShort": 17658,
+      "mmNet": 107089
+    },
+    {
+      "date": "2026-10-20",
+      "openInterest": 402279,
+      "mmLong": 120970,
+      "mmShort": 16764,
+      "mmNet": 104206
+    },
+    {
+      "date": "2026-10-27",
+      "openInterest": 396810,
+      "mmLong": 122508,
+      "mmShort": 16946,
+      "mmNet": 105562
+    },
+    {
+      "date": "2026-11-03",
+      "openInterest": 399169,
+      "mmLong": 122283,
+      "mmShort": 18669,
+      "mmNet": 103614
+    },
+    {
+      "date": "2026-11-10",
+      "openInterest": 404725,
+      "mmLong": 127406,
+      "mmShort": 15065,
+      "mmNet": 112341
+    },
+    {
+      "date": "2026-11-17",
+      "openInterest": 407834,
+      "mmLong": 121994,
+      "mmShort": 19052,
+      "mmNet": 102942
+    },
+    {
+      "date": "2026-11-24",
+      "openInterest": 373563,
+      "mmLong": 122882,
+      "mmShort": 21471,
+      "mmNet": 101411
+    },
+    {
+      "date": "2026-12-01",
+      "openInterest": 349733,
+      "mmLong": 120824,
+      "mmShort": 28530,
+      "mmNet": 92294
+    },
+    {
+      "date": "2026-12-08",
+      "openInterest": 352525,
+      "mmLong": 124338,
+      "mmShort": 25487,
+      "mmNet": 98851
+    }
+  ]
+}
