@@ -82,7 +82,6 @@ def route_specs():
         _spec("/api/earnings", group="earnings", ttl=360),
         _spec("/api/insider-buying", group="insiders", ttl=720),
         _spec("/api/institutions-list", group="institutions", ttl=10080),
-        _spec("/api/top-stories", group="content", ttl=60, optional=True),
         _spec("/api/blog/articles", {"limit":50,"offset":0}, group="content", ttl=60, optional=True),
     ]
 
