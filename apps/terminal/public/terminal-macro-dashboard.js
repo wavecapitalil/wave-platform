@@ -528,6 +528,28 @@
     if(selected===id&&document.getElementById('macroDialog').open)details();
   }
   function open(id,button){selected=id;opener=button;details();loadComponents(id);loadBreakdown(id);document.getElementById('macroDialog').showModal();document.getElementById('macroDialogClose').focus();}
+  function frozenConsensus(record){return {value:record.value,unit:record.unit,sa:record.sa,period:record.period,source:record.source,captured_at:record.captured_at,access_verified:true,provenance:record.provenance,event_id:record.event_id};}
+  function applyFrozen(series, records){
+    function fit(row, stamp){
+      var release=Date.parse(stamp);
+      return records.find(function(record){
+        var captured=Date.parse(record.captured_at), scheduled=Date.parse(record.release_time);
+        return record.series===series.id&&record.period===row.period&&record.access_verified===true&&record.unit===series.unit&&record.sa===series.sa&&typeof record.value==='number'&&Number.isFinite(record.value)&&/^https:\/\//.test(record.source||'')&&Number.isFinite(release)&&Number.isFinite(captured)&&captured<release&&captured<=Date.now()&&Number.isFinite(scheduled)&&Math.abs(scheduled-release)<1000;
+      });
+    }
+    (series.releases||[]).forEach(function(row){if(!row.consensus){var found=fit(row, row.released_at);if(found)row.consensus=frozenConsensus(found);}});
+    (series.calendar||[]).forEach(function(row){if(!row.consensus){var found=fit(row, row.scheduled_at);if(found)row.consensus=frozenConsensus(found);}});
+  }
+  async function fillConsensus(data){
+    var present=(data.series||[]).some(function(series){return (series.releases||[]).concat(series.calendar||[]).some(function(row){return row.consensus;});});
+    if(present)return;
+    try{
+      var response=await fetch('data/macro-consensus.json');if(!response.ok)return;
+      var snapshot=await response.json();
+      (data.series||[]).forEach(function(series){applyFrozen(series, snapshot.records||[]);});
+      if(!data.consensus_generated_at)data.consensus_generated_at=snapshot.generated_at||'';
+    }catch(e){}
+  }
   window.loadMacroDashboard=async function(){
     var generation=++state.generation,host=document.getElementById('macroDashboard');
     state.breakdownRegistry=null;state.breakdowns={};registryPromise=null;ensureRegistry();
@@ -536,6 +558,7 @@
     try{
       var response=await fetch(API+'/api/macro-series');if(!response.ok)throw Error('Unavailable');
       var data=await response.json();if(!Array.isArray(data.series)||data.country!=='US')throw Error('Invalid data');
+      await fillConsensus(data);
       if(generation!==state.generation)return;state.series=data.series;state.histories={};state.components={};render();
       if(window.WaveDataLog)WaveDataLog.record('macro:biquote',{section:'US Macro',metric:t('Pre-release consensus','צפי לפני פרסום'),source:'biquote.io',pulledAt:data.consensus_generated_at||'',coverage:t('US high-importance events mapped onto macro indicators','אירועי ארה״ב בחשיבות גבוהה שמופו למדדי מקרו'),notes:t('Provider biquote.io, an unofficial aggregator. Endpoint https://biquote.io/api/calendar?countries=US&importance=high. History https://biquote.io/api/calendar/{eventId}/history covers only the recent prints the provider returns. The scheduled job runs every 30 minutes on weekdays from 11:00 to 21:00 UTC, plus one daily full refresh. GitHub often drops those runs, so the data service refetches when the snapshot is older than 35 minutes. Freeze rule: the last numeric forecast stored before the release time is kept and is never replaced after release. A print seen only after release is marked biquote history backfill. Licensing is unverified. No forecast is invented when the name, unit, multiplier or period does not match. Core CPI, headline PCE, industrial production and hourly earnings year-over-year have no accepted high-importance row.','ספק biquote.io, מאגד לא רשמי. נקודת הקצה https://biquote.io/api/calendar?countries=US&importance=high. היסטוריה בכתובת https://biquote.io/api/calendar/{eventId}/history מכסה רק את הפרסומים האחרונים שהספק מחזיר. המשימה המתוזמנת רצה כל 30 דקות בימי חול בין 11:00 ל-21:00 UTC, ופעם ביום במשיכה מלאה. GitHub לעיתים מדלג על הריצות, ולכן שירות הנתונים מושך מחדש כשהצילום ישן מ-35 דקות. כלל הקפאה: התחזית המספרית האחרונה שנשמרה לפני מועד הפרסום נשמרת ואינה מוחלפת אחרי הפרסום. פרסום שנראה רק אחרי המועד מסומן כהשלמת היסטוריה. הרישיון לא אומת. לא מומצאת תחזית כשהשם, היחידה, המכפיל או התקופה אינם תואמים. לליבת המדד, למדד PCE, לייצור התעשייתי ולשכר השעתי השנתי אין שורה מאושרת בחשיבות גבוהה.'),links:[{title:'biquote.io calendar',url:'https://biquote.io/api/calendar'}]});
       state.series.forEach(function(s){register(s);});

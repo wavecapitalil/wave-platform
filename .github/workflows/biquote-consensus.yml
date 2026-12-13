@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add supabase/functions/wave-data/macro-consensus.json
+          git add supabase/functions/wave-data/macro-consensus.json apps/terminal/public/data/macro-consensus.json
           if ! git diff --staged --quiet; then
             git commit -m "data(macro): freeze biquote pre-release consensus"
             git push origin HEAD:main

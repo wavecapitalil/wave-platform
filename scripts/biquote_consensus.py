@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MAP_PATH = ROOT / "supabase/functions/wave-data/biquote-map.json"
 SNAPSHOT_PATH = ROOT / "supabase/functions/wave-data/macro-consensus.json"
+PUBLIC_SNAPSHOT = ROOT / "apps/terminal/public/data/macro-consensus.json"
 SCALES = {"none": 1, "thousands": 1000, "millions": 1_000_000, "billions": 1_000_000_000}
 LIVE = "biquote pre-release capture"
 BACKFILL = "biquote history backfill"
@@ -245,9 +246,17 @@ def main():
     now_ms = datetime.now(timezone.utc).timestamp() * 1000
     snapshot = build_snapshot(existing, collect(mapping, full="--full" in __import__("sys").argv), mapping, now_ms)
     if same_records(existing, snapshot):
+        if not PUBLIC_SNAPSHOT.exists() and SNAPSHOT_PATH.exists():
+            PUBLIC_SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
+            PUBLIC_SNAPSHOT.write_text(SNAPSHOT_PATH.read_text())
+            print(f"copied {len(snapshot['records'])} unchanged consensus rows for the site")
+            return
         print(f"unchanged {len(snapshot['records'])} consensus rows")
         return
-    SNAPSHOT_PATH.write_text(json.dumps(snapshot, indent=2) + "\n")
+    text = json.dumps(snapshot, indent=2) + "\n"
+    SNAPSHOT_PATH.write_text(text)
+    PUBLIC_SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
+    PUBLIC_SNAPSHOT.write_text(text)
     print(f"wrote {len(snapshot['records'])} consensus rows, {len(snapshot['unmapped_high_events'])} unmapped names")
 
 
