@@ -15,6 +15,7 @@ import {createHistoricalPriceLoader} from './historical-price-cache.ts';
 import {insiderFilingLinks,statementSeries,collectResearchSeasonality,collectDailyTape} from './research-data.ts';
 import {createCompanyFactsLoader} from './company-facts.ts';
 import {SECTOR_DATASET, SECTOR_LOCK, LOCK_MS, LOGIC_VERSION, needsRefresh, collectSectorRows, snapshotRecord, lockRecord} from './sector-pulse.ts';
+import {NEWS_DATASET, NEWS_LOCK, NEWS_LOCK_MS, newsNeedsRefresh, collectHomeNews, newsSnapshotRecord, newsLockRecord, LOGIC_VERSION as NEWS_LOGIC} from './home-news.ts';
 
 const SUPABASE_URL=Deno.env.get("SUPABASE_URL")!;
 const ANON=Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -110,6 +111,45 @@ async function sectorResponse(){
   }catch{
     if(row) return sectorJson(row,{"cache-control":"public, max-age=30","x-wave-sector-refresh":"fallback"});
     return json({error:"sector_refresh_failed"},502);
+  }
+}
+
+function homeNewsJson(row:any, extra:Record<string,string>={}){
+  const data=row?.data||{};
+  return json({...data, meta:meta(row)},200,{
+    "cache-control":"no-store",
+    "x-wave-dataset":NEWS_DATASET,
+    "x-wave-logic-version":row?.logic_version||NEWS_LOGIC,
+    ...extra,
+  });
+}
+
+async function claimNewsLock(now:Date){
+  try{
+    const {data,error}=await admin.from("data_snapshots").select("calculated_at").eq("dataset_key",NEWS_LOCK).maybeSingle();
+    if(!error && data?.calculated_at && now.getTime()-Date.parse(data.calculated_at)<NEWS_LOCK_MS) return false;
+    await admin.from("data_snapshots").upsert(newsLockRecord(now),{onConflict:"dataset_key"});
+  }catch{/* A lock miss still allows one refresh. */}
+  return true;
+}
+
+async function homeNewsResponse(){
+  let row:any=null;
+  try{row=await snapshot(NEWS_DATASET);}catch{row=null;}
+  const now=new Date();
+  if(row?.status==="ok" && row?.data?.stories?.length && !newsNeedsRefresh(row.calculated_at, now)) return homeNewsJson(row);
+  if(!(await claimNewsLock(now))){
+    if(row?.data?.stories?.length) return homeNewsJson(row);
+    return json({stories:[], error:"home_news_unavailable"},503);
+  }
+  try{
+    const record=newsSnapshotRecord(await collectHomeNews(now), now);
+    const {error}=await admin.from("data_snapshots").upsert(record,{onConflict:"dataset_key"});
+    if(error) throw new Error(error.message);
+    return homeNewsJson(record,{"x-wave-home-news":"refreshed"});
+  }catch{
+    if(row?.data?.stories?.length) return homeNewsJson(row,{"x-wave-home-news":"fallback"});
+    return json({stories:[], error:"home_news_unavailable"},503);
   }
 }
 
@@ -708,6 +748,9 @@ Deno.serve(async(req:Request)=>{
     }
     if(p.endsWith("/api/sectors")){
       return await sectorResponse();
+    }
+    if(p.endsWith("/api/top-stories")){
+      return await homeNewsResponse();
     }
     if(p.endsWith("/api/yields")){
       return await snapshotResponse("rates:curve");

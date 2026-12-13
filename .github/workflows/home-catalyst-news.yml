@@ -1,0 +1,64 @@
+name: Home catalyst news
+
+on:
+  schedule:
+    # Secondary publisher. GitHub drops most scheduled ticks, so the live
+    # refresh is the wave-data /api/top-stories read: hourly, and every 30
+    # minutes during the NYSE cash session. This run still publishes when a
+    # tick arrives.
+    - cron: "17 * * * *"
+    - cron: "47 13-21 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/home-catalyst-news.yml"
+      - "supabase/functions/wave-data/home-news.ts"
+      - "scripts/publish_home_news.mjs"
+      - "scripts/home_news_test.mjs"
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: wave-home-catalyst-news
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Catalyst ranking tests
+        run: node --experimental-strip-types --test scripts/home_news_test.mjs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install publisher dependency
+        run: pip install requests
+
+      - name: Build homepage news snapshot
+        run: node --experimental-strip-types scripts/publish_home_news.mjs artifacts/data_snapshots.json
+
+      - name: Request GitHub OIDC token
+        id: oidc
+        shell: bash
+        run: |
+          RESP=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=wave-snapshot-ingest")
+          TOKEN=$(echo "$RESP" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+
+      - name: Publish homepage news snapshot
+        env:
+          OIDC_TOKEN: ${{ steps.oidc.outputs.token }}
+        run: python services/api/data_engine/publish.py artifacts/data_snapshots.json --batch-size 25

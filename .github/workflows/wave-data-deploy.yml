@@ -26,8 +26,8 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Sector on-demand refresh tests
-        run: node --experimental-strip-types --test scripts/sector_pulse_test.mjs
+      - name: On-demand refresh tests
+        run: node --experimental-strip-types --test scripts/sector_pulse_test.mjs scripts/home_news_test.mjs
 
       - uses: supabase/setup-cli@v1
         with:

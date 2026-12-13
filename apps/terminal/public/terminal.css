@@ -871,6 +871,21 @@ iframe{width:100%;height:calc(100vh - 200px);border:none}
 .car-btn:hover{background:rgba(255,255,255,0.13);color:#e2e8f0;border-color:rgba(255,255,255,0.15)}
 .car-progress{height:2px;background:rgba(255,255,255,0.07);border-radius:1px;margin-top:14px;overflow:hidden}
 .car-progress-fill{height:100%;border-radius:1px;background:linear-gradient(90deg,#4a9eff,#8b5cf6);width:0}
+.home-catalyst-card{background:#07111f}
+.home-catalyst-watermark{
+  position:absolute;right:8px;top:12px;z-index:2;
+  font-size:64px;font-weight:900;letter-spacing:-1px;line-height:1;
+  color:rgba(226,232,240,.07);pointer-events:none;user-select:none;
+}
+.home-catalyst-card.has-photo .home-catalyst-watermark{opacity:0}
+.home-catalyst-kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.home-catalyst-icon{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(8,18,40,.78);border:1px solid rgba(147,197,253,.35);color:#dbeafe;
+}
+.ar-catalyst-hero{min-height:240px;border-radius:0 0 16px 16px;padding:28px 28px 18px}
+.ar-catalyst-hero .car-content{padding-top:36px}
 
 /* Sidebar drivers (glass) */
 .side-drivers{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:10px;overflow:hidden}

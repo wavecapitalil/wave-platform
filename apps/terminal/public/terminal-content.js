@@ -29,24 +29,10 @@ function headlineToPhoto(headline){
   return 'https://images.unsplash.com/photo-' + id + '?w=880&h=380&fit=crop&crop=entropy&q=85';
 }
 
-function _hashStr(s){
-  var h=0; for(var i=0;i<s.length;i++){h=(Math.imul(31,h)+s.charCodeAt(i))|0;} return h;
-}
-
-// Returns the best available image for a story:
-// 1. og:image scraped from the article page (exact publisher image)
-// 2. Loremflickr keyword image (topic-relevant)
-// 3. Hardcoded Unsplash fallback by category
 function storyImageUrl(story){
-  // Prefer publisher's own og:image
-  if(story.image_url && story.image_url.startsWith('http')){
-    return story.image_url;
-  }
-  // Loremflickr with extracted keywords
-  var q = (story.image_query || '').trim() || 'stock market finance';
-  var keywords = q.split(/\s+/).slice(0, 4).join(',');
-  var lock = Math.abs(_hashStr(story.title||''));
-  return 'https://loremflickr.com/1200/630/' + keywords + '?lock=' + lock;
+  var url = story && story.image_url;
+  if(url && /^https:\/\//i.test(url)) return url;
+  return '';
 }
 
 // ── CATALYST IMAGE ────────────────────────────────────────
@@ -157,7 +143,48 @@ async function loadSectorPulse(){
 }
 
 // ── News Carousel ──────────────────────────────────────────
-var _carouselStories=[],_carouselIdx=0,_carouselTimer=null,_carouselProgRAF=null,_carouselProgStart=0;
+var _carouselStories=[];
+var _homeNewsPayload=null;
+
+function _esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function _cat(story){
+  var cat = (story && story.category) || 'MARKETS';
+  return /^[A-Z]+$/.test(cat) ? cat : 'MARKETS';
+}
+function _catalystKey(story){
+  var key = story && story.catalyst_key;
+  return /^[a-z]+$/.test(key||'') ? key : 'markets';
+}
+function _catalystLabel(story){
+  var key = _catalystKey(story);
+  var fallback = (story && story.catalyst) || 'Markets';
+  return (typeof t==='function') ? t('home.catalyst.'+key, fallback) : fallback;
+}
+function _catalystMark(story){
+  return {ai:'AI',index:'TAPE',gold:'GOLD',fed:'FED',macro:'DATA',oil:'OIL',geo:'GEO',earnings:'EPS',markets:'MKT'}[_catalystKey(story)] || 'MKT';
+}
+function _icon(key){
+  var paths = {
+    ai:'M4 16l4-5 3 3 5-7 4 4',
+    index:'M4 14h4l2-5 3 8 2-3h5',
+    gold:'M12 3l2.2 5.2H20l-4.4 3.4 1.7 5.4L12 14.8 6.7 17l1.7-5.4L4 8.2h5.8z',
+    fed:'M4 10h16M7 10V7.5L12 5l5 2.5V10M7 18h2M11 18h2M15 18h2M7 10v8M17 10v8',
+    macro:'M5 19V9M10 19V5M15 19v-7M20 19V8',
+    oil:'M12 3s5 5 5 9a5 5 0 01-10 0c0-4 5-9 5-9z',
+    geo:'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9s1.3-6.2 3.8-9z',
+    earnings:'M4 19V9M9 19V5M14 19v-6M19 19V8',
+    markets:'M4 16l4.5-4.5 3 3L19 6'
+  };
+  var d = paths[key] || paths.markets;
+  return '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="'+d+'"/></svg>';
+}
+function _kicker(story){
+  return '<div class="home-catalyst-kicker"><span class="home-catalyst-icon">'+_icon(_catalystKey(story))+'</span><span class="wsj-cat wsj-cat-'+_cat(story)+'">'+_esc(_catalystLabel(story))+'</span></div>';
+}
 
 function _carouselGrad(cat){
   var G={
@@ -172,74 +199,98 @@ function _carouselGrad(cat){
   return G[cat]||G['MARKETS'];
 }
 
-function _buildCarouselSlide(s,idx,total){
-  var cat=s.category||'MARKETS',t=s.pub?_newsTimeAgo(s.pub):'';
-  var imgUrl=storyImageUrl(s);
-  var safeTitle=s.title.replace(/'/g,'&apos;').replace(/"/g,'&quot;');
-  var safeLink=(s.link||'').replace(/'/g,"\\'");
-  var dots='';
-  for(var i=0;i<total;i++)
-    dots+='<div class="car-dot'+(i===idx?' active':'')+'" onclick="event.stopPropagation();goCarousel('+i+')"></div>';
-  return '<div class="car-card" style="background:'+_carouselGrad(cat)+'" onclick="_openStoryArticle('+idx+')">'
-    +'<img class="car-bg-img" src="'+imgUrl+'" alt="" onload="this.classList.add(\'loaded\')" onerror="this.style.display=\'none\'">'
-    +'<div class="car-overlay"></div>'
-    +'<div class="car-content">'
-      +'<span class="car-cat wsj-cat wsj-cat-'+cat+'">'+cat+'</span>'
-      +'<div class="car-headline">'+s.title+'</div>'
-      +(s.desc?'<div class="car-excerpt">'+s.desc+'</div>':'')
-      +'<div class="car-foot"><span class="wsj-src">'+s.source+'</span>'+(t?'<span class="wsj-dot"></span><span class="wsj-time">'+t+'</span>':'')+'</div>'
-      +'<div class="car-bottom">'
-        +'<div class="car-arrows"><button class="car-btn" onclick="event.stopPropagation();stepCarousel(-1)">&#8249;</button></div>'
-        +'<div class="car-dots">'+dots+'</div>'
-        +'<div class="car-arrows"><button class="car-btn" onclick="event.stopPropagation();stepCarousel(1)">&#8250;</button></div>'
-      +'</div>'
-      +'<div class="car-progress"><div class="car-progress-fill" id="carProgressFill"></div></div>'
-    +'</div>'
-    +'</div>';
+function _storyHero(story){
+  var url = storyImageUrl(story);
+  var img = url ? '<img id="arHeroImg" class="car-bg-img" alt="" src="'+_esc(url)+'" onload="this.classList.add(\'loaded\');if(this.parentNode)this.parentNode.classList.add(\'has-photo\')" onerror="this.remove()">' : '';
+  return '<div class="home-catalyst-card ar-catalyst-hero" style="background:'+_carouselGrad(_cat(story))+'">'
+    + img
+    + '<div class="home-catalyst-watermark">'+_esc(_catalystMark(story))+'</div>'
+    + '<div class="car-overlay"></div>'
+    + '<div class="car-content">'+_kicker(story)+'</div>'
+    + '</div>';
 }
 
-function goCarousel(idx){
-  var max=Math.min(_carouselStories.length,5);
-  if(!max)return;
-  _carouselIdx=((idx%max)+max)%max;
-  clearTimeout(_carouselTimer);
-  if(_carouselProgRAF)cancelAnimationFrame(_carouselProgRAF);
-  var el=document.getElementById('newsCarousel');
-  if(!el)return;
-  el.innerHTML=_buildCarouselSlide(_carouselStories[_carouselIdx],_carouselIdx,max);
-  _carouselProgStart=Date.now();
-  (function tick(){
-    var f=document.getElementById('carProgressFill');
-    if(!f)return;
-    var pct=Math.min(100,(Date.now()-_carouselProgStart)/60000*100);
-    f.style.width=pct+'%';
-    if(pct<100)_carouselProgRAF=requestAnimationFrame(tick);
-  })();
-  _carouselTimer=setTimeout(function(){goCarousel(_carouselIdx+1);},60000);
+function _leadCard(story){
+  var url = storyImageUrl(story);
+  var img = url ? '<img class="car-bg-img" alt="" src="'+_esc(url)+'" onload="this.classList.add(\'loaded\');if(this.parentNode)this.parentNode.classList.add(\'has-photo\')" onerror="this.remove()">' : '';
+  return '<article id="newsCarousel" class="car-card home-catalyst-card" style="background:'+_carouselGrad(_cat(story))+'" onclick="openArticleReader(0)">'
+    + img
+    + '<div class="home-catalyst-watermark">'+_esc(_catalystMark(story))+'</div>'
+    + '<div class="car-overlay"></div>'
+    + '<div class="car-content">'
+    + _kicker(story)
+    + '<div class="car-headline">'+_esc(story.title)+'</div>'
+    + (story.desc ? '<div class="car-excerpt">'+_esc(story.desc)+'</div>' : '')
+    + '<div class="car-foot"><span class="wsj-src">'+_esc(story.source||'')+'</span></div>'
+    + '</div></article>';
 }
-function stepCarousel(dir){goCarousel(_carouselIdx+dir);}
+
+function _secCard(story, idx){
+  return '<div class="news-sec-card" onclick="openArticleReader('+idx+')">'
+    + '<div class="news-sec-meta"><span class="wsj-cat wsj-cat-'+_cat(story)+'">'+_esc(_cat(story))+'</span><span class="wsj-src">'+_esc(story.source||'')+'</span></div>'
+    + '<div class="news-sec-headline">'+_esc(story.title)+'</div>'
+    + '</div>';
+}
+
+function _renderHomeNews(d){
+  var stories = ((d && d.stories) || []).slice(0,5);
+  var el = document.getElementById('newsList');
+  if(!el) return;
+  if(!stories.length){
+    if(_carouselStories.length) return;
+    el.innerHTML = '<div style="color:#334155;font-size:12px;padding:20px 0">'+_esc((typeof t==='function')?t('home.newsEmpty','No fresh headlines'):'No fresh headlines')+'</div>';
+    return;
+  }
+  _carouselStories = stories;
+  var rest = stories.slice(1);
+  el.innerHTML = _leadCard(stories[0]) + (rest.length ? '<div class="news-secondary-grid">'+rest.map(function(s,i){return _secCard(s, i+1);}).join('')+'</div>' : '');
+  if(window.WaveDataLog){
+    var lead = stories[0];
+    var links = (d.sources||[]).filter(function(l){return l && l.url;});
+    if(lead && /^https?:\/\//.test(lead.link||'')) links = [{title:(lead.source?lead.source+': ':'')+lead.title, url:lead.link}].concat(links);
+    var meta = d.meta || {};
+    WaveDataLog.record('home:news', {
+      section:'Home',
+      metric:'Markets Intelligence',
+      source:d.source || meta.source || 'Public financial RSS',
+      pulledAt:meta.calculated_at || d.updated_at || '',
+      coverage:(d.session_date||'')+' · '+stories.length+' stories',
+      notes:d.ranking || '',
+      links:links
+    });
+  }
+}
 
 async function loadNews(){
   try{
-    var r=await fetch(API+'/api/top-stories');
-    var d=await r.json();
-    if(!d.stories||!d.stories.length){
-      // Curated archive not populated yet (first run after a fresh install
-      // takes a few minutes to write+illustrate the first batch) — fall
-      // back to the raw wire feed so the home page isn't empty meanwhile.
-      r=await fetch(API+'/api/news');
-      d=await r.json();
+    var r = await fetch(API+'/api/top-stories?t='+Date.now(), {cache:'no-store'});
+    var d = await r.json();
+    if(!d.stories || !d.stories.length){
+      var wire = await fetch(API+'/api/news?t='+Date.now(), {cache:'no-store'});
+      var raw = await wire.json();
+      if(raw.stories && raw.stories.length){
+        d = raw;
+        d.ranking = d.ranking || 'Catalyst snapshot was empty. Showing the public wire in feed order.';
+        d.source = d.source || 'Public RSS wire';
+      }
     }
-    var stories=d.stories||[];
-    if(!stories.length)return;
-    // The homepage carousel cycles the first five stories.
-    _carouselStories=stories.slice(0,5);
-    _carouselIdx=0;
-    var el=document.getElementById('newsList');
-    if(!el)return;
-    el.innerHTML='<div id="newsCarousel"></div>';
-    goCarousel(0);
-  }catch(e){console.error('loadNews:',e);}
+    if((!d.stories || !d.stories.length) && _homeNewsPayload && (_homeNewsPayload.stories||[]).length) return;
+    _homeNewsPayload = d;
+    _renderHomeNews(d);
+  }catch(e){console.error('loadNews:', e);}
+}
+
+var _newsLangHook = window.onLangChange;
+window.onLangChange = function(lang){
+  if(_homeNewsPayload) _renderHomeNews(_homeNewsPayload);
+  if(typeof _newsLangHook==='function'){
+    try { _newsLangHook(lang); } catch(e){}
+  }
+};
+if(window.MutationObserver){
+  new MutationObserver(function(){
+    if(_homeNewsPayload) _renderHomeNews(_homeNewsPayload);
+  }).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
 }
 
 // ── ARTICLE READER ───────────────────────────────────────
@@ -257,10 +308,7 @@ function openArticleFromStory(story){
   var cat = story.category || 'MARKETS';
   var catColor = {MACRO:'#f59e0b',MARKETS:'#4a9eff',EARNINGS:'#22c55e',CRYPTO:'#a78bfa',GEO:'#fb923c',TECH:'#38bdf8',ENERGY:'#f59e0b'}[cat]||'#4a9eff';
   arContent.innerHTML =
-    '<div style="width:100%;overflow:hidden;border-radius:0 0 16px 16px;position:relative">'
-    +'<img id="arHeroImg" style="width:100%;height:420px;object-fit:cover;display:block;filter:brightness(.75) saturate(1.1)" src="'+storyImageUrl(story)+'" alt="" onerror="_arHeroFail(this)">'
-    +'<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(2,4,16,1) 0%,transparent 60%)"></div>'
-    +'</div>'
+    _storyHero(story)
     +'<div class="ar-body">'
     +'<span class="ar-cat-pill wsj-cat wsj-cat-'+cat+'" style="margin-bottom:14px">'+cat+'</span>'
     +'<div class="ar-headline">'+story.title+'</div>'
@@ -286,10 +334,7 @@ function openArticleReader(idx){
   var cat = s.category || 'MARKETS';
   var catColor = {MACRO:'#f59e0b',MARKETS:'#4a9eff',EARNINGS:'#22c55e',CRYPTO:'#a78bfa',GEO:'#fb923c',TECH:'#38bdf8',ENERGY:'#f59e0b'}[cat]||'#4a9eff';
   arContent.innerHTML =
-    '<div style="width:100%;overflow:hidden;border-radius:0 0 16px 16px;position:relative">'
-    +'<img id="arHeroImg" style="width:100%;height:420px;object-fit:cover;display:block;filter:brightness(.75) saturate(1.1)" src="'+storyImageUrl(s)+'" alt="" onerror="_arHeroFail(this)">'
-    +'<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(2,4,16,1) 0%,transparent 60%)"></div>'
-    +'</div>'
+    _storyHero(s)
     +'<div class="ar-body">'
     +'<span class="ar-cat-pill wsj-cat wsj-cat-'+cat+'" style="margin-bottom:14px">'+cat+'</span>'
     +'<div class="ar-headline">'+s.title+'</div>'
@@ -373,18 +418,6 @@ function _articleFallback(s){
 function _renderArticle(d, keepImage){
   var body = document.getElementById('arArticleBody');
   if(!body) return;
-  // Only fall back to a keyword photo search if we don't already have a
-  // real image showing (the story's generated/scraped image, or one the
-  // caller told us to keep) — this used to unconditionally clobber a good
-  // hero image with an unrelated loremflickr keyword match once the
-  // article text loaded, which is the "photo doesn't match" bug.
-  if(!keepImage && d.image_query){
-    var hero = document.getElementById('arHeroImg');
-    if(hero){
-      var kw = d.image_query.split(/\s+/).slice(0,4).join(',');
-      hero.src = 'https://loremflickr.com/1200/630/' + kw;
-    }
-  }
   var refsHtml = '';
   WaveSources.record('article:'+(d.title||'latest'), 'Article — '+(d.title||'Sources'), '',
     (d.sources||[]).map(function(ref){return {title:(ref.title||'')+' · '+(ref.source||''),url:ref.url};}));
