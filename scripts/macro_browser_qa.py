@@ -80,6 +80,9 @@ async def check(browser,width,lang):
     await page.locator('[data-macro-id=cpi]').click()
     assert await page.locator('.macro-contribution').count()==3
     assert '-0.037' in await page.locator('#macroDetail').inner_text()
+    assert await page.locator('.macro-consensus-value').count()>0
+    if lang=='en':
+        assert '3.5' in await page.locator('.macro-consensus-value').all_inner_texts()
     await page.locator('#macroDialog').evaluate('(e)=>e.scrollTop=0')
     await page.screenshot(path=str(OUT/f'{width}-{lang}-cpi.png'),full_page=True)
     await page.locator('#macroDialogClose').click()
@@ -98,7 +101,7 @@ async def check(browser,width,lang):
         await page.keyboard.press('Escape')
     await page.locator('[data-macro-id=ism_services]').click()
     assert await page.locator('.macro-contribution').count()==0
-    assert await page.locator('#macroDetail svg').count()==0
+    assert await page.locator('#macroDialog .macro-column').count()==0
     await page.keyboard.press('Escape')
     await page.locator('#page-macro').evaluate('(e)=>{for(let p=e;p;p=p.parentElement)p.scrollTop=0;window.scrollTo(0,0)}')
     await page.screenshot(path=str(OUT/f'{width}-{lang}-overview.png'),full_page=True)

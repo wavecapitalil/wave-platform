@@ -1,0 +1,40 @@
+name: Biquote consensus snapshot
+on:
+  schedule:
+    # Weekdays, every 30 minutes from 11:00 through 20:30 UTC.
+    - cron: "*/30 11-20 * * 1-5"
+    # Include the 21:00 UTC edge of the capture window.
+    - cron: "0 21 * * 1-5"
+    # Daily full refresh. GitHub often drops the half-hour runs; the
+    # wave-data function also refetches when the snapshot is older than 35 minutes.
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: biquote-consensus
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Freeze US high-importance forecasts
+        run: python scripts/biquote_consensus.py --full
+      - name: Consensus invariants
+        run: python scripts/biquote_consensus_test.py
+      - name: Publish a changed snapshot
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add supabase/functions/wave-data/macro-consensus.json
+          if ! git diff --staged --quiet; then
+            git commit -m "data(macro): freeze biquote pre-release consensus"
+            git push origin HEAD:main
+          fi

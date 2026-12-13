@@ -7,7 +7,11 @@ on:
       - 'services/api/modules/macro.py'
       - 'services/api/modules/frontend.py'
       - 'scripts/macro*'
+      - 'scripts/biquote_consensus.py'
+      - 'scripts/biquote_consensus_test.py'
+      - 'scripts/biquote_consensus_test.mjs'
       - '.github/workflows/macro.yml'
+      - '.github/workflows/biquote-consensus.yml'
 permissions:
   contents: read
 jobs:
@@ -22,12 +26,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: Release and contribution invariants
-        run: node --test scripts/macro_test.mjs scripts/macro_chart_test.mjs
+        run: node --test scripts/macro_test.mjs scripts/macro_chart_test.mjs scripts/biquote_consensus_test.mjs
       - name: Static and syntax checks
         run: |
           node --check apps/terminal/public/terminal-macro-dashboard.js
           node scripts/macro_breakdown.mjs --check
-          python -m py_compile services/api/modules/macro.py scripts/macro_browser_qa.py
+          python -m py_compile services/api/modules/macro.py scripts/macro_browser_qa.py scripts/biquote_consensus.py
+          python scripts/biquote_consensus_test.py
           python scripts/static_contract_check.py
       - name: Browser dependencies
         run: |

@@ -1,4 +1,5 @@
 import {catalogue as macroCatalogue, history as macroHistory, componentHistory as macroComponents} from './macro.ts';
+import {refreshConsensusIfStale} from './macro-consensus.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import { collectForward } from "./forward-consensus.ts";
 import {settings,calculateCompany,adminCalculations} from "./calculation-service.ts";
@@ -690,6 +691,7 @@ Deno.serve(async(req:Request)=>{
       if(id && !macroCatalogue().series.some(s=>s.id===id))return json({error:"unknown indicator"},400);
       const components=u.searchParams.get("components");
       if(components && (components!=="1"||!['gdp','pce'].includes(id||'')))return json({error:"unknown component dataset"},400);
+      if(!id && !components) await refreshConsensusIfStale();
       return json(components?await macroComponents(id!):id?await macroHistory(id):macroCatalogue(),200,{"cache-control":"no-store"});
     }
     if(p.endsWith("/api/health")){

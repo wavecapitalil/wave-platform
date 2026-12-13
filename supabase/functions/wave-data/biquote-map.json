@@ -1,0 +1,25 @@
+{
+  "endpoint": "https://biquote.io/api/calendar",
+  "history": "https://biquote.io/api/calendar/{eventId}/history",
+  "filter": {"countries": "US", "importance": "high"},
+  "notes": "Only an exact name, unit, multiplier and reference-period shape is accepted. MoM is not copied onto a YoY series. Headline and core stay separate. A repeated forecast for the same series, period and release time with two different numbers is dropped.",
+  "indicators": [
+    {"series": "cpi", "event_id": "a:840030007", "name": "CPI y/y", "unit": "percent", "multiplier": "none", "target_scale": 1, "series_unit": "% YoY", "sa": "NSA", "frequency": "monthly"},
+    {"series": "nfp", "event_id": "a:840030016", "name": "Nonfarm Payrolls", "unit": "job", "multiplier": "thousands", "target_scale": 1000, "series_unit": "thousand jobs MoM", "sa": "SA", "frequency": "monthly"},
+    {"series": "unemployment", "event_id": "a:840030015", "name": "Unemployment Rate", "unit": "percent", "multiplier": "none", "target_scale": 1, "series_unit": "%", "sa": "SA", "frequency": "monthly"},
+    {"series": "claims", "event_id": "a:840140001", "name": "Initial Jobless Claims", "unit": "none", "multiplier": "thousands", "target_scale": 1, "series_unit": "claims", "sa": "SA", "frequency": "weekly"},
+    {"series": "jolts", "event_id": "a:840030021", "name": "JOLTS Job Openings", "unit": "job", "multiplier": "millions", "target_scale": 1000, "series_unit": "thousand openings", "sa": "SA", "frequency": "monthly"},
+    {"series": "gdp", "event_id": "a:840010007", "name": "GDP q/q", "unit": "percent", "multiplier": "none", "target_scale": 1, "series_unit": "% QoQ annualized", "sa": "SA", "frequency": "quarterly"},
+    {"series": "retail", "event_id": "a:840020010", "name": "Retail Sales m/m", "unit": "percent", "multiplier": "none", "target_scale": 1, "series_unit": "% MoM nominal", "sa": "SA", "frequency": "monthly"},
+    {"series": "ism_manufacturing", "event_id": "a:840040001", "name": "ISM Manufacturing PMI", "unit": "none", "multiplier": "none", "target_scale": 1, "series_unit": "index", "sa": "SA", "frequency": "monthly"},
+    {"series": "ism_services", "event_id": "a:840040003", "name": "ISM Non-Manufacturing PMI", "unit": "none", "multiplier": "none", "target_scale": 1, "series_unit": "index", "sa": "SA", "frequency": "monthly"}
+  ],
+  "gaps": {
+    "indicators_without_high_event": [
+      {"series": "core_cpi", "reason": "High-importance core CPI rows are m/m, including an n.s.a. m/m print. The terminal series is NSA year-over-year, so those rows are not used."},
+      {"series": "pce", "reason": "PCE Price Index y/y is medium importance. Core PCE y/y is high importance but it is not the headline PCE series."},
+      {"series": "industrial", "reason": "Fed Industrial Production m/m and y/y are medium importance, outside the high filter."},
+      {"series": "wages", "reason": "Average Hourly Earnings m/m is high importance. The terminal series is year-over-year, and that y/y event is not in the high-importance feed."}
+    ]
+  }
+}

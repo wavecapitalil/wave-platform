@@ -1,6 +1,7 @@
 import {releaseCalendar,calendarFreshness} from './macro-calendar.ts';
 import {COMPONENTS} from './macro-components.ts';
 import {MACRO_RELEASES} from './macro-releases.ts';
+import {applyConsensus} from './macro-consensus.ts';
 // Public series only. No provider credentials, consensus substitution or scheduled work.
 export const MACRO_SERIES = [
   {id:'cpi',name:'CPI',he:'CPI',group:'inflation',fred:'CPIAUCNS',transform:'yoy',unit:'% YoY',sa:'NSA',frequency:'monthly',agency:'BLS',higherIsBetter:false,detail:'Published Table 7 effects explain the annual All Items change in percentage points. Component inflation rates are not contributions.'},
@@ -51,7 +52,7 @@ export function releaseSet(rows:any[]){
 }
 export function catalogue(now=Date.now()){
   const releases=releaseSet(MACRO_RELEASES).filter(r=>Date.parse(r.released_at)<=now&&Date.parse(r.verified_at)<=now);
-  return {country:'US',scope:'provisional',automation:'not_connected',generated_at:new Date(now).toISOString(),series:MACRO_SERIES.map(s=>({...s,releases:releases.filter(r=>r.series===s.id),calendar:releaseCalendar(s.id,now),next_release:calendarFreshness(s.id,null,now).next_release,status:s.fred?'available':'license_unverified',breakdown:Object.hasOwn(COMPONENTS,s.id)?s.id:null}))};
+  return applyConsensus({country:'US',scope:'provisional',automation:'not_connected',generated_at:new Date(now).toISOString(),series:MACRO_SERIES.map(s=>({...s,releases:releases.filter(r=>r.series===s.id),calendar:releaseCalendar(s.id,now),next_release:calendarFreshness(s.id,null,now).next_release,status:s.fred?'available':'license_unverified',breakdown:Object.hasOwn(COMPONENTS,s.id)?s.id:null}))}, now);
 }
 export function parseHistory(csv:string,s:any,now=Date.now(),limit=60){
   const lines=csv.trim().split(/\r?\n/),header=lines.shift()?.replace(/^\uFEFF/,'').split(',');

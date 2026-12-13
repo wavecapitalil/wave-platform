@@ -10,9 +10,17 @@ test('higherIsBetter is declared for every indicator and published on the catalo
  assert.deepEqual(Object.fromEntries(MACRO_SERIES.map(s=>[s.id,s.higherIsBetter])),expected);
  assert.deepEqual(Object.fromEntries(catalogue(now).series.map(s=>[s.id,s.higherIsBetter])),expected);
 });
-test('13 requested slots, separate licensed ISM, no automation or consensus claim',()=>{
- const c=catalogue(now);assert.equal(c.series.length,13);assert.equal(c.country,'US');assert.equal(c.automation,'not_connected');assert.equal(c.series.filter(s=>s.status==='license_unverified').length,2);assert.equal(c.series.filter(s=>s.group==='inflation').length,3);
- assert.ok(c.series.flatMap(s=>s.releases).every(r=>r.consensus===null));
+test('13 requested slots, separate licensed ISM, consensus only when a frozen forecast matches',()=>{
+ const c=catalogue(now);assert.equal(c.series.length,13);assert.equal(c.country,'US');assert.equal(c.automation,'consensus_snapshot');assert.equal(c.release_ingestion,'manual');assert.equal(c.series.filter(s=>s.status==='license_unverified').length,2);assert.equal(c.series.filter(s=>s.group==='inflation').length,3);
+ for(const release of c.series.flatMap(s=>s.releases)){
+  if(release.consensus===null)continue;
+  assert.equal(release.consensus.access_verified,true);
+  assert.equal(release.consensus.unit,release.unit);
+  assert.equal(release.consensus.sa,release.sa);
+  assert.equal(release.consensus.period,release.period);
+  assert.match(release.consensus.source,/^https:\/\//);
+  assert.ok(Date.parse(release.consensus.captured_at)<Date.parse(release.released_at));
+ }
 });
 test('verified NFP gains AND losses reconcile exactly; revisions retain previous release',()=>{
  const rows=releaseSet(MACRO_RELEASES),n=rows.find(r=>r.id==='nfp:2026-10-02');assert.equal(n.components.reduce((sum,x)=>sum+x[1],0),29);assert.ok(n.components.some(x=>x[1]<0));assert.equal(n.residual,0);
@@ -108,7 +116,11 @@ test('verified PCE/JOLTS releases preserve original values separately from revis
  assert.deepEqual(p.map(r=>r.actual),[3.7,3.4]);
  assert.deepEqual(j.map(r=>r.actual),[7271,7079]);
  assert.equal(j.at(-1).revised_prior,7335);assert.equal(j.at(-1).prior,7271);
- assert.ok([...p,...j].every(r=>r.consensus===null));
+ assert.ok(p.every(r=>r.consensus===null));
+ const august=j.find(r=>r.period==='2026-08-01');
+ assert.equal(august.consensus && august.consensus.value,7106);
+ assert.equal(august.consensus.provenance,'biquote history backfill');
+ assert.equal(j.find(r=>r.period==='2026-07-01').consensus,null);
 });
 test('consensus must match reference period, units, seasonal basis and pre-release timestamp',()=>{
  const r=clone(MACRO_RELEASES.find(r=>r.series==='pce'));
@@ -135,7 +147,9 @@ test('bounded CPI archive preserves separate annual headline/core vintages and e
  const c=catalogue(Date.parse('2026-10-21T14:00:00Z'));
  for(const [id,expected] of [['cpi',[3.5,3.4,3.4,3.7]],['core_cpi',[2.6,2.5,2.4,2.6]]]){
   const s=c.series.find(x=>x.id===id);assert.deepEqual(s.releases.map(r=>r.actual),expected);
-  assert.ok(s.releases.every(r=>r.unit==='% YoY'&&r.sa==='NSA'&&r.consensus===null));
+  assert.ok(s.releases.every(r=>r.unit==='% YoY'&&r.sa==='NSA'&&(r.consensus===null||r.consensus.unit==='% YoY'&&r.consensus.sa==='NSA'&&r.consensus.period===r.period)));
+  if(id==='cpi')assert.equal(s.releases.find(r=>r.period==='2026-09-01').consensus.value,3.5);
+  if(id==='core_cpi')assert.ok(s.releases.every(r=>r.consensus===null));
   assert.ok(s.releases.slice(0,3).every(r=>r.components.length===0&&r.source.includes('/archives/')));
   assert.equal(s.releases[0].prior,null);assert.equal(s.releases[1].prior,s.releases[0].actual);
  }
