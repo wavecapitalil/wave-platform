@@ -1,0 +1,1447 @@
+{
+  "schemaVersion": 1,
+  "source": "FINRA margin statistics",
+  "series": "Debit balances in customers' securities margin accounts",
+  "unit": "USD millions",
+  "sourceUrl": "https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics",
+  "fileUrl": "https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx",
+  "asOf": "2026-11",
+  "rows": [
+    {
+      "month": "1997-01",
+      "debitMillions": 103337
+    },
+    {
+      "month": "1997-02",
+      "debitMillions": 103886
+    },
+    {
+      "month": "1997-03",
+      "debitMillions": 104835
+    },
+    {
+      "month": "1997-04",
+      "debitMillions": 102842
+    },
+    {
+      "month": "1997-05",
+      "debitMillions": 111097
+    },
+    {
+      "month": "1997-06",
+      "debitMillions": 118843
+    },
+    {
+      "month": "1997-07",
+      "debitMillions": 121090
+    },
+    {
+      "month": "1997-08",
+      "debitMillions": 124404
+    },
+    {
+      "month": "1997-09",
+      "debitMillions": 131962
+    },
+    {
+      "month": "1997-10",
+      "debitMillions": 134491
+    },
+    {
+      "month": "1997-11",
+      "debitMillions": 132741
+    },
+    {
+      "month": "1997-12",
+      "debitMillions": 131560
+    },
+    {
+      "month": "1998-01",
+      "debitMillions": 132912
+    },
+    {
+      "month": "1998-02",
+      "debitMillions": 141328
+    },
+    {
+      "month": "1998-03",
+      "debitMillions": 146536
+    },
+    {
+      "month": "1998-04",
+      "debitMillions": 146589
+    },
+    {
+      "month": "1998-05",
+      "debitMillions": 150293
+    },
+    {
+      "month": "1998-06",
+      "debitMillions": 154357
+    },
+    {
+      "month": "1998-07",
+      "debitMillions": 160980
+    },
+    {
+      "month": "1998-08",
+      "debitMillions": 155879
+    },
+    {
+      "month": "1998-09",
+      "debitMillions": 144541
+    },
+    {
+      "month": "1998-10",
+      "debitMillions": 138399
+    },
+    {
+      "month": "1998-11",
+      "debitMillions": 148697
+    },
+    {
+      "month": "1998-12",
+      "debitMillions": 148674
+    },
+    {
+      "month": "1999-01",
+      "debitMillions": 162322
+    },
+    {
+      "month": "1999-02",
+      "debitMillions": 162909
+    },
+    {
+      "month": "1999-03",
+      "debitMillions": 166212
+    },
+    {
+      "month": "1999-04",
+      "debitMillions": 184329
+    },
+    {
+      "month": "1999-05",
+      "debitMillions": 189950
+    },
+    {
+      "month": "1999-06",
+      "debitMillions": 187695
+    },
+    {
+      "month": "1999-07",
+      "debitMillions": 189503
+    },
+    {
+      "month": "1999-08",
+      "debitMillions": 187616
+    },
+    {
+      "month": "1999-09",
+      "debitMillions": 189741
+    },
+    {
+      "month": "1999-10",
+      "debitMillions": 194259
+    },
+    {
+      "month": "1999-11",
+      "debitMillions": 218304
+    },
+    {
+      "month": "1999-12",
+      "debitMillions": 241967
+    },
+    {
+      "month": "2000-01",
+      "debitMillions": 260409
+    },
+    {
+      "month": "2000-02",
+      "debitMillions": 284206
+    },
+    {
+      "month": "2000-03",
+      "debitMillions": 299933
+    },
+    {
+      "month": "2000-04",
+      "debitMillions": 268716
+    },
+    {
+      "month": "2000-05",
+      "debitMillions": 256862
+    },
+    {
+      "month": "2000-06",
+      "debitMillions": 264471
+    },
+    {
+      "month": "2000-07",
+      "debitMillions": 263729
+    },
+    {
+      "month": "2000-08",
+      "debitMillions": 265166
+    },
+    {
+      "month": "2000-09",
+      "debitMillions": 270208
+    },
+    {
+      "month": "2000-10",
+      "debitMillions": 250965
+    },
+    {
+      "month": "2000-11",
+      "debitMillions": 237913
+    },
+    {
+      "month": "2000-12",
+      "debitMillions": 210385
+    },
+    {
+      "month": "2001-01",
+      "debitMillions": 208687
+    },
+    {
+      "month": "2001-02",
+      "debitMillions": 198887
+    },
+    {
+      "month": "2001-03",
+      "debitMillions": 174797
+    },
+    {
+      "month": "2001-04",
+      "debitMillions": 176096
+    },
+    {
+      "month": "2001-05",
+      "debitMillions": 183041
+    },
+    {
+      "month": "2001-06",
+      "debitMillions": 179585
+    },
+    {
+      "month": "2001-07",
+      "debitMillions": 173680
+    },
+    {
+      "month": "2001-08",
+      "debitMillions": 169316
+    },
+    {
+      "month": "2001-09",
+      "debitMillions": 157931
+    },
+    {
+      "month": "2001-10",
+      "debitMillions": 152367
+    },
+    {
+      "month": "2001-11",
+      "debitMillions": 159440
+    },
+    {
+      "month": "2001-12",
+      "debitMillions": 160473
+    },
+    {
+      "month": "2002-01",
+      "debitMillions": 160906
+    },
+    {
+      "month": "2002-02",
+      "debitMillions": 154931
+    },
+    {
+      "month": "2002-03",
+      "debitMillions": 160089
+    },
+    {
+      "month": "2002-04",
+      "debitMillions": 159072
+    },
+    {
+      "month": "2002-05",
+      "debitMillions": 157802
+    },
+    {
+      "month": "2002-06",
+      "debitMillions": 153972
+    },
+    {
+      "month": "2002-07",
+      "debitMillions": 143905
+    },
+    {
+      "month": "2002-08",
+      "debitMillions": 139146
+    },
+    {
+      "month": "2002-09",
+      "debitMillions": 136107
+    },
+    {
+      "month": "2002-10",
+      "debitMillions": 138647
+    },
+    {
+      "month": "2002-11",
+      "debitMillions": 139472
+    },
+    {
+      "month": "2002-12",
+      "debitMillions": 139451
+    },
+    {
+      "month": "2003-01",
+      "debitMillions": 141391
+    },
+    {
+      "month": "2003-02",
+      "debitMillions": 140516
+    },
+    {
+      "month": "2003-03",
+      "debitMillions": 144267
+    },
+    {
+      "month": "2003-04",
+      "debitMillions": 143237
+    },
+    {
+      "month": "2003-05",
+      "debitMillions": 153725
+    },
+    {
+      "month": "2003-06",
+      "debitMillions": 168281
+    },
+    {
+      "month": "2003-07",
+      "debitMillions": 174427
+    },
+    {
+      "month": "2003-08",
+      "debitMillions": 167200
+    },
+    {
+      "month": "2003-09",
+      "debitMillions": 171194
+    },
+    {
+      "month": "2003-10",
+      "debitMillions": 175428
+    },
+    {
+      "month": "2003-11",
+      "debitMillions": 182587
+    },
+    {
+      "month": "2003-12",
+      "debitMillions": 181459
+    },
+    {
+      "month": "2004-01",
+      "debitMillions": 189429
+    },
+    {
+      "month": "2004-02",
+      "debitMillions": 190448
+    },
+    {
+      "month": "2004-03",
+      "debitMillions": 191451
+    },
+    {
+      "month": "2004-04",
+      "debitMillions": 198778
+    },
+    {
+      "month": "2004-05",
+      "debitMillions": 193843
+    },
+    {
+      "month": "2004-06",
+      "debitMillions": 193993
+    },
+    {
+      "month": "2004-07",
+      "debitMillions": 187844
+    },
+    {
+      "month": "2004-08",
+      "debitMillions": 187828
+    },
+    {
+      "month": "2004-09",
+      "debitMillions": 193668
+    },
+    {
+      "month": "2004-10",
+      "debitMillions": 197999
+    },
+    {
+      "month": "2004-11",
+      "debitMillions": 211012
+    },
+    {
+      "month": "2004-12",
+      "debitMillions": 217573
+    },
+    {
+      "month": "2005-01",
+      "debitMillions": 220122
+    },
+    {
+      "month": "2005-02",
+      "debitMillions": 223155
+    },
+    {
+      "month": "2005-03",
+      "debitMillions": 226876
+    },
+    {
+      "month": "2005-04",
+      "debitMillions": 217447
+    },
+    {
+      "month": "2005-05",
+      "debitMillions": 219404
+    },
+    {
+      "month": "2005-06",
+      "debitMillions": 224153
+    },
+    {
+      "month": "2005-07",
+      "debitMillions": 233585
+    },
+    {
+      "month": "2005-08",
+      "debitMillions": 231400
+    },
+    {
+      "month": "2005-09",
+      "debitMillions": 244669
+    },
+    {
+      "month": "2005-10",
+      "debitMillions": 239868
+    },
+    {
+      "month": "2005-11",
+      "debitMillions": 242904
+    },
+    {
+      "month": "2005-12",
+      "debitMillions": 244098
+    },
+    {
+      "month": "2006-01",
+      "debitMillions": 255795
+    },
+    {
+      "month": "2006-02",
+      "debitMillions": 249609
+    },
+    {
+      "month": "2006-03",
+      "debitMillions": 259370
+    },
+    {
+      "month": "2006-04",
+      "debitMillions": 265164
+    },
+    {
+      "month": "2006-05",
+      "debitMillions": 255608
+    },
+    {
+      "month": "2006-06",
+      "debitMillions": 251495
+    },
+    {
+      "month": "2006-07",
+      "debitMillions": 256016
+    },
+    {
+      "month": "2006-08",
+      "debitMillions": 249368
+    },
+    {
+      "month": "2006-09",
+      "debitMillions": 261769
+    },
+    {
+      "month": "2006-10",
+      "debitMillions": 267710
+    },
+    {
+      "month": "2006-11",
+      "debitMillions": 294899
+    },
+    {
+      "month": "2006-12",
+      "debitMillions": 303288
+    },
+    {
+      "month": "2007-01",
+      "debitMillions": 311506
+    },
+    {
+      "month": "2007-02",
+      "debitMillions": 321171
+    },
+    {
+      "month": "2007-03",
+      "debitMillions": 317737
+    },
+    {
+      "month": "2007-04",
+      "debitMillions": 342084
+    },
+    {
+      "month": "2007-05",
+      "debitMillions": 382312
+    },
+    {
+      "month": "2007-06",
+      "debitMillions": 408444
+    },
+    {
+      "month": "2007-07",
+      "debitMillions": 416403
+    },
+    {
+      "month": "2007-08",
+      "debitMillions": 362475
+    },
+    {
+      "month": "2007-09",
+      "debitMillions": 359104
+    },
+    {
+      "month": "2007-10",
+      "debitMillions": 376979
+    },
+    {
+      "month": "2007-11",
+      "debitMillions": 379593
+    },
+    {
+      "month": "2007-12",
+      "debitMillions": 355292
+    },
+    {
+      "month": "2008-01",
+      "debitMillions": 365592
+    },
+    {
+      "month": "2008-02",
+      "debitMillions": 377088
+    },
+    {
+      "month": "2008-03",
+      "debitMillions": 349419
+    },
+    {
+      "month": "2008-04",
+      "debitMillions": 332303
+    },
+    {
+      "month": "2008-05",
+      "debitMillions": 341610
+    },
+    {
+      "month": "2008-06",
+      "debitMillions": 346892
+    },
+    {
+      "month": "2008-07",
+      "debitMillions": 343297
+    },
+    {
+      "month": "2008-08",
+      "debitMillions": 324814
+    },
+    {
+      "month": "2008-09",
+      "debitMillions": 345745
+    },
+    {
+      "month": "2008-10",
+      "debitMillions": 277568
+    },
+    {
+      "month": "2008-11",
+      "debitMillions": 227334
+    },
+    {
+      "month": "2008-12",
+      "debitMillions": 210185
+    },
+    {
+      "month": "2009-01",
+      "debitMillions": 205007
+    },
+    {
+      "month": "2009-02",
+      "debitMillions": 199655
+    },
+    {
+      "month": "2009-03",
+      "debitMillions": 203967
+    },
+    {
+      "month": "2009-04",
+      "debitMillions": 208010
+    },
+    {
+      "month": "2009-05",
+      "debitMillions": 214401
+    },
+    {
+      "month": "2009-06",
+      "debitMillions": 217140
+    },
+    {
+      "month": "2009-07",
+      "debitMillions": 228734
+    },
+    {
+      "month": "2009-08",
+      "debitMillions": 236251
+    },
+    {
+      "month": "2009-09",
+      "debitMillions": 254107
+    },
+    {
+      "month": "2009-10",
+      "debitMillions": 265404
+    },
+    {
+      "month": "2009-11",
+      "debitMillions": 250988
+    },
+    {
+      "month": "2009-12",
+      "debitMillions": 262399
+    },
+    {
+      "month": "2010-01",
+      "debitMillions": 266455
+    },
+    {
+      "month": "2010-02",
+      "debitMillions": 263657
+    },
+    {
+      "month": "2010-03",
+      "debitMillions": 277798
+    },
+    {
+      "month": "2010-04",
+      "debitMillions": 295550
+    },
+    {
+      "month": "2010-05",
+      "debitMillions": 268566
+    },
+    {
+      "month": "2010-06",
+      "debitMillions": 263202
+    },
+    {
+      "month": "2010-07",
+      "debitMillions": 267468
+    },
+    {
+      "month": "2010-08",
+      "debitMillions": 268371
+    },
+    {
+      "month": "2010-09",
+      "debitMillions": 288540
+    },
+    {
+      "month": "2010-10",
+      "debitMillions": 303428
+    },
+    {
+      "month": "2010-11",
+      "debitMillions": 309340
+    },
+    {
+      "month": "2010-12",
+      "debitMillions": 313678
+    },
+    {
+      "month": "2011-01",
+      "debitMillions": 326868
+    },
+    {
+      "month": "2011-02",
+      "debitMillions": 348979
+    },
+    {
+      "month": "2011-03",
+      "debitMillions": 355413
+    },
+    {
+      "month": "2011-04",
+      "debitMillions": 360883
+    },
+    {
+      "month": "2011-05",
+      "debitMillions": 355736
+    },
+    {
+      "month": "2011-06",
+      "debitMillions": 345273
+    },
+    {
+      "month": "2011-07",
+      "debitMillions": 344572
+    },
+    {
+      "month": "2011-08",
+      "debitMillions": 308866
+    },
+    {
+      "month": "2011-09",
+      "debitMillions": 298277
+    },
+    {
+      "month": "2011-10",
+      "debitMillions": 317028
+    },
+    {
+      "month": "2011-11",
+      "debitMillions": 303930
+    },
+    {
+      "month": "2011-12",
+      "debitMillions": 301616
+    },
+    {
+      "month": "2012-01",
+      "debitMillions": 309844
+    },
+    {
+      "month": "2012-02",
+      "debitMillions": 323021
+    },
+    {
+      "month": "2012-03",
+      "debitMillions": 330815
+    },
+    {
+      "month": "2012-04",
+      "debitMillions": 335154
+    },
+    {
+      "month": "2012-05",
+      "debitMillions": 315147
+    },
+    {
+      "month": "2012-06",
+      "debitMillions": 320952
+    },
+    {
+      "month": "2012-07",
+      "debitMillions": 313525
+    },
+    {
+      "month": "2012-08",
+      "debitMillions": 320395
+    },
+    {
+      "month": "2012-09",
+      "debitMillions": 339159
+    },
+    {
+      "month": "2012-10",
+      "debitMillions": 342325
+    },
+    {
+      "month": "2012-11",
+      "debitMillions": 351441
+    },
+    {
+      "month": "2012-12",
+      "debitMillions": 355009
+    },
+    {
+      "month": "2013-01",
+      "debitMillions": 388123
+    },
+    {
+      "month": "2013-02",
+      "debitMillions": 390351
+    },
+    {
+      "month": "2013-03",
+      "debitMillions": 403933
+    },
+    {
+      "month": "2013-04",
+      "debitMillions": 408677
+    },
+    {
+      "month": "2013-05",
+      "debitMillions": 401606
+    },
+    {
+      "month": "2013-06",
+      "debitMillions": 407681
+    },
+    {
+      "month": "2013-07",
+      "debitMillions": 412101
+    },
+    {
+      "month": "2013-08",
+      "debitMillions": 414442
+    },
+    {
+      "month": "2013-09",
+      "debitMillions": 432852
+    },
+    {
+      "month": "2013-10",
+      "debitMillions": 445022
+    },
+    {
+      "month": "2013-11",
+      "debitMillions": 456378
+    },
+    {
+      "month": "2013-12",
+      "debitMillions": 478502
+    },
+    {
+      "month": "2014-01",
+      "debitMillions": 487549
+    },
+    {
+      "month": "2014-02",
+      "debitMillions": 502093
+    },
+    {
+      "month": "2014-03",
+      "debitMillions": 487932
+    },
+    {
+      "month": "2014-04",
+      "debitMillions": 475195
+    },
+    {
+      "month": "2014-05",
+      "debitMillions": 475362
+    },
+    {
+      "month": "2014-06",
+      "debitMillions": 502270
+    },
+    {
+      "month": "2014-07",
+      "debitMillions": 498671
+    },
+    {
+      "month": "2014-08",
+      "debitMillions": 501000
+    },
+    {
+      "month": "2014-09",
+      "debitMillions": 503901
+    },
+    {
+      "month": "2014-10",
+      "debitMillions": 492888
+    },
+    {
+      "month": "2014-11",
+      "debitMillions": 496341
+    },
+    {
+      "month": "2014-12",
+      "debitMillions": 495756
+    },
+    {
+      "month": "2015-01",
+      "debitMillions": 485872
+    },
+    {
+      "month": "2015-02",
+      "debitMillions": 504923
+    },
+    {
+      "month": "2015-03",
+      "debitMillions": 518055
+    },
+    {
+      "month": "2015-04",
+      "debitMillions": 549964
+    },
+    {
+      "month": "2015-05",
+      "debitMillions": 541671
+    },
+    {
+      "month": "2015-06",
+      "debitMillions": 547957
+    },
+    {
+      "month": "2015-07",
+      "debitMillions": 530744
+    },
+    {
+      "month": "2015-08",
+      "debitMillions": 515960
+    },
+    {
+      "month": "2015-09",
+      "debitMillions": 497279
+    },
+    {
+      "month": "2015-10",
+      "debitMillions": 513941
+    },
+    {
+      "month": "2015-11",
+      "debitMillions": 515410
+    },
+    {
+      "month": "2015-12",
+      "debitMillions": 503444
+    },
+    {
+      "month": "2016-01",
+      "debitMillions": 487200
+    },
+    {
+      "month": "2016-02",
+      "debitMillions": 474156
+    },
+    {
+      "month": "2016-03",
+      "debitMillions": 483909
+    },
+    {
+      "month": "2016-04",
+      "debitMillions": 495178
+    },
+    {
+      "month": "2016-05",
+      "debitMillions": 489867
+    },
+    {
+      "month": "2016-06",
+      "debitMillions": 487636
+    },
+    {
+      "month": "2016-07",
+      "debitMillions": 513221
+    },
+    {
+      "month": "2016-08",
+      "debitMillions": 510157
+    },
+    {
+      "month": "2016-09",
+      "debitMillions": 540615
+    },
+    {
+      "month": "2016-10",
+      "debitMillions": 523760
+    },
+    {
+      "month": "2016-11",
+      "debitMillions": 539972
+    },
+    {
+      "month": "2016-12",
+      "debitMillions": 529372
+    },
+    {
+      "month": "2017-01",
+      "debitMillions": 553557
+    },
+    {
+      "month": "2017-02",
+      "debitMillions": 568637
+    },
+    {
+      "month": "2017-03",
+      "debitMillions": 577674
+    },
+    {
+      "month": "2017-04",
+      "debitMillions": 590797
+    },
+    {
+      "month": "2017-05",
+      "debitMillions": 582764
+    },
+    {
+      "month": "2017-06",
+      "debitMillions": 584258
+    },
+    {
+      "month": "2017-07",
+      "debitMillions": 594414
+    },
+    {
+      "month": "2017-08",
+      "debitMillions": 596567
+    },
+    {
+      "month": "2017-09",
+      "debitMillions": 606334
+    },
+    {
+      "month": "2017-10",
+      "debitMillions": 607838
+    },
+    {
+      "month": "2017-11",
+      "debitMillions": 627422
+    },
+    {
+      "month": "2017-12",
+      "debitMillions": 642798
+    },
+    {
+      "month": "2018-01",
+      "debitMillions": 665716
+    },
+    {
+      "month": "2018-02",
+      "debitMillions": 645064
+    },
+    {
+      "month": "2018-03",
+      "debitMillions": 645235
+    },
+    {
+      "month": "2018-04",
+      "debitMillions": 652303
+    },
+    {
+      "month": "2018-05",
+      "debitMillions": 668940
+    },
+    {
+      "month": "2018-06",
+      "debitMillions": 646931
+    },
+    {
+      "month": "2018-07",
+      "debitMillions": 652790
+    },
+    {
+      "month": "2018-08",
+      "debitMillions": 652395
+    },
+    {
+      "month": "2018-09",
+      "debitMillions": 648126
+    },
+    {
+      "month": "2018-10",
+      "debitMillions": 607645
+    },
+    {
+      "month": "2018-11",
+      "debitMillions": 592593
+    },
+    {
+      "month": "2018-12",
+      "debitMillions": 554285
+    },
+    {
+      "month": "2019-01",
+      "debitMillions": 568433
+    },
+    {
+      "month": "2019-02",
+      "debitMillions": 581205
+    },
+    {
+      "month": "2019-03",
+      "debitMillions": 574013
+    },
+    {
+      "month": "2019-04",
+      "debitMillions": 588721
+    },
+    {
+      "month": "2019-05",
+      "debitMillions": 568751
+    },
+    {
+      "month": "2019-06",
+      "debitMillions": 596304
+    },
+    {
+      "month": "2019-07",
+      "debitMillions": 602139
+    },
+    {
+      "month": "2019-08",
+      "debitMillions": 564894
+    },
+    {
+      "month": "2019-09",
+      "debitMillions": 555910
+    },
+    {
+      "month": "2019-10",
+      "debitMillions": 554604
+    },
+    {
+      "month": "2019-11",
+      "debitMillions": 563482
+    },
+    {
+      "month": "2019-12",
+      "debitMillions": 579221
+    },
+    {
+      "month": "2020-01",
+      "debitMillions": 561812
+    },
+    {
+      "month": "2020-02",
+      "debitMillions": 545127
+    },
+    {
+      "month": "2020-03",
+      "debitMillions": 479291
+    },
+    {
+      "month": "2020-04",
+      "debitMillions": 524696
+    },
+    {
+      "month": "2020-05",
+      "debitMillions": 552543
+    },
+    {
+      "month": "2020-06",
+      "debitMillions": 584676
+    },
+    {
+      "month": "2020-07",
+      "debitMillions": 613830
+    },
+    {
+      "month": "2020-08",
+      "debitMillions": 645547
+    },
+    {
+      "month": "2020-09",
+      "debitMillions": 654324
+    },
+    {
+      "month": "2020-10",
+      "debitMillions": 659313
+    },
+    {
+      "month": "2020-11",
+      "debitMillions": 722118
+    },
+    {
+      "month": "2020-12",
+      "debitMillions": 778037
+    },
+    {
+      "month": "2021-01",
+      "debitMillions": 798605
+    },
+    {
+      "month": "2021-02",
+      "debitMillions": 813680
+    },
+    {
+      "month": "2021-03",
+      "debitMillions": 822551
+    },
+    {
+      "month": "2021-04",
+      "debitMillions": 847186
+    },
+    {
+      "month": "2021-05",
+      "debitMillions": 861626
+    },
+    {
+      "month": "2021-06",
+      "debitMillions": 882103
+    },
+    {
+      "month": "2021-07",
+      "debitMillions": 844324
+    },
+    {
+      "month": "2021-08",
+      "debitMillions": 911545
+    },
+    {
+      "month": "2021-09",
+      "debitMillions": 903117
+    },
+    {
+      "month": "2021-10",
+      "debitMillions": 935862
+    },
+    {
+      "month": "2021-11",
+      "debitMillions": 918598
+    },
+    {
+      "month": "2021-12",
+      "debitMillions": 910021
+    },
+    {
+      "month": "2022-01",
+      "debitMillions": 829637
+    },
+    {
+      "month": "2022-02",
+      "debitMillions": 835255
+    },
+    {
+      "month": "2022-03",
+      "debitMillions": 799660
+    },
+    {
+      "month": "2022-04",
+      "debitMillions": 772940
+    },
+    {
+      "month": "2022-05",
+      "debitMillions": 752944
+    },
+    {
+      "month": "2022-06",
+      "debitMillions": 683445
+    },
+    {
+      "month": "2022-07",
+      "debitMillions": 696781
+    },
+    {
+      "month": "2022-08",
+      "debitMillions": 687787
+    },
+    {
+      "month": "2022-09",
+      "debitMillions": 664009
+    },
+    {
+      "month": "2022-10",
+      "debitMillions": 649618
+    },
+    {
+      "month": "2022-11",
+      "debitMillions": 643783
+    },
+    {
+      "month": "2022-12",
+      "debitMillions": 606659
+    },
+    {
+      "month": "2023-01",
+      "debitMillions": 641228
+    },
+    {
+      "month": "2023-02",
+      "debitMillions": 624379
+    },
+    {
+      "month": "2023-03",
+      "debitMillions": 645429
+    },
+    {
+      "month": "2023-04",
+      "debitMillions": 631949
+    },
+    {
+      "month": "2023-05",
+      "debitMillions": 644170
+    },
+    {
+      "month": "2023-06",
+      "debitMillions": 681228
+    },
+    {
+      "month": "2023-07",
+      "debitMillions": 709834
+    },
+    {
+      "month": "2023-08",
+      "debitMillions": 689185
+    },
+    {
+      "month": "2023-09",
+      "debitMillions": 680846
+    },
+    {
+      "month": "2023-10",
+      "debitMillions": 635276
+    },
+    {
+      "month": "2023-11",
+      "debitMillions": 660887
+    },
+    {
+      "month": "2023-12",
+      "debitMillions": 700774
+    },
+    {
+      "month": "2024-01",
+      "debitMillions": 701975
+    },
+    {
+      "month": "2024-02",
+      "debitMillions": 742963
+    },
+    {
+      "month": "2024-03",
+      "debitMillions": 784136
+    },
+    {
+      "month": "2024-04",
+      "debitMillions": 775464
+    },
+    {
+      "month": "2024-05",
+      "debitMillions": 809431
+    },
+    {
+      "month": "2024-06",
+      "debitMillions": 809322
+    },
+    {
+      "month": "2024-07",
+      "debitMillions": 810835
+    },
+    {
+      "month": "2024-08",
+      "debitMillions": 797162
+    },
+    {
+      "month": "2024-09",
+      "debitMillions": 813211
+    },
+    {
+      "month": "2024-10",
+      "debitMillions": 815369
+    },
+    {
+      "month": "2024-11",
+      "debitMillions": 890852
+    },
+    {
+      "month": "2024-12",
+      "debitMillions": 899168
+    },
+    {
+      "month": "2025-01",
+      "debitMillions": 937253
+    },
+    {
+      "month": "2025-02",
+      "debitMillions": 918144
+    },
+    {
+      "month": "2025-03",
+      "debitMillions": 880316
+    },
+    {
+      "month": "2025-04",
+      "debitMillions": 850558
+    },
+    {
+      "month": "2025-05",
+      "debitMillions": 920960
+    },
+    {
+      "month": "2025-06",
+      "debitMillions": 1007961
+    },
+    {
+      "month": "2025-07",
+      "debitMillions": 1022548
+    },
+    {
+      "month": "2025-08",
+      "debitMillions": 1059723
+    },
+    {
+      "month": "2025-09",
+      "debitMillions": 1126494
+    },
+    {
+      "month": "2025-10",
+      "debitMillions": 1183654
+    },
+    {
+      "month": "2025-11",
+      "debitMillions": 1214321
+    },
+    {
+      "month": "2025-12",
+      "debitMillions": 1225597
+    },
+    {
+      "month": "2026-01",
+      "debitMillions": 1279042
+    },
+    {
+      "month": "2026-02",
+      "debitMillions": 1253192
+    },
+    {
+      "month": "2026-03",
+      "debitMillions": 1220922
+    },
+    {
+      "month": "2026-04",
+      "debitMillions": 1304281
+    },
+    {
+      "month": "2026-05",
+      "debitMillions": 1415557
+    },
+    {
+      "month": "2026-06",
+      "debitMillions": 1502072
+    },
+    {
+      "month": "2026-07",
+      "debitMillions": 1417225
+    },
+    {
+      "month": "2026-08",
+      "debitMillions": 1453832
+    },
+    {
+      "month": "2026-09",
+      "debitMillions": 1480054
+    },
+    {
+      "month": "2026-10",
+      "debitMillions": 1448360
+    },
+    {
+      "month": "2026-11",
+      "debitMillions": 1360714
+    }
+  ]
+}
