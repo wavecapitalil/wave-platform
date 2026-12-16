@@ -13,7 +13,7 @@
   "table": "JOLTS Table 1 · job openings level by industry · seasonally adjusted · thousands",
   "history_basis": "latest_revised",
   "api": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-  "fetched_at": "2026-11-27T14:48:54.016Z",
+  "fetched_at": "2026-12-16T22:42:35.372Z",
   "rounding_bound": 5,
   "max_abs_residual": 3,
   "headline_series": "JTS000000000000000JOL",
@@ -21,7 +21,7 @@
   "headline_crosscheck": {
     "fred": "JTSJOL",
     "status": "matched",
-    "compared_periods": 33,
+    "compared_periods": 34,
     "max_abs_difference": 0
   },
   "series": [
@@ -3646,9 +3646,119 @@
     {
       "period": "2026-09-01",
       "prior_period": "2026-08-01",
-      "preliminary": true,
-      "headline": 7523,
+      "preliminary": false,
+      "headline": 7525,
       "sum": 7524,
+      "residual": 1,
+      "reconciled": true,
+      "rows": [
+        {
+          "key": "mining",
+          "series": "JTS110099000000000JOL",
+          "name": "Mining and logging",
+          "he": "כרייה וכריתת עצים",
+          "value": 25,
+          "prior": 26,
+          "change": -1
+        },
+        {
+          "key": "construction",
+          "series": "JTS230000000000000JOL",
+          "name": "Construction",
+          "he": "בנייה",
+          "value": 310,
+          "prior": 262,
+          "change": 48
+        },
+        {
+          "key": "manufacturing",
+          "series": "JTS300000000000000JOL",
+          "name": "Manufacturing",
+          "he": "תעשייה",
+          "value": 570,
+          "prior": 530,
+          "change": 40
+        },
+        {
+          "key": "trade",
+          "series": "JTS400000000000000JOL",
+          "name": "Trade, transportation, and utilities",
+          "he": "מסחר, תחבורה ותשתיות",
+          "value": 1357,
+          "prior": 1238,
+          "change": 119
+        },
+        {
+          "key": "information",
+          "series": "JTS510000000000000JOL",
+          "name": "Information",
+          "he": "מידע",
+          "value": 92,
+          "prior": 91,
+          "change": 1
+        },
+        {
+          "key": "financial",
+          "series": "JTS510099000000000JOL",
+          "name": "Financial activities",
+          "he": "פעילות פיננסית",
+          "value": 366,
+          "prior": 383,
+          "change": -17
+        },
+        {
+          "key": "professional",
+          "series": "JTS540099000000000JOL",
+          "name": "Professional and business services",
+          "he": "שירותים מקצועיים ועסקיים",
+          "value": 1333,
+          "prior": 1204,
+          "change": 129
+        },
+        {
+          "key": "education",
+          "series": "JTS600000000000000JOL",
+          "name": "Private education and health services",
+          "he": "חינוך ובריאות פרטיים",
+          "value": 1588,
+          "prior": 1634,
+          "change": -46
+        },
+        {
+          "key": "leisure",
+          "series": "JTS700000000000000JOL",
+          "name": "Leisure and hospitality",
+          "he": "פנאי ואירוח",
+          "value": 751,
+          "prior": 797,
+          "change": -46
+        },
+        {
+          "key": "other",
+          "series": "JTS810000000000000JOL",
+          "name": "Other services",
+          "he": "שירותים אחרים",
+          "value": 261,
+          "prior": 244,
+          "change": 17
+        },
+        {
+          "key": "government",
+          "series": "JTS900000000000000JOL",
+          "name": "Government",
+          "he": "ממשלה",
+          "value": 871,
+          "prior": 782,
+          "change": 89
+        }
+      ]
+    },
+    {
+      "period": "2026-10-01",
+      "prior_period": "2026-09-01",
+      "preliminary": true,
+      "headline": 7739,
+      "sum": 7740,
       "residual": -1,
       "reconciled": true,
       "rows": [
@@ -3657,99 +3767,99 @@
           "series": "JTS110099000000000JOL",
           "name": "Mining and logging",
           "he": "כרייה וכריתת עצים",
-          "value": 26,
-          "prior": 26,
-          "change": 0
+          "value": 29,
+          "prior": 25,
+          "change": 4
         },
         {
           "key": "construction",
           "series": "JTS230000000000000JOL",
           "name": "Construction",
           "he": "בנייה",
-          "value": 298,
-          "prior": 262,
-          "change": 36
+          "value": 259,
+          "prior": 310,
+          "change": -51
         },
         {
           "key": "manufacturing",
           "series": "JTS300000000000000JOL",
           "name": "Manufacturing",
           "he": "תעשייה",
-          "value": 584,
-          "prior": 530,
-          "change": 54
+          "value": 543,
+          "prior": 570,
+          "change": -27
         },
         {
           "key": "trade",
           "series": "JTS400000000000000JOL",
           "name": "Trade, transportation, and utilities",
           "he": "מסחר, תחבורה ותשתיות",
-          "value": 1283,
-          "prior": 1238,
-          "change": 45
+          "value": 1292,
+          "prior": 1357,
+          "change": -65
         },
         {
           "key": "information",
           "series": "JTS510000000000000JOL",
           "name": "Information",
           "he": "מידע",
-          "value": 116,
-          "prior": 91,
-          "change": 25
+          "value": 81,
+          "prior": 92,
+          "change": -11
         },
         {
           "key": "financial",
           "series": "JTS510099000000000JOL",
           "name": "Financial activities",
           "he": "פעילות פיננסית",
-          "value": 364,
-          "prior": 383,
-          "change": -19
+          "value": 527,
+          "prior": 366,
+          "change": 161
         },
         {
           "key": "professional",
           "series": "JTS540099000000000JOL",
           "name": "Professional and business services",
           "he": "שירותים מקצועיים ועסקיים",
-          "value": 1310,
-          "prior": 1204,
-          "change": 106
+          "value": 1441,
+          "prior": 1333,
+          "change": 108
         },
         {
           "key": "education",
           "series": "JTS600000000000000JOL",
           "name": "Private education and health services",
           "he": "חינוך ובריאות פרטיים",
-          "value": 1614,
-          "prior": 1634,
-          "change": -20
+          "value": 1694,
+          "prior": 1588,
+          "change": 106
         },
         {
           "key": "leisure",
           "series": "JTS700000000000000JOL",
           "name": "Leisure and hospitality",
           "he": "פנאי ואירוח",
-          "value": 779,
-          "prior": 797,
-          "change": -18
+          "value": 746,
+          "prior": 751,
+          "change": -5
         },
         {
           "key": "other",
           "series": "JTS810000000000000JOL",
           "name": "Other services",
           "he": "שירותים אחרים",
-          "value": 270,
-          "prior": 244,
-          "change": 26
+          "value": 264,
+          "prior": 261,
+          "change": 3
         },
         {
           "key": "government",
           "series": "JTS900000000000000JOL",
           "name": "Government",
           "he": "ממשלה",
-          "value": 880,
-          "prior": 782,
-          "change": 98
+          "value": 864,
+          "prior": 871,
+          "change": -7
         }
       ]
     }
