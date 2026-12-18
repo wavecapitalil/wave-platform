@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T08:32:52.876Z",
+  "generated_at": "2026-12-18T15:03:22.740Z",
   "provider": "biquote.io",
   "source": "https://biquote.io/api/calendar",
   "filter": {
@@ -169,6 +169,22 @@
       "provenance": "biquote history backfill"
     },
     {
+      "series": "claims",
+      "event_id": "a:840140001",
+      "name": "Initial Jobless Claims",
+      "period": "2026-12-19",
+      "release_time": "2026-12-24T13:30:00Z",
+      "value": 184000,
+      "unit": "claims",
+      "sa": "SA",
+      "forecast_raw": 184,
+      "multiplier": "thousands",
+      "source": "https://biquote.io/api/calendar",
+      "captured_at": "2026-12-18T15:03:22.740Z",
+      "access_verified": true,
+      "provenance": "biquote pre-release capture"
+    },
+    {
       "series": "cpi",
       "event_id": "a:840030007",
       "name": "CPI y/y",
@@ -199,6 +215,22 @@
       "captured_at": "2026-11-10T12:30:00.000Z",
       "access_verified": true,
       "provenance": "biquote history backfill"
+    },
+    {
+      "series": "cpi",
+      "event_id": "a:840030007",
+      "name": "CPI y/y",
+      "period": "2026-12-01",
+      "release_time": "2027-01-13T13:30:00Z",
+      "value": 3.5,
+      "unit": "% YoY",
+      "sa": "NSA",
+      "forecast_raw": 3.5,
+      "multiplier": "none",
+      "source": "https://biquote.io/api/calendar",
+      "captured_at": "2026-12-18T15:03:22.740Z",
+      "access_verified": true,
+      "provenance": "biquote pre-release capture"
     },
     {
       "series": "gdp",
@@ -409,6 +441,22 @@
       "provenance": "biquote history backfill"
     },
     {
+      "series": "jolts",
+      "event_id": "a:840030021",
+      "name": "JOLTS Job Openings",
+      "period": "2026-11-01",
+      "release_time": "2027-01-05T15:00:00Z",
+      "value": 7796,
+      "unit": "thousand openings",
+      "sa": "SA",
+      "forecast_raw": 7.796,
+      "multiplier": "millions",
+      "source": "https://biquote.io/api/calendar",
+      "captured_at": "2026-12-18T15:03:22.740Z",
+      "access_verified": true,
+      "provenance": "biquote pre-release capture"
+    },
+    {
       "series": "nfp",
       "event_id": "a:840030016",
       "name": "Nonfarm Payrolls",
@@ -455,6 +503,22 @@
       "captured_at": "2026-12-04T12:30:00.000Z",
       "access_verified": true,
       "provenance": "biquote history backfill"
+    },
+    {
+      "series": "nfp",
+      "event_id": "a:840030016",
+      "name": "Nonfarm Payrolls",
+      "period": "2026-12-01",
+      "release_time": "2027-01-08T13:30:00Z",
+      "value": 44,
+      "unit": "thousand jobs MoM",
+      "sa": "SA",
+      "forecast_raw": 44,
+      "multiplier": "thousands",
+      "source": "https://biquote.io/api/calendar",
+      "captured_at": "2026-12-18T15:03:22.740Z",
+      "access_verified": true,
+      "provenance": "biquote pre-release capture"
     },
     {
       "series": "retail",
@@ -521,6 +585,22 @@
       "provenance": "biquote pre-release capture"
     },
     {
+      "series": "retail",
+      "event_id": "a:840020010",
+      "name": "Retail Sales m/m",
+      "period": "2026-12-01",
+      "release_time": "2027-01-15T13:30:00Z",
+      "value": 0.3,
+      "unit": "% MoM nominal",
+      "sa": "SA",
+      "forecast_raw": 0.3,
+      "multiplier": "none",
+      "source": "https://biquote.io/api/calendar",
+      "captured_at": "2026-12-18T15:03:22.740Z",
+      "access_verified": true,
+      "provenance": "biquote pre-release capture"
+    },
+    {
       "series": "unemployment",
       "event_id": "a:840030015",
       "name": "Unemployment Rate",
@@ -567,6 +647,22 @@
       "captured_at": "2026-12-04T12:30:00.000Z",
       "access_verified": true,
       "provenance": "biquote history backfill"
+    },
+    {
+      "series": "unemployment",
+      "event_id": "a:840030015",
+      "name": "Unemployment Rate",
+      "period": "2026-12-01",
+      "release_time": "2027-01-08T13:30:00Z",
+      "value": 4,
+      "unit": "%",
+      "sa": "SA",
+      "forecast_raw": 4,
+      "multiplier": "none",
+      "source": "https://biquote.io/api/calendar",
+      "captured_at": "2026-12-18T15:03:22.740Z",
+      "access_verified": true,
+      "provenance": "biquote pre-release capture"
     }
   ]
 }
