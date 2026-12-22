@@ -609,3 +609,18 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 */
+/* Retain the shared menu's touch target and accessible label on small screens. */
+body:has(.hasOverview.active) .wave-terminal-tools #terminalMenuButton {
+  min-height: 44px;
+}
+@container (max-width: 650px) {
+  body:has(.hasOverview.active) .wave-terminal-tools #terminalMenuButton span:last-child {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
