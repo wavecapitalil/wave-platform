@@ -13,7 +13,7 @@
   "table": "JOLTS Table 1 · job openings level by industry · seasonally adjusted · thousands",
   "history_basis": "latest_revised",
   "api": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
-  "fetched_at": "2026-12-16T22:42:35.372Z",
+  "fetched_at": "2026-12-22T20:59:27.650Z",
   "rounding_bound": 5,
   "max_abs_residual": 3,
   "headline_series": "JTS000000000000000JOL",
