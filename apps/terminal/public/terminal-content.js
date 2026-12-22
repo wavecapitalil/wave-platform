@@ -58,6 +58,7 @@ async function loadCalendar(){
   try{
     var r = await fetch(API + '/api/econ-calendar');
     var events = await r.json();
+    window.WaveHome?.receive("calendar", events);
     var ilNow = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'}));
     var today = ilNow.toISOString().slice(0,10);
     document.getElementById('calDate').textContent = ilNow.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -95,6 +96,7 @@ async function loadSectorPulse(){
     var r = await fetch(API+'/api/sectors?t='+Date.now(), {cache:'no-store'});
     if(!r.ok) throw new Error('sectors '+r.status);
     var d = await r.json();
+    window.WaveHome?.receive("sectors", d);
     var secs = (d.sectors||[]).filter(function(s){
       return s && typeof s.pct === 'number' && isFinite(s.pct);
     }).slice(0,8);
@@ -276,6 +278,7 @@ async function loadNews(){
     }
     if((!d.stories || !d.stories.length) && _homeNewsPayload && (_homeNewsPayload.stories||[]).length) return;
     _homeNewsPayload = d;
+    window.WaveHome?.receive("news", d);
     _renderHomeNews(d);
   }catch(e){console.error('loadNews:', e);}
 }

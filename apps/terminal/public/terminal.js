@@ -382,6 +382,7 @@ function initHeroWave(){
     {amp:38,fA:0.003,fB:0.008,sA:0.55,sB:0.45,a:0.022,r:74,g:158,b:255}
   ];
   (function draw(){
+    if(!canvas.getClientRects().length){requestAnimationFrame(draw);return;}
     var w=canvas.width,h=canvas.height;
     ctx.clearRect(0,0,w,h);
     layers.forEach(function(l,i){

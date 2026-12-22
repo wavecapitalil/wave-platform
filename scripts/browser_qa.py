@@ -94,19 +94,25 @@ async def run_viewport(browser, name, width, height):
         "btc":await page.locator("#s-btc").inner_text(),
     }
 
+    # The Hebrew overview uses a scoped component. Validate actual visible cards,
+    # including the far right edge, instead of the classic news sidebar behind it.
+    if await page.locator('html').get_attribute('lang') == 'he':
+        overview = page.locator('#waveOverview')
+        await overview.wait_for(state='visible', timeout=15000)
+        cards = overview.locator('#board > .module:visible')
+        assert await cards.count() == 15
+        bounds = await cards.evaluate_all('els => els.map(el => { const r=el.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom] })')
+        assert all(-1 <= left < right <= width+1 for left,right,_,_ in bounds), bounds
+        if width <= 480:
+            assert all(b[2]>=a[3]-1 for a,b in zip(bounds,bounds[1:])), bounds
+    elif width <= 480:
+        news = await page.locator('.home-news-side').bounding_box()
+        sidebar = await page.locator('.hero-sidebar').bounding_box()
+        assert news and sidebar and sidebar['y'] >= news['y'] + news['height'] - 2
+        cols = await page.locator('.home-content-row').evaluate('(el)=>getComputedStyle(el).gridTemplateColumns')
+        assert ' ' not in cols.strip(), cols
     if width <= 480:
-        # Mobile Home must be a real one-column flow with no card overlap.
         await page.evaluate("navigate('welcome')")
-        await page.wait_for_timeout(300)
-        news=page.locator(".home-news-side")
-        sidebar=page.locator(".hero-sidebar")
-        nb=await news.bounding_box()
-        sb=await sidebar.bounding_box()
-        assert nb and sb
-        assert sb["y"] >= nb["y"] + nb["height"] - 2, f"Home overlap: news={nb} sidebar={sb}"
-        home_cols=await page.locator(".home-content-row").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns")
-        assert " " not in home_cols.strip(), f"Home still multi-column on iPhone: {home_cols}"
-
         # Mobile drawer is closed by default and must not cover the content.
         await page.wait_for_function("""() => {
           const p=document.querySelector('#navPanel');
