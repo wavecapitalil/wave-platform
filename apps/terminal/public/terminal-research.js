@@ -51,6 +51,22 @@ if(window.WaveDataLog)WaveDataLog.record('equity:technical',{section:'Equity Res
   [['fcPeriodBtns',_fcPeriod],['fcModeBtns',_fcValueMode],['fcTypeBtns',_fcChartType]].forEach(function(pair){[].forEach.call(el(pair[0]).children,function(b){var active=(b.getAttribute('onclick')||'').includes("'"+pair[1]+"'");b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});});
   [].forEach.call(el('fcMetricPills').children,function(b){var m=(b.getAttribute('onclick')||'').match(/'([^']+)'/);if(m)b.classList.toggle('active',_fcMetrics.indexOf(m[1])>=0);});
  }
+ // Load each secondary panel once per company, including a panel selected
+ // while the company profile was still in flight.
+ var profile=null, loadedPanels=new Set();
+ function loadPanel(){
+  if(!profile || loadedPanels.has(tab))return;
+  loadedPanels.add(tab);
+  switch(tab){
+   case 'ratios':loadRatioComparisons(profile,el('resKpiContent'));break;
+   case 'holders':holders(current,el('erHolders'));break;
+   case 'insiders':insiders(current);break;
+   case 'analysts':analysts(current);break;
+   case 'compare':loadPeersComparison(current);break;
+   case 'dilution':loadDilution();break;
+   case 'historical':loadHistorical();break;
+  }
+ }
  function select(name){setup();
  if(name==='compare' && tab===name)return;
  if(metricGroups[tab]||tab==='compare')chartViews[tab]={metrics:_fcMetrics.slice(),period:_fcPeriod,type:_fcChartType,mode:_fcValueMode,ticker1:el('fcTicker1').value,ticker2:el('fcTicker2').value};
@@ -66,15 +82,19 @@ el('researchDetails').style.display='block';if(!tabs.some(function(t){return t[0
  if(tab==='valuation'&&window.WaveValuation){WaveValuation.open(current||undefined);history.replaceState(null,'','#valuation');}
  else if(location.hash==='#valuation')history.replaceState(null,'',location.pathname+location.search);
  if(tab==='seasonality'&&current)loadSeasonality();
- if(tab==='historical'&&current)loadHistorical();
+ loadPanel();
  }
- function begin(symbol){setup();el('resKpiContent').textContent='Loading ratios for '+symbol+'…';if(window.WaveValuation)WaveValuation.selectionChanged(symbol);current=symbol;Object.keys(chartViews).forEach(function(k){chartViews[k].ticker1=symbol;chartViews[k].ticker2='';});el('fcTicker2').value='';generation++;valuation=null;charts.forEach(function(c){c.destroy();});charts=[];el('researchDetails').style.display='block';el('erGeneral').innerHTML=card('Company profile','<p role="status">Loading '+esc(symbol)+'…</p>');['erHolders','resInsiderSection','resAnalystSection','resPeersSection'].forEach(function(id){el(id).textContent='Loading '+symbol+'…';});delete el('er-panel-historical').dataset.symbol;el('er-panel-historical').innerHTML=card('Historical multiples','<p>Loading available valuation context…</p>');el('er-panel-seasonality').replaceChildren();delete el('er-panel-seasonality').dataset.symbol;el('er-panel-dilution').querySelectorAll('.er-card').forEach(function(n){n.remove();});fcInvalidateTicker();select('general');}
+ function begin(symbol){setup();profile=null;loadedPanels.clear();el('resKpiContent').textContent='Loading ratios for '+symbol+'…';if(window.WaveValuation)WaveValuation.selectionChanged(symbol);current=symbol;Object.keys(chartViews).forEach(function(k){chartViews[k].ticker1=symbol;chartViews[k].ticker2='';});el('fcTicker2').value='';generation++;valuation=null;charts.forEach(function(c){c.destroy();});charts=[];el('researchDetails').style.display='block';el('erGeneral').innerHTML=card('Company profile','<p role="status">Loading '+esc(symbol)+'…</p>');['erHolders','resInsiderSection','resAnalystSection','resPeersSection'].forEach(function(id){el(id).textContent='Loading '+symbol+'…';});delete el('er-panel-historical').dataset.symbol;el('er-panel-historical').innerHTML=card('Historical multiples','<p>Loading available valuation context…</p>');el('er-panel-seasonality').replaceChildren();delete el('er-panel-seasonality').dataset.symbol;el('er-panel-dilution').querySelectorAll('.er-card').forEach(function(n){n.remove();});fcInvalidateTicker();select('general');}
  function fail(){el('resKpiContent').textContent='Ratios unavailable while company data could not load.';el('erGeneral').innerHTML=card('Company profile','<p>Company data unavailable. Price history loads independently.</p>');['erHolders','resInsiderSection','resAnalystSection','resPeersSection'].forEach(function(id){el(id).textContent='Unavailable while company profile could not load.';});}
  function update(d){if(d.symbol!==current)return;el('resNameLine').textContent=(d.name||d.symbol)+' · '+d.symbol;el('resPriceLine').textContent=window.WavePriceHistory?WavePriceHistory.formatPrice(d.price,d.currency):number(d.price);el('resIndustryLine').textContent=[d.exchange,d.sector,d.industry].filter(Boolean).join(' · ');if(window.WaveDataLog)WaveDataLog.record('equity-quote:'+d.symbol,{section:'Equity Research',metric:d.symbol+' · Quote',source:'Market data provider',pulledAt:d.price_timestamp||'',notes:(d.price_timestamp?'':'Quote timestamp unavailable.')+(d.currency?'':' Currency was not supplied.'),skipSources:true});
  el('erGeneral').innerHTML=card('Company overview','<p>'+esc(d.description||'Company description unavailable from the connected provider.')+'</p>')+'<div class="er-grid">'+card('Company profile',row('Ticker',d.symbol)+row('Exchange',d.exchange)+row('Sector',d.sector)+row('Industry',d.industry))+card('Market snapshot',row('Market cap',finite(d.market_cap)?number(d.market_cap)+(d.currency?' '+esc(d.currency):''):null)+row('Beta',finite(d.beta)?number(d.beta):null)+row('Average volume',finite(d.avg_volume)?number(d.avg_volume):null))+'</div>';
  // Keep existing complete ratios view; remove duplicated profile/ownership only.
  var kpi=el('resKpiContent');var overview=kpi.querySelector('#ownershipSection');if(overview)overview.closest('div[style*="margin-bottom:24px"]').remove();
  el('er-panel-historical').innerHTML=card('Current valuation',row('Trailing P/E',finite(d.pe_trailing)?number(d.pe_trailing):null)+row('Forward P/E',finite(d.pe_forward)?number(d.pe_forward):null))+'<div id="erHistoricalSeries"></div>';
+ profile=d;
+ loadPanel();
+ }
+ function loadDilution(){
  var id=generation;fetchData('/api/valuation-inputs?symbol='+encodeURIComponent(current)).then(function(v){if(id!==generation)return;valuation=v;sources('valuation-history',v,'Reported financial history');var panel=el('er-panel-dilution'),note=document.createElement('div');note.className='er-card';note.innerHTML='<h3>Reported repurchases and dilution</h3><p data-wave-source="Share-count interpretation">Repurchased shares are reported counts, not total gross buyback activity. Net share-count changes are not gross dilution. Missing or split-ambiguous values stay unavailable.</p>'+valuationTable(v);panel.prepend(note);}).catch(function(){if(id===generation)el('er-panel-dilution').insertAdjacentHTML('afterbegin',card('Reported history','<p>Verified annual share and repurchase history unavailable.</p>'));});
  }
  function valuationTable(v){var rows=v.history||[];if(!rows.length)return '<p>No verified annual share history returned.</p>';return '<div class="er-table"><table><thead><tr><th>FY end</th><th>Shares outstanding</th><th>Reported repurchases</th><th>Gross dilution</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r.period_end)+'</td><td>'+number(r.shares_outstanding&&r.shares_outstanding.value)+'</td><td>'+number(r.repurchased_shares&&r.repurchased_shares.value)+'</td><td>Unavailable</td></tr>';}).join('')+'</tbody></table></div>';}

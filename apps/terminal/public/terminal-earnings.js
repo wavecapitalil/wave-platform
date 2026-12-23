@@ -141,40 +141,68 @@ function earnSetTab(tab){
   earnRender();
 }
 
-function earnRefresh(){
-  document.getElementById('earnStatus').textContent = 'Refreshing...';
-  fetch(API+'/api/earnings/refresh',{method:'POST'}).then(function(){
-    earnStartPolling();
-  });
+var _earnRequest = 0;
+var _earnReady = false;
+
+async function earnFetch(path, method){
+  var response = await fetch(API+'/api/earnings'+path,{method:method,signal:AbortSignal.timeout(20000)});
+  if(!response.ok) throw new Error('Calendar unavailable');
+  return response.json();
 }
 
-function earnStartPolling(){
-  clearInterval(_earnPoll);
-  _earnPoll = setInterval(loadEarningsPage, 5000);
+function earnFailure(request){
+  if(request!==_earnRequest) return;
+  document.getElementById('earnStatus').textContent = 'Calendar unavailable. Try again.';
+  if(!_earnReady) document.getElementById('earnContent').textContent = 'Use Refresh to retry.';
 }
 
-function loadEarningsPage(){
-  fetch(API+'/api/earnings').then(function(r){return r.json();}).then(function(d){
+async function earnRefresh(){
+  var request=++_earnRequest;
+  clearTimeout(_earnPoll);
+  document.getElementById('earnStatus').textContent = 'Refreshing…';
+  try {
+    var result=await earnFetch('/refresh','POST');
+    if(request!==_earnRequest) return;
+    if(result.status==='managed') return loadEarningsPage(0,true);
+    if(result.status!=='refreshing') throw new Error('Refresh unavailable');
+    earnStartPolling(0);
+  } catch(e){earnFailure(request);}
+}
+
+function earnStartPolling(attempt){
+  clearTimeout(_earnPoll);
+  if(attempt>=12){earnFailure(_earnRequest);return;}
+  _earnPoll=setTimeout(function(){
+    if(document.getElementById('page-earnings').classList.contains('active')) loadEarningsPage(attempt+1);
+  },5000);
+}
+
+async function loadEarningsPage(attempt,scheduled){
+  var request=++_earnRequest;
+  clearTimeout(_earnPoll);
+  try {
+    var d=await earnFetch('','GET');
+    if(request!==_earnRequest) return;
     if(d.status==='loading'){
-      earnStartPolling();
-      document.getElementById('earnStatus').textContent = 'Scanning universe...';
+      document.getElementById('earnStatus').textContent = 'Scanning universe…';
+      earnStartPolling(attempt||0);
       return;
     }
-    clearInterval(_earnPoll);
+    if(!Array.isArray(d.results)||d.error) throw new Error('Calendar unavailable');
+    _earnReady = true;
     _earnData = d.results || [];
     var ts = d.ts ? new Date(d.ts).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
     var todayS = new Date().toISOString().slice(0,10);
     var upcoming = _earnData.filter(function(e){ return e.date >= todayS && (_earnMinMktCap===0||(e.mktcap_B||0)>=_earnMinMktCap); }).length;
-    document.getElementById('earnStatus').textContent = '';
+    document.getElementById('earnStatus').textContent = scheduled ? 'Latest calendar shown. Updates hourly.' : '';
     if(window.WaveDataLog)WaveDataLog.record('earnings:calendar',{section:'Earnings',metric:'S&P 500 calendar',source:'Nasdaq earnings calendar',pulledAt:ts||'',coverage:upcoming+' upcoming companies',skipSources:true});
     earnRender();
-  }).catch(function(){
-    earnStartPolling();
-  });
+  } catch(e){earnFailure(request);}
 }
 
 function earnRender(){
   if(!_earnData.length){
+    if(_earnReady){document.getElementById('earnContent').textContent='No earnings scheduled.';document.getElementById('earnBeatBanner').style.display='none';return;}
     document.getElementById('earnContent').innerHTML = '<div style="color:#334155;font-size:13px;padding:40px 0;text-align:center">Loading…</div>';
     return;
   }

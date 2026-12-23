@@ -884,6 +884,7 @@ function renderInstHoldings(d){
 
 // ── Company Research page ─────────────────────────────────
 var _researchRequest = 0;
+var _profileRequest = null;
 function runResearch(){
   var sym = document.getElementById('researchInput').value.trim().toUpperCase();
   if(!sym) return;
@@ -893,6 +894,9 @@ function runResearch(){
 function researchTicker(sym){
   sym = String(sym || '').trim().toUpperCase();
   var requestId = ++_researchRequest;
+  if(_profileRequest) _profileRequest.abort();
+  _profileRequest = new AbortController();
+  document.getElementById('resNameLine').textContent = '';
   if(window.WaveResearch)WaveResearch.begin(sym);
   if(window.WavePriceHistory) WavePriceHistory.load(sym);
   document.getElementById('researchInput').value = sym;
@@ -903,7 +907,7 @@ function researchTicker(sym){
   document.getElementById('resInsiderSection').innerHTML = '';
   document.getElementById('resAnalystSection').innerHTML = '';
   document.getElementById('resPeersSection').innerHTML  = '';
-  fetch(API + '/api/stock-info?symbol=' + encodeURIComponent(sym))
+  fetch(API + '/api/stock-info?symbol=' + encodeURIComponent(sym), {signal:_profileRequest.signal})
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(requestId !== _researchRequest) return;
@@ -981,8 +985,12 @@ function renderResearchResult(d){
   ]);
   html += '</div></div>';
   document.getElementById('resKpiContent').innerHTML = forwardPanel(d) + ratioComparisonShell(d);
-  registerRatioLabels(d);loadRatioComparisons(d,document.getElementById('resKpiContent'));
-  if(window.WaveResearch)WaveResearch.update(d);
+  registerRatioLabels(d);
+  if(window.WaveResearch){
+    WaveResearch.update(d);
+    return;
+  }
+  loadRatioComparisons(d,document.getElementById('resKpiContent'));
   loadOwnership(d.symbol);
   loadResearchInsiders(d.symbol);
   loadAnalystEstimates(d.symbol);

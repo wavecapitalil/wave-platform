@@ -28,8 +28,8 @@ async function fetchQuote(symbol){
   try{
     var r = await fetch(API + '/api/quote?symbol=' + encodeURIComponent(symbol));
     var d = await r.json();
-    if(d.error) return null;
-    return {price: d.price, pct: d.pct};
+    if(!r.ok || d.error || !Number.isFinite(d.price)) return null;
+    return {price:d.price, pct:Number.isFinite(d.pct)?d.pct:null};
   }catch(e){ return null; }
 }
 
@@ -255,6 +255,7 @@ async function loadRatioPeriod(period, btn){
 }
 
 function updateRiskGauge(btcPrice, btcPct, goldPrice, goldPct, btcPrices, goldPrices){
+  if(![btcPrice,btcPct,goldPrice,goldPct].every(Number.isFinite) || goldPrice<=0) return;
   var ratio  = btcPrice / (goldPrice * 10.76); // GLD→oz: 1 share ≈ 0.0929 oz
   var spread = btcPct - goldPct;
   var label, color;

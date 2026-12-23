@@ -377,6 +377,24 @@ async def run_viewport(browser, name, width, height):
     assert "Confluence" in nav_text
     assert "Hormuz Risk" in nav_text
 
+    # Simulate a failed refresh followed by the managed gateway response.
+    # No refresh request is sent to a live provider.
+    await page.route("**/api/earnings", lambda route: route.fulfill(json={"status": "ready", "results": []}))
+    refresh_path = "**/api/earnings/refresh"
+    await page.route(refresh_path, lambda route: route.fulfill(status=503, json={"error":"unavailable"}))
+    await page.evaluate("navigate('earnings')")
+    await page.locator("#earnContent").filter(has_text="No earnings scheduled").wait_for(timeout=10000)
+    refresh = page.locator('button[onclick="earnRefresh()"]')
+    await refresh.click()
+    await page.locator("#earnStatus").filter(has_text="Try again").wait_for(timeout=5000)
+    await page.unroute(refresh_path)
+    await page.route(refresh_path, lambda route: route.fulfill(status=202, json={"status":"managed"}))
+    await refresh.click()
+    await page.locator("#earnStatus").filter(has_text="Latest calendar").wait_for(timeout=5000)
+    await page.unroute(refresh_path)
+    await page.unroute("**/api/earnings")
+    report["earnings_refresh_recovery"] = True
+
     # Check the industry table and the shared lesson sidebar before leaving the public pages.
     await page.evaluate("navigate('ev')")
     company = page.locator("#evCompanyTable button.ev-company").first
