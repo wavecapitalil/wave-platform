@@ -14,5 +14,31 @@
  button.onclick=function(){paused=!paused;items.classList.toggle('paused',paused);button.textContent=paused?'Resume tape':'Pause tape';button.setAttribute('aria-pressed',String(paused));};
  async function refresh(){var specs=[['spy','SPY'],['qqq','QQQ'],['vix','^VIX'],['btc','BTC-USD'],['gold','GC=F'],['dxy','DX-Y.NYB'],['10y','^TNX'],['wti','CL=F']];for(var s of specs){var val=el('t-'+s[0]),chg=el('tc-'+s[0]);try{var r=await fetch(API+'/api/research-tape?symbol='+encodeURIComponent(s[1]));var d=await r.json();if(!r.ok||d.error||!Number.isFinite(d.price)||!d.session_date)throw Error();val.textContent=s[1]==='^TNX'?d.price.toFixed(2)+'%':d.price.toLocaleString('en-US',{maximumFractionDigits:2});chg.textContent=Number.isFinite(d.change_pct)?(d.change_pct>0?'+':'')+d.change_pct.toFixed(2)+'%':'—';chg.className='ticker-chg '+(Number.isFinite(d.change_pct)?d.change_pct>=0?'up':'dn':'');val.parentElement.title=s[1];if(window.WaveDataLog)WaveDataLog.record('daily-tape:'+s[1],{section:'Market tape',metric:s[1],source:d.performance_basis||'Daily session',pulledAt:d.fetched_at||'',coverage:d.session_date||'',notes:(d.exchange_timezone?d.exchange_timezone+' · ':'')+(Number.isFinite(d.change_pct)?'':'Daily change unavailable.'),skipSources:true});if(window.WaveSources)WaveSources.record('daily-tape:'+s[1],'Daily tape · '+s[1],JSON.stringify(d),[]);}catch(e){val.textContent='—';chg.textContent='—';chg.className='ticker-chg';val.parentElement.title='';if(window.WaveDataLog)WaveDataLog.record('daily-tape:'+s[1],{section:'Market tape',metric:s[1],source:'Daily session',notes:'Daily data unavailable. No current quote was supplied.',skipSources:true});}syncTape();}}
  new ResizeObserver(syncTape).observe(items);syncTape();
- window.WaveTape={refresh:refresh};refresh();setInterval(refresh,300000);
+ // Keep the completed session tape intact for research. The overview owns
+ // a distinct pair of live fields, so a late daily request cannot overwrite it.
+ var dailyLabel=items.getAttribute('aria-label');
+ function showHomeQuotes(quotes){
+   var any=false,changed=false;
+   Array.from(group.children).forEach(function(row){
+     var daily=row.querySelector('.ticker-val[id]');if(!daily)return;
+     var quote=quotes&&quotes[daily.id.slice(2)],price=row.querySelector('.wave-spot'),move=row.querySelector('.wave-spot-change');
+     if(!quote){
+       if(price){price.remove();move.remove();row.classList.remove('with-spot');changed=true;}
+       return;
+     }
+     any=true;
+     if(!price){
+       price=document.createElement('span');move=document.createElement('span');
+       price.className='ticker-val wave-spot';row.append(price,move);row.classList.add('with-spot');changed=true;
+     }
+     if(price.textContent!==quote.price||price.title!==quote.status||move.textContent!==quote.change){
+       price.textContent=quote.price;price.title=quote.status;price.setAttribute('aria-label',quote.price+' · '+quote.status);
+       move.className='ticker-chg wave-spot-change '+quote.tone;move.textContent=quote.change;
+       changed=true;
+     }
+   });
+   items.setAttribute('aria-label',any?'מחירי השווקים לפי העדכון האחרון לכל נכס':dailyLabel);
+   if(changed)syncTape();
+ }
+ window.WaveTape={refresh:refresh,showHomeQuotes:showHomeQuotes};refresh();setInterval(refresh,300000);
 })();

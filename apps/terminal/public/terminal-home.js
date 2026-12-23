@@ -894,6 +894,30 @@
     tape.set(i, s);
     interrupted.delete(i);
   }
+  const tapeItems = new Map([
+    [0, "spy"],
+    [1, "qqq"],
+    [2, "vix"],
+    [3, "10y"],
+    [4, "wti"],
+    [5, "gold"],
+    [6, "btc"],
+    [15, "dxy"],
+  ]);
+  function showTape() {
+    const quotes = {};
+    for (const [i, id] of tapeItems) {
+      const [, , price, pct, precision] = assets[i];
+      if (!tape.has(i) || !positive(price)) continue;
+      quotes[id] = {
+        price: fmt(price, precision) + (i === 3 ? "%" : ""),
+        status: quoteStatus(i),
+        change: num(pct) ? (pct < 0 ? "↘" : pct > 0 ? "↗" : "") + fmt(Math.abs(pct)) + "%" : "⋯",
+        tone: num(pct) ? (pct < 0 ? "dn" : "up") : "",
+      };
+    }
+    window.WaveTape?.showHomeQuotes?.(quotes);
+  }
   function closeChannel() {
     if (channel) {
       channel.onmessage = null;
@@ -906,6 +930,7 @@
     batch?.abort();
     batch = null;
     lastRefresh = 0;
+    window.WaveTape?.showHomeQuotes?.(null);
     closeChannel();
   }
   function streamCoins(indices) {
@@ -977,6 +1002,7 @@
           lastPaint = setTimeout(() => {
             lastPaint = 0;
             if (!active()) return;
+            showTape();
             if (!editing) {
               market();
               radar();
@@ -1056,7 +1082,15 @@
     batch = request;
     lastRefresh = Date.now();
     const focus = selected,
-      ids = [...new Set([focus, ...profile.watch, ...profile.follow, ...movers[profile.opt.movers]])];
+      ids = [
+        ...new Set([
+          focus,
+          ...profile.watch,
+          ...tapeItems.keys(),
+          ...profile.follow,
+          ...movers[profile.opt.movers],
+        ]),
+      ];
     const timeout = setTimeout(() => request.abort(), 18000);
     try {
       const r = await fetch(
@@ -1085,6 +1119,7 @@
       clearTimeout(timeout);
       if (batch === request) {
         batch = null;
+        if (active()) showTape();
         if (active() && !editing) {
           market();
           chart();
@@ -1835,7 +1870,7 @@
           .map((m) => assets[m.i][0] + " · " + signed(m.pct))
           .join("　")
       : state.period === 0
-        ? "בביקור הבא נציג כאן את השינוי בהמחירים. אפשר לבחור גם ביום מסחר או בשבוע."
+        ? "בביקור הבא נציג כאן את השינוי במחירים. אפשר לבחור גם ביום מסחר או בשבוע."
         : "ממתינים למחירים מתאימים.";
     one("#wi-spark").innerHTML = moves
       .slice(0, 3)
@@ -2695,7 +2730,10 @@
   window.addEventListener("wc-tz", () => {
     clocks();
     calendar();
-    if (active()) repaint();
+    if (active()) {
+      repaint();
+      showTape();
+    }
   });
   window.addEventListener("pagehide", () => {
     remember();

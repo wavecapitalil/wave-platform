@@ -624,3 +624,8 @@ body:has(.hasOverview.active) .wave-terminal-tools #terminalMenuButton {
     white-space: nowrap;
   }
 }
+
+.er-daily-tape .ticker-item.with-spot > .ticker-val:not(.wave-spot),
+.er-daily-tape .ticker-item.with-spot > .ticker-chg:not(.wave-spot-change) {
+  display: none !important;
+}
