@@ -292,7 +292,17 @@ for name,path in endpoint_cases.items():
         data=get(path,90)
         if isinstance(data,dict) and data.get("error"):
             raise AssertionError(str(data["error"]))
-        record("endpoint_"+name,True,"200")
+        if name=="earnings":
+            from datetime import datetime, timezone
+            today = datetime.now(timezone.utc).date().isoformat()
+            rows = data.get("results", [])
+            if data.get("status") != "ready" or not data.get("source") or not any(
+                r.get("ticker") and r.get("date", "") >= today for r in rows
+            ):
+                raise AssertionError("Earnings calendar is missing upcoming companies")
+            record("endpoint_"+name, True, f"{len(rows)} companies · {data['source']}")
+        else:
+            record("endpoint_"+name,True,"200")
     except Exception as e:
         record("endpoint_"+name,False,str(e))
 

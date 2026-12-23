@@ -79,7 +79,7 @@ def route_specs():
         _spec("/api/flows/overview", group="flows", ttl=10080),
         _spec("/api/crypto-global", group="crypto", ttl=15),
         _spec("/api/crypto-scanner", group="crypto", ttl=15),
-        _spec("/api/earnings", group="earnings", ttl=360),
+        _spec("/api/earnings", group="earnings", ttl=360, version="earnings_calendar_v2"),
         _spec("/api/insider-buying", group="insiders", ttl=720),
         _spec("/api/institutions-list", group="institutions", ttl=10080),
         _spec("/api/blog/articles", {"limit":50,"offset":0}, group="content", ttl=60, optional=True),
@@ -166,11 +166,8 @@ def route_specs():
 def _warm_for(spec: RouteSpec):
     """Populate only the background cache required by the requested route."""
     if spec.path == "/api/earnings":
-        try:
-            from modules.earnings import _fetch_earnings_universe
-            _fetch_earnings_universe()
-        except Exception as exc:
-            print(f"WARN earnings warmup: {exc}", file=sys.stderr)
+        from modules.earnings import _fetch_earnings_universe
+        _fetch_earnings_universe()
     elif spec.path == "/api/insider-buying":
         try:
             from modules.equities_research import _fetch_insider_buying
@@ -206,6 +203,8 @@ def collect_flask_route(spec: RouteSpec):
 
     if response.is_json:
         payload = response.get_json()
+        if spec.path == "/api/earnings" and (payload.get("status") != "ready" or not payload.get("results")):
+            raise RuntimeError("Incomplete calendar, preserving the last ready snapshot")
         if spec.path == "/api/pcr" and (len(payload.get("history", [])) < 20 or not payload.get("date")):
             raise RuntimeError("Incomplete SPY volume history, preserving the last complete snapshot")
         data = {
@@ -227,7 +226,7 @@ def collect_flask_route(spec: RouteSpec):
 
     return {
         "data": data,
-        "source": payload["source"] if spec.path == "/api/pcr" else f"WAVE Flask route {spec.path}",
+        "source": payload["source"] if spec.path in ("/api/pcr","/api/earnings") else f"WAVE Flask route {spec.path}",
         "source_timestamp": (payload["date"] + "T00:00:00Z" if spec.path == "/api/pcr"
                              else datetime.now(UTC).isoformat()),
         "logic_version": spec.logic_version,

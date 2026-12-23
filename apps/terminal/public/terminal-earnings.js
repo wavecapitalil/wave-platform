@@ -5,6 +5,10 @@ var _earnSort      = {col:'date', asc:true};  // default: date asc, market cap s
 var _earnMinMktCap = 1;   // $1B minimum mktcap filter (0 = show all)
 var _earnPoll      = null;
 
+function earnEscape(value){
+  return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
 function earnRenderBeatSummary(){
   var banner = document.getElementById('earnBeatBanner');
   if(!banner || !_earnData.length) return;
@@ -71,7 +75,7 @@ function earnRenderBeatSummary(){
     // Season label + progress bar across full top
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">'
       +'<div style="font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#334155">'
-        +(qLabel ? '📊 '+qLabel+' Earnings Season' : '📊 Current Earnings Season')
+        +(qLabel ? '📊 '+earnEscape(qLabel)+' Earnings Season' : '📊 Current Earnings Season')
       +'</div>'
       +'<div style="font-size:10px;color:#475569">'+repCount+' reported · '+progressPct+'% of universe complete</div>'
     +'</div>'
@@ -190,12 +194,15 @@ async function loadEarningsPage(attempt,scheduled){
     }
     if(!Array.isArray(d.results)||d.error) throw new Error('Calendar unavailable');
     _earnReady = true;
-    _earnData = d.results || [];
+    _earnData = d.results.filter(function(e){
+      return e && /^[A-Z0-9][A-Z0-9.-]{0,15}$/.test(e.ticker) && /^\d{4}-\d\d-\d\d$/.test(e.date);
+    });
     var ts = d.ts ? new Date(d.ts).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
     var todayS = new Date().toISOString().slice(0,10);
     var upcoming = _earnData.filter(function(e){ return e.date >= todayS && (_earnMinMktCap===0||(e.mktcap_B||0)>=_earnMinMktCap); }).length;
-    document.getElementById('earnStatus').textContent = scheduled ? 'Latest calendar shown. Updates hourly.' : '';
-    if(window.WaveDataLog)WaveDataLog.record('earnings:calendar',{section:'Earnings',metric:'S&P 500 calendar',source:'Nasdaq earnings calendar',pulledAt:ts||'',coverage:upcoming+' upcoming companies',skipSources:true});
+    document.getElementById('earnStatus').textContent = scheduled ? 'Latest calendar shown.' : '';
+    if(window.WaveSources && d.source) WaveSources.record('earnings:calendar','US earnings calendar',d.source+' · '+ts,[]);
+    if(window.WaveDataLog)WaveDataLog.record('earnings:calendar',{section:'Earnings',metric:'US earnings calendar',source:d.source || 'Earnings calendar',pulledAt:ts||'',coverage:upcoming+' upcoming companies',skipSources:true});
     earnRender();
   } catch(e){earnFailure(request);}
 }
@@ -213,21 +220,22 @@ function earnRender(){
 
 function earnRenderWeek(){
   var today    = new Date();
+  today.setUTCHours(12,0,0,0);
   var todayStr = today.toISOString().slice(0,10);
-  var dow      = today.getDay(); // 0=Sun, 1=Mon … 6=Sat
+  var dow      = today.getUTCDay(); // 0=Sun, 1=Mon … 6=Sat
 
   function weekDays(refMon){
     var days = [];
     for(var i=0;i<5;i++){
-      var d = new Date(refMon); d.setDate(refMon.getDate()+i);
+      var d = new Date(refMon); d.setUTCDate(refMon.getUTCDate()+i);
       days.push(d);
     }
     return days;
   }
 
   // Monday of current week
-  var thisMon = new Date(today); thisMon.setDate(today.getDate() - (dow===0?6:dow-1));
-  var nextMon = new Date(thisMon); nextMon.setDate(thisMon.getDate()+7);
+  var thisMon = new Date(today); thisMon.setUTCDate(today.getUTCDate() - (dow===0?6:dow-1));
+  var nextMon = new Date(thisMon); nextMon.setUTCDate(thisMon.getUTCDate()+7);
 
   // On Thu/Fri (most of this week is done) → show next week first, this week second (collapsed)
   var showNextFirst = dow >= 4; // Thu or Fri
@@ -253,7 +261,7 @@ function earnRenderWeek(){
     } else {
       if(e.eps_est !== null) pillsHtml += '<span class="earn-pill earn-pill-eps">Est $'+e.eps_est+'</span>';
     }
-    if(e.fiscal_q) pillsHtml += '<span class="earn-pill" style="background:#1a1a2e;color:#334155">'+e.fiscal_q+'</span>';
+    if(e.fiscal_q) pillsHtml += '<span class="earn-pill" style="background:#1a1a2e;color:#334155">'+earnEscape(e.fiscal_q)+'</span>';
     if(mktcap) pillsHtml += '<span class="earn-pill earn-pill-mkt">'+mktcap+'</span>';
 
     return '<div class="earn-card'+(isPast?' earn-card-past':'')+'" onclick="navigate(\'research\');setTimeout(function(){researchTicker(\''+e.ticker+'\')},300)">'
@@ -261,7 +269,7 @@ function earnRenderWeek(){
       +  '<div class="earn-ticker">'+e.ticker+'</div>'
       +  (tIcon?'<span title="'+tTitle+'" style="font-size:12px;cursor:default">'+tIcon+'</span>':'')
       +'</div>'
-      +'<div class="earn-name">'+e.name+'</div>'
+      +'<div class="earn-name">'+earnEscape(e.name)+'</div>'
       +'<div class="earn-estimates">'+pillsHtml+'</div>'
       +'</div>';
   }
@@ -271,8 +279,8 @@ function earnRenderWeek(){
       var ds      = d.toISOString().slice(0,10);
       var isToday = ds === todayStr;
       var isPast  = ds < todayStr;
-      var dayName = ['Mon','Tue','Wed','Thu','Fri'][d.getDay()-1] || '';
-      var dateStr = (d.getMonth()+1)+'/'+d.getDate();
+      var dayName = ['Mon','Tue','Wed','Thu','Fri'][d.getUTCDay()-1] || '';
+      var dateStr = (d.getUTCMonth()+1)+'/'+d.getUTCDate();
       var stocks  = _earnData.filter(function(e){ return e.date === ds; })
                              .sort(function(a,b){ return (b.mktcap_B||0)-(a.mktcap_B||0); });
       var cards = stocks.length
@@ -317,7 +325,7 @@ function earnRenderTable(){
     var av = a[_earnSort.col], bv = b[_earnSort.col];
     if(av===null||av===undefined) return 1;
     if(bv===null||bv===undefined) return -1;
-    var primary = _earnSort.asc ? (av>bv?1:-1) : (av<bv?1:-1);
+    var primary = av===bv ? 0 : (_earnSort.asc ? (av>bv?1:-1) : (av<bv?1:-1));
     if(primary !== 0) return primary;
     return (b.mktcap_B||0) - (a.mktcap_B||0);
   });
@@ -347,9 +355,9 @@ function earnRenderTable(){
       : '—';
     return '<tr onclick="navigate(\'research\');setTimeout(function(){researchTicker(\''+e.ticker+'\')},300)">'
       +'<td><strong style="color:#f1f5f9">'+e.ticker+'</strong></td>'
-      +'<td style="color:#64748b;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+e.name+'</td>'
+      +'<td style="color:#64748b;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+earnEscape(e.name)+'</td>'
       +'<td><span class="earn-date-badge '+badgeCls+'">'+e.date+'</span> '+(e.timing==='BMO'?'<span title="Before Market Open">☀️</span>':e.timing==='AMC'?'<span title="After Market Close">🌙</span>':'')+'</td>'
-      +'<td style="color:#475569;font-size:11px">'+(e.fiscal_q||'—')+'</td>'
+      +'<td style="color:#475569;font-size:11px">'+(earnEscape(e.fiscal_q)||'—')+'</td>'
       +'<td style="color:#60a5fa;font-weight:700">'+(e.eps_est!==null?'$'+e.eps_est:'—')+'</td>'
       +'<td>'+actCell+'</td>'
       +'<td>'+surpCell+'</td>'

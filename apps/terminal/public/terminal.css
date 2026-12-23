@@ -419,6 +419,16 @@ body{background:#0a0a0f;color:#e2e8f0;font-family:'Inter',-apple-system,BlinkMac
 .macro-card-desc{font-size:11px;color:#475569;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* ── Earnings Dashboard ───────────────────────────────────── */
+#page-earnings .earn-day-col,#page-earnings .earn-beat-cell{min-width:0;overflow-wrap:anywhere}
+@media (max-width:1050px){
+  #page-earnings .earn-beat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  #page-earnings .earn-beat-cell:first-child{grid-column:1/-1}
+  #page-earnings .earn-week-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+}
+@media (max-width:480px){
+  #page-earnings .earn-beat-grid,#page-earnings .earn-week-grid{grid-template-columns:minmax(0,1fr)}
+  #page-earnings .earn-beat-divider{border:0}
+}
 .earn-week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:28px}
 .earn-day-col{background:#0a0f1a;border:1px solid #1e293b;border-radius:10px;overflow:hidden;min-height:120px}
 .earn-day-header{padding:8px 12px;border-bottom:1px solid #1e293b;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#475569;display:flex;justify-content:space-between;align-items:center}
