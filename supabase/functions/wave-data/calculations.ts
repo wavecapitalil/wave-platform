@@ -50,6 +50,7 @@ export function buildInputs(document:any,body:any){
  for(const key of ['assets','equity']){trace[key]=read(key,fy);inputs[key]=trace[key]?.value??null;}
  trace.equity_latest=read('equity',latest);inputs.equity_latest=trace.equity_latest?.value??null;
  for(const [key,source]of [['price','price'],['eps_ttm','eps_trailing'],['eps_forward','eps_forward'],['market_cap','market_cap']]){const v=body?.[source];inputs[key]=typeof v==='number'&&Number.isFinite(v)?v:null;trace[key]={value:inputs[key],source:'Company research quote/provider',timestamp:body?.price_timestamp||null};}
+ if(body?.market_cap_detail && inputs.market_cap!=null)trace.market_cap={...trace.market_cap,...body.market_cap_detail};
  // At a fiscal year end the reported annual EPS is the trailing twelve months.
  // Do not substitute stale annual EPS after an interim balance sheet exists.
  if(inputs.eps_ttm==null&&latest&&latest===fy&&body?.currency==='USD'){
@@ -113,4 +114,13 @@ export function calculateRatioComparison(key:string,inputs:Record<string,unknown
  if(key==='ratio_sample_mean'&&!(Number(inputs.count)>0))return null;
  if(key==='ratio_historical_market_cap'&&(!(Number(inputs.price)>0)||!(Number(inputs.shares)>0)))return null;
  return evaluate(d.expression,inputs,d.variables);
+}
+
+export const CURRENT_CAP = Object.freeze({
+ key:'current_market_cap',title:'Estimated current market capitalization',expression:'price * shares',
+ variables:['price','shares'],basis:'USD quote times latest verified common shares outstanding. Share date and price time are disclosed separately.',read_only:true
+});
+export function reportedMarketCap(price:number, shares:number):number|null{
+ if(!Number.isFinite(price)||price<=0||!Number.isSafeInteger(shares)||shares<=0)return null;
+ return evaluate(CURRENT_CAP.expression,{price,shares},CURRENT_CAP.variables);
 }

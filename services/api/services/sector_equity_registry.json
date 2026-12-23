@@ -1,5 +1,5 @@
 {
-  "reviewed_as_of": "2026-11-04",
+  "reviewed_as_of": "2026-12-21",
   "basis": "Reviewed issuer-equity identity tuples from official Select Sector SPDR holdings. Cash, money-market positions, futures and the Hologic contingent-value right excluded. New or changed identities require review; never infer equity type from ticker syntax.",
   "funds": {
     "XLK": {
@@ -586,6 +586,10 @@
       "MGM": {
         "identifier": "552953101",
         "name": "MGM RESORTS INTERNATIONAL"
+      },
+      "SN": {
+        "identifier": "G8068L108",
+        "name": "SHARKNINJA INC"
       }
     },
     "XLP": {
@@ -646,8 +650,8 @@
         "name": "KROGER CO"
       },
       "SYY": {
-        "identifier": "871829107",
-        "name": "SYSCO CORP"
+        "identifier": "87184T101",
+        "name": "SYSCO HOLDINGS CORP"
       },
       "ADM": {
         "identifier": "039483102",
@@ -806,6 +810,10 @@
       "APA": {
         "identifier": "03743Q108",
         "name": "APA CORP"
+      },
+      "LNG": {
+        "identifier": "16411R208",
+        "name": "CHENIERE ENERGY INC"
       }
     },
     "XLF": {
@@ -1112,6 +1120,10 @@
       "ERIE": {
         "identifier": "29530P102",
         "name": "ERIE INDEMNITY COMPANY CL A"
+      },
+      "RKT": {
+        "identifier": "77311W101",
+        "name": "ROCKET COS INC CLASS A"
       }
     },
     "XLV": {
@@ -1354,6 +1366,10 @@
       "DVA": {
         "identifier": "23918K108",
         "name": "DAVITA INC"
+      },
+      "ROIV": {
+        "identifier": "G76279101",
+        "name": "ROIVANT SCIENCES LTD"
       }
     },
     "XLI": {

@@ -4,6 +4,8 @@ Keep response shapes backwards-compatible with the current Terminal while
 centralizing provider-specific market reads behind one blueprint.
 """
 
+import os
+import requests
 from flask import Blueprint, jsonify, request
 from services.binance import spot_quote, spot_klines, ALLOWED_SPOT_INTERVALS
 from services.yahoo import quote as yahoo_quote, intraday_closes, daily_history, vix_history as yahoo_vix_history
@@ -33,6 +35,18 @@ def quote():
         return jsonify({"error": str(exc)}), 404
     except Exception as exc:
         return jsonify({"error": str(exc)}), 502
+
+
+@bp.get("/api/home-intraday")
+def home_intraday():
+    """Use the same validated minute series in local and hosted terminals."""
+    gateway = os.environ.get("WAVE_GATEWAY", "https://nqmtayofbhletydmiujz.supabase.co/functions/v1/wave-data")
+    try:
+        response = requests.get(gateway.rstrip("/") + "/api/home-intraday",
+                                params={"symbols":request.args.get("symbols","")}, timeout=17)
+        return jsonify(response.json()), response.status_code, {"Cache-Control":"no-store"}
+    except (requests.RequestException, ValueError):
+        return jsonify({"error":"Intraday service unavailable"}), 502
 
 
 @bp.get("/api/intraday")

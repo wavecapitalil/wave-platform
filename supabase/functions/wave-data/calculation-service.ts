@@ -1,12 +1,43 @@
 import {DEFINITIONS,buildInputs,runMetric,validateConfig} from './calculations.ts';
+import {reportedMarketCap} from './calculations.ts';
+import {buildValuationInputs} from './valuation-inputs.ts';
 import {SOURCE_CATALOG} from './calculation-catalog.ts';
 
 export async function settings(db:any){const {data,error}=await db.from('wave_calculation_settings').select('revision,formulas,updated_at').eq('id',1).single();if(error||!data)throw Error('Calculation settings unavailable');validateConfig(data.formulas);return data;}
 export async function factsFor(db:any,symbol:string){const {data,error}=await db.rpc('wave_get_companyfacts',{p_ticker:symbol,p_force:false});if(error)throw Error('SEC data unavailable');return data;}
+// CompanyFacts can omit a cover count from a combined registrant filing.
+// Use the reviewed common stock line only until a newer filing supersedes it.
+const constellationCover={
+ asOf:'2026-10-31',filed:'2026-11-09',shares:351608504,accession:'0001868275-26-000119',
+ url:'https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm'
+};
+export function augmentMarketCap(body:any,facts:any,now=Date.now()){
+ if(typeof body.market_cap==='number' && Number.isFinite(body.market_cap) && body.market_cap>0)return;
+ body.market_cap=null;
+ const stamp=Date.parse(body.price_timestamp);
+ if(!facts?.document||facts.stale_fallback||body.currency!=='USD'||!(body.price>0)||
+    !Number.isFinite(stamp)||stamp>now+60_000||now-stamp>7*86400000)return;
+ const fields=buildValuationInputs(body.symbol,facts,body,now).fields;
+ const reported=fields.latest_shares_outstanding;
+ if(reported?.status!=='ok'||reported.unit!=='shares'||!reported.period_end)return;
+ let shares=reported.value,asOf=reported.period_end,url=reported.url,accession=reported.accession;
+ const review=constellationCover;
+ if(body.symbol==='CEG' && Number(facts.document.cik)===1868275 && asOf<review.asOf && Date.parse(review.filed)<=stamp){
+  shares=review.shares;asOf=review.asOf;url=review.url;accession=review.accession;
+ }
+ const age=stamp-Date.parse(asOf);
+ if(!Number.isFinite(age)||age<0||age>155*86400000||!url||!accession)return;
+ const amount=reportedMarketCap(body.price,shares);
+ if(amount==null)return;
+ body.market_cap=amount;
+ body.market_cap_detail={source:'SEC filing and quoted price',estimated:true,currency:'USD',price:body.price,
+  price_timestamp:body.price_timestamp,shares,shares_as_of:asOf,accession,url,calculation:'current_market_cap'};
+}
 export async function calculateCompany(db:any,body:any,config:any,withTrace=false){
  const baseline=body.calculation_meta?.baseline||Object.fromEntries(DEFINITIONS.map(d=>[d.key,body[d.key]??null]));
  for(const def of DEFINITIONS)body[def.key]=baseline[def.key]??null;
  const facts=await factsFor(db,body.symbol).catch(()=>null);
+ augmentMarketCap(body,facts);
  const context=buildInputs(facts?.document,body),results:any={};
  if(body.eps_trailing==null&&context.inputs.eps_ttm!=null)body.eps_trailing=context.inputs.eps_ttm;
  for(const def of DEFINITIONS){

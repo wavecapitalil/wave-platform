@@ -1,3 +1,4 @@
+import {intradayResponse} from './intraday.ts';
 import {catalogue as macroCatalogue, history as macroHistory, componentHistory as macroComponents} from './macro.ts';
 import {refreshConsensusIfStale} from './macro-consensus.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
@@ -726,6 +727,7 @@ Deno.serve(async(req:Request)=>{
     }
     if(req.method!=="GET") return json({error:"method_not_allowed"},405);
 
+    if(p.endsWith("/api/home-intraday"))return intradayResponse(u,json);
     if(p.endsWith("/api/macro-series")){
       const id=u.searchParams.get("series");
       if(id && !macroCatalogue().series.some(s=>s.id===id))return json({error:"unknown indicator"},400);
@@ -897,6 +899,7 @@ Deno.serve(async(req:Request)=>{
       body.pe_forward=forward.selected?.pe??null;
       body.meta={...body.meta,forward_logic_version:forward.logic_version};
       await calculateCompany(admin,body,await settings(admin));
+      if(body.market_cap_detail)body.meta.market_cap_detail=body.market_cap_detail;
       return json(body,200,{"x-wave-source":"company-research-consensus","cache-control":"no-store"});
     }
 

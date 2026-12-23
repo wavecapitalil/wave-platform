@@ -72,7 +72,12 @@ def due(key,row,now,ttl,force=False):
         return True
     try:
         calculated=datetime.fromisoformat(row["calculated_at"].replace("Z","+00:00"))
-        return calculated + timedelta(minutes=effective_refresh_minutes(ttl)) <= now
+        # A run started at :07 may finish after :07. Waiting a full 60 minutes
+        # from completion skips the next hourly run, leaving a stale snapshot.
+        # Start early enough to cover the next scheduler slot, without extending expiry.
+        minutes = effective_refresh_minutes(ttl)
+        lead = 15 if minutes == MIN_REFRESH_MINUTES else 0
+        return calculated + timedelta(minutes=minutes - lead) <= now
     except Exception:
         return True
 

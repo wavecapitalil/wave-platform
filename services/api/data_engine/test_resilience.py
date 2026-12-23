@@ -14,6 +14,16 @@ from modules import hormuz
 
 
 class DataEngineResilienceTests(unittest.TestCase):
+    def test_hourly_due_allows_for_collection_latency_without_changing_daily_jobs(self):
+        from run import due
+        from datetime import datetime, timezone, timedelta
+        now = datetime.now(timezone.utc)
+        row = {"status":"ok", "calculated_at":(now-timedelta(minutes=56)).isoformat()}
+        self.assertTrue(due("market:core", row, now, 60))
+        self.assertFalse(due("market:core", row, now-timedelta(minutes=20), 60))
+        self.assertFalse(due("sector", row, now, 1440))
+        self.assertTrue(due("sector", dict(row, status="partial"), now, 1440))
+
     def test_fintech_peer_universe_covers_hood_and_sofi(self):
         fintech = SECTOR_DETAIL["XLF"]["subsectors"]["Fintech & Brokerage"]
         self.assertIn("HOOD", fintech)

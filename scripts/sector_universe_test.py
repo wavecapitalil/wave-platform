@@ -37,4 +37,24 @@ class OfficialHoldingsTest(unittest.TestCase):
     if n=='xl/sharedStrings.xml':b=b.replace(b'APPLE INC',b'UNREVIEWED INVESTMENT VEHICLE').replace(b'AAPL',b'FAKE')
     z.writestr(n,b)
   with self.assertRaisesRegex(ValueError,'Unreviewed holding identity'):parse_holdings(out.getvalue(),'XLK',datetime(2026,11,5,tzinfo=timezone.utc))
+ def test_reviewed_december_issuers_and_whitespace(self):
+  from services.sector_universe import REGISTRY
+  from io import BytesIO
+  import zipfile
+  for sector,ticker,cusip in [('XLY','SN','G8068L108'),('XLP','SYY','87184T101'),('XLE','LNG','16411R208'),('XLV','ROIV','G76279101'),('XLF','RKT','77311W101')]:
+   self.assertEqual(REGISTRY['funds'][sector][ticker]['identifier'],cusip)
+  raw=(Path(__file__).resolve().parent/'fixtures/sector-holdings-xlk-20261104.xlsx').read_bytes()
+  for identifier in [b'037833100', b'037833101']:
+   out=BytesIO()
+   with zipfile.ZipFile(BytesIO(raw)) as src, zipfile.ZipFile(out,'w') as dst:
+    for n in src.namelist():
+     b=src.read(n)
+     if n=='xl/sharedStrings.xml':
+      self.assertIn(b'037833100',b)
+      b=b.replace(b'APPLE INC',b'APPLE  INC').replace(b'037833100',identifier)
+     dst.writestr(n,b)
+   args=(out.getvalue(),'XLK',datetime(2026,11,5,tzinfo=timezone.utc))
+   if identifier==b'037833100': self.assertIn('AAPL',parse_holdings(*args)['members'])
+   else:
+    with self.assertRaisesRegex(ValueError,'Unreviewed holding identity'):parse_holdings(*args)
 if __name__=='__main__':unittest.main()

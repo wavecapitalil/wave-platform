@@ -3631,3 +3631,41 @@
 .wstage .wmain {
   padding-bottom: 64px;
 }
+
+/* Keep prices and source times visible even on a narrow watchlist. */
+.wstage .liveValue {
+  display: grid;
+  justify-items: end;
+  line-height: 1.15;
+  gap: 2px;
+}
+.wstage .liveValue small {
+  color: var(--dim);
+  font: 500 10px Heebo, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wstage .liveValue small.lag { color: var(--dim); }
+.wstage .wdemo.recent { color: var(--up); }
+.wstage .wdemo.recent::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-inline-end: 6px;
+  vertical-align: 2px;
+}
+.wstage .wperiods {flex-wrap:wrap;gap:4px 8px;height:auto;}
+.wstage .wranges {max-width:100%;flex-wrap:wrap;}
+.wstage .graphState {flex-wrap:wrap;gap:6px;}
+@container module (max-width: 665px) {
+  .wstage .wranges button {font-size:12px;padding-inline:7px;}
+  .wstage .wperiods .wdemo {font-size:11px;}
+}
+@container module (max-width: 455px) {
+  .wstage .wranges {width:100%;justify-content:space-between;gap:1px;}
+  .wstage .wranges button {font-size:12px;padding-inline:4px;}
+  .wstage .wperiods .wdemo {line-height:15px;min-height:15px;}
+  .wstage .liveValue small {font-size:9px;}
+}

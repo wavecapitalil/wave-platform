@@ -38,7 +38,7 @@ def parse_holdings(content, fund, now=None):
         if re.fullmatch(r'[A-Z]{1,5}(?:[.\-][A-Z])?',ticker) and row.get('H')=='USD' and re.fullmatch(r'[A-Z0-9]{9}',row.get('C','')) and float(row.get('G') or 0)>0 and not re.search(r'\b(CASH|FUTURE|MONEY MARKET)\b',row.get('A','')):
             symbol=ticker.replace('.','-')
             identity=REGISTRY['funds'][fund].get(symbol)
-            if not identity or identity['identifier']!=row['C'] or identity['name']!=row['A']:
+            if not identity or identity['identifier']!=row['C'] or identity['name'].split()!=row['A'].split():
                 raise ValueError('Unreviewed holding identity; equity classification requires review: '+symbol)
             members.append(symbol)
     if len(set(members))!=len(members) or not 15<=len(members)<=150: raise ValueError('Invalid or incomplete equity membership')

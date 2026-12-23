@@ -55,7 +55,7 @@
   const shadow = host.attachShadow({ mode: "open" });
   const sheet = document.createElement("link");
   sheet.rel = "stylesheet";
-  sheet.href = "terminal-home.css?v=20261222";
+  sheet.href = "terminal-home.css?v=20261223.1";
   shadow.innerHTML = `<div id="wave-desk" lang="he">
       <div class="wstage" dir="rtl">
         <div class="wnew" aria-label="סביבת העבודה של Wave">
@@ -76,7 +76,7 @@
                   </div>
                   <div class="wquote" id="wquote" dir="ltr"></div>
                   <div class="wchart" dir="ltr" aria-label="מחיר לאורך זמן"><svg id="wgraph" role="img"></svg><div class="graphState"></div><output class="wtip" hidden></output></div>
-                  <div class="wperiods"><div class="wranges" aria-label="טווח תאריכים"><button data-range="0" aria-pressed="true">יומיים</button><button data-range="1">שבוע</button><button data-range="2">חודש</button><button data-range="3">3 חודשים</button><button data-range="4">שנה</button></div><span class="wdemo"></span></div>
+                  <div class="wperiods"><div class="wranges" aria-label="טווח תאריכים"><button data-range="5" aria-pressed="true">יום</button><button data-range="0">יומיים</button><button data-range="1">שבוע</button><button data-range="2">חודש</button><button data-range="3">3 חודשים</button><button data-range="4">שנה</button></div><span class="wdemo"></span></div>
                 </section>
 </div></div>
 <div id="box-watch" data-box="watch" class="module"><div class="edittools" hidden></div><div class="piece">                <section class="wpane wwatch" aria-label="רשימת שווקים">
@@ -394,7 +394,7 @@
       asset,
       hidden: [],
       sizes: {},
-      range: p === 1 ? 1 : 2,
+      range: 5,
       mode: p === 1 ? "candle" : "line",
       opt: { flows: 0, movers: p === 2 ? 1 : 0, season, history: 1 },
       thresholds: {},
@@ -430,7 +430,7 @@
           [0, 1, 2].includes(t.opt.season) &&
           [0, 1].includes(t.opt.movers) &&
           [0, 1].includes(t.opt.flows) &&
-          [0, 1, 2, 3, 4].includes(t.range),
+          [0, 1, 2, 3, 4, 5].includes(t.range),
       ) &&
       [0, 1, 2].includes(s.p) &&
       s.zone === 0
@@ -766,9 +766,12 @@
       weekday: "short",
     }).format(now);
     one("#wclock").textContent =
-      new Intl.DateTimeFormat("en-GB", { ...opt, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(
-        now,
-      ) +
+      new Intl.DateTimeFormat("en-GB", {
+        ...opt,
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      }).format(now) +
       " " +
       (i?.text || zone.split("/").at(-1).replaceAll("_", " "));
   };
@@ -838,6 +841,261 @@
     else queue.push(start);
     runQueue();
   }
+  // Keep timestamped quotes separate from completed, adjusted daily bars.
+  const tape = new Map(),
+    interrupted = new Set();
+  let batch,
+    channel,
+    subscriptions = "",
+    lastSocketTry = 0,
+    lastRefresh = 0,
+    lastPaint = 0;
+  const active = () => !host.hidden && !document.hidden && page.classList.contains("active");
+  const shortTime = (time) =>
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: WaveTime.zone(),
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(time * 1000);
+  const dayAt = (time) =>
+    new Intl.DateTimeFormat("en-GB", { timeZone: WaveTime.zone(), day: "2-digit", month: "2-digit" }).format(
+      time * 1000,
+    );
+  const positive = (x) => Number.isFinite(x) && x > 0;
+  function quoteStatus(i, compact = false) {
+    const s = tape.get(i);
+    if (!s) return interrupted.has(i) ? "סגירה" : "";
+    const age = Math.max(0, Math.floor((Date.now() / 1000 - s.as_of) / 60));
+    const time = shortTime(s.as_of);
+    const phase =
+      { pre: "טרום מסחר", post: "אחרי המסחר", regular: "מסחר", crypto: "קריפטו", continuous: "מסחר" }[
+        s.session
+      ] || "עדכון";
+    if (interrupted.has(i)) return compact ? "לא עודכן" : "עדכון נכשל · " + dayAt(s.as_of) + " " + time;
+    if (age >= 60) return (compact ? "" : "אחרון · ") + dayAt(s.as_of) + " " + time;
+    if (age >= 3)
+      return (compact ? time + " · " : "עיכוב של ") + age + " דק׳" + (compact ? "" : " · " + time);
+    return compact
+      ? time
+      : phase +
+          " · " +
+          time +
+          " · " +
+          (s.stream && Date.now() / 1000 - s.as_of < 20 ? "חי" : s.interval === 300 ? "5 דקות" : "דקה");
+  }
+  function setQuote(i, s) {
+    const a = assets[i],
+      price = s.points?.at(-1)?.close ?? s.samples?.at(-1);
+    if (!positive(price)) return;
+    a[2] = price;
+    a[3] = positive(s.previous) ? 100 * (price / s.previous - 1) : null;
+    snapshot[symbols[i]] = { price, date: s.date };
+    tape.set(i, s);
+    interrupted.delete(i);
+  }
+  function closeChannel() {
+    if (channel) {
+      channel.onmessage = null;
+      channel.close();
+      channel = null;
+    }
+    subscriptions = "";
+  }
+  function stopQuotes() {
+    batch?.abort();
+    batch = null;
+    lastRefresh = 0;
+    closeChannel();
+  }
+  function streamCoins(indices) {
+    const ids = indices
+      .filter((i) => tape.get(i)?.source === "Coinbase Exchange")
+      .map((i) => symbols[i])
+      .sort();
+    const key = ids.join(",");
+    if (key === subscriptions && channel) return;
+    if (!key) {
+      closeChannel();
+      return;
+    }
+    if (Date.now() - lastSocketTry < 8000) return;
+    closeChannel();
+    lastSocketTry = Date.now();
+    try {
+      const socket = new WebSocket("wss://ws-feed.exchange.coinbase.com");
+      channel = socket;
+      subscriptions = key;
+      socket.onopen = () => {
+        if (channel === socket)
+          socket.send(JSON.stringify({ type: "subscribe", product_ids: ids, channels: ["ticker"] }));
+      };
+      socket.onclose = () => {
+        if (channel === socket) {
+          channel = null;
+          subscriptions = "";
+        }
+      };
+      socket.onmessage = (e) => {
+        if (!active() || channel !== socket) return;
+        let msg;
+        try {
+          msg = JSON.parse(e.data);
+        } catch {
+          return;
+        }
+        if (msg?.type !== "ticker" || !ids.includes(msg.product_id)) return;
+        const i = symbols.indexOf(msg.product_id),
+          s = tape.get(i);
+        const price = Number(msg.price),
+          ms = Date.parse(msg.time);
+        if (
+          !s ||
+          s.source !== "Coinbase Exchange" ||
+          !positive(price) ||
+          !positive(ms) ||
+          ms / 1000 < s.as_of ||
+          ms > Date.now() + 5000 ||
+          ms < Date.now() - 90000 ||
+          new Date(ms).toISOString().slice(0, 10) !== s.date
+        )
+          return;
+        const time = Math.floor(ms / 300000) * 300;
+        if (s.points) {
+          const end = s.points.at(-1);
+          if (time > end.time) s.points.push({ time, open: price, high: price, low: price, close: price });
+          else {
+            end.high = Math.max(price, end.high ?? price);
+            end.low = Math.min(price, end.low ?? price);
+            end.close = price;
+          }
+        } else if (s.samples?.length) s.samples[s.samples.length - 1] = price;
+        s.as_of = ms / 1000;
+        s.stream = true;
+        setQuote(i, s);
+        if (!lastPaint)
+          lastPaint = setTimeout(() => {
+            lastPaint = 0;
+            if (!active()) return;
+            if (!editing) {
+              market();
+              radar();
+              movement();
+              updatePeriod();
+            }
+            if (range === 5 && tape.get(selected)?.stream && tip.hidden) chart();
+          }, 650);
+      };
+    } catch {
+      channel = null;
+    }
+  }
+  function acceptQuote(i, s) {
+    const old = tape.get(i);
+    if (
+      !s ||
+      s.unavailable ||
+      s.symbol !== symbols[i] ||
+      !validDate(s.date) ||
+      !positive(s.as_of) ||
+      s.as_of * 1000 > Date.now() + 60000 ||
+      ![60, 300].includes(s.interval)
+    )
+      throw Error();
+    if (Array.isArray(s.points)) {
+      if (
+        !s.points.length ||
+        !s.points.every(
+          (p, j) =>
+            positive(p.close) &&
+            positive(p.time) &&
+            p.time <= s.as_of &&
+            (!j || p.time > s.points[j - 1].time),
+        )
+      )
+        throw Error();
+    } else if (i === selected || !s.samples?.length || !s.samples.every(positive)) throw Error();
+    if (old && old.as_of > s.as_of && (old.points || old.stream || !s.points)) {
+      // A newer socket trade can arrive while the selected chart is loading.
+      if (!old.points && s.points && old.source === s.source && old.date === s.date && old.stream) {
+        const end = s.points.at(-1),
+          price = old.samples.at(-1);
+        if (Math.floor(old.as_of / s.interval) === Math.floor(end.time / s.interval)) {
+          end.close = price;
+          end.high = Math.max(end.high ?? price, price);
+          end.low = Math.min(end.low ?? price, price);
+        } else
+          s.points.push({
+            time: Math.floor(old.as_of / s.interval) * s.interval,
+            open: null,
+            low: null,
+            high: null,
+            close: price,
+          });
+        old.points = s.points;
+      }
+      return;
+    }
+    setQuote(i, s);
+    sources(
+      "quotes:" + symbols[i],
+      "מסחר תוך יומי · " + assets[i][0],
+      s.source +
+        " · " +
+        new Date(s.as_of * 1000).toISOString() +
+        (s.session === "crypto"
+          ? " · שער בדולר ביחס לפתיחת היום לפי UTC"
+          : " · שינוי מול הסגירה הקודמת. כולל מסחר מורחב כשזמין.") +
+        " · הזמינות והעיכוב תלויים בספק. הנר האחרון עשוי להשתנות.",
+    );
+  }
+  async function refreshQuotes(force = false) {
+    if (!active() || (!force && (batch || Date.now() - lastRefresh < 16000))) return;
+    batch?.abort();
+    const request = new AbortController();
+    batch = request;
+    lastRefresh = Date.now();
+    const focus = selected,
+      ids = [...new Set([focus, ...profile.watch, ...profile.follow, ...movers[profile.opt.movers]])];
+    const timeout = setTimeout(() => request.abort(), 18000);
+    try {
+      const r = await fetch(
+        API + "/api/home-intraday?symbols=" + encodeURIComponent(ids.map((i) => symbols[i]).join(",")),
+        { signal: request.signal, cache: "no-store" },
+      );
+      if (!r.ok) throw Error();
+      const { items } = await r.json();
+      if (batch !== request || !active()) return;
+      if (!Array.isArray(items)) throw Error();
+      ids.forEach((i) => {
+        try {
+          acceptQuote(
+            i,
+            items.find((s) => s.symbol === symbols[i]),
+          );
+        } catch {
+          interrupted.add(i);
+        }
+      });
+      streamCoins(ids);
+      remember();
+    } catch {
+      if (batch === request) ids.forEach((i) => interrupted.add(i));
+    } finally {
+      clearTimeout(timeout);
+      if (batch === request) {
+        batch = null;
+        if (active() && !editing) {
+          market();
+          chart();
+          radar();
+          updatePeriod();
+          movement();
+          updateSector();
+        }
+      }
+    }
+  }
   function getPrices(i, first = false) {
     const sym = symbols[i];
     if (!sym) return;
@@ -852,9 +1110,11 @@
         if (points.length < 2) throw Error();
         const last = points.at(-1);
         data[i] = points;
-        assets[i][2] = num(last.raw_close) ? last.raw_close : last.close;
-        assets[i][3] = num(last.change_pct) ? last.change_pct : null;
-        snapshot[sym] = { price: assets[i][2], date: last.date };
+        if (!tape.has(i)) {
+          assets[i][2] = num(last.raw_close) ? last.raw_close : last.close;
+          assets[i][3] = num(last.change_pct) ? last.change_pct : null;
+          snapshot[sym] = { price: assets[i][2], date: last.date };
+        }
         remember();
         sources(
           "price:" + sym,
@@ -862,7 +1122,7 @@
           [
             d.meta?.price_source || "Wave price history",
             d.price_basis,
-            "שינוי יומי לפי יום המסחר האחרון שהושלם. המחיר ברשימה הוא מחיר הסגירה. הגרף מציג סדרה מתואמת וערכי פתיחה, גבוה, נמוך וסגירה מאותה סדרה.",
+            "טווחים מרובי ימים מציגים סדרה מתואמת עד הסגירה האחרונה. בהיעדר מסחר תוך יומי מוצג שער הסגירה ברשימה.",
             dateLabel(last.date),
           ]
             .filter(Boolean)
@@ -900,7 +1160,8 @@
       sk,
       "research-seasonality?symbol=" + encodeURIComponent(ticker),
       (d) => {
-        if (d.symbol !== ticker || !Array.isArray(d.historical_average) || !d.years_used?.length) throw Error();
+        if (d.symbol !== ticker || !Array.isArray(d.historical_average) || !d.years_used?.length)
+          throw Error();
         values[sk] = d;
         sources(
           sk,
@@ -937,6 +1198,7 @@
   }
   function ensureData() {
     if (host.hidden || !page.classList.contains("active")) return;
+    refreshQuotes(true);
     getPrices(selected, true);
     read(
       "risk",
@@ -972,8 +1234,9 @@
     extras();
   }
   function spark(i) {
-    const a = data[i].slice(-22).map((p) => p.close);
-    if (!a.length) return "<span></span>";
+    const s = tape.get(i);
+    const a = s?.samples || s?.points?.map((p) => p.close) || data[i].slice(-22).map((p) => p.close);
+    if (a.length < 2) return "<span></span>";
     const min = Math.min(...a),
       height = Math.max(Math.max(...a) - min, 1e-8);
     const line = a
@@ -1017,11 +1280,16 @@
           a[0] +
           "</span>" +
           spark(i) +
-          "<span>" +
+          '<span class="liveValue" dir="ltr">' +
           fmt(a[2], a[4]) +
           (i === 3 && num(a[2]) ? "%" : "") +
+          '<small dir="rtl" class="' +
+          (interrupted.has(i) || Date.now() / 1000 - tape.get(i)?.as_of > 180 ? "lag" : "") +
+          '">' +
+          quoteStatus(i, true) +
+          "</small>" +
           "</span>" +
-          (failures.has("price" + i) ? '<span class="wdown">לא עודכן</span>' : change(a[3])) +
+          (!tape.has(i) && failures.has("price" + i) ? '<span class="wdown">לא עודכן</span>' : change(a[3])) +
           "</button>"
         );
       })
@@ -1035,8 +1303,11 @@
     const a = assets[selected],
       prices = data[selected];
     const end = Date.parse(prices.at(-1)?.date);
-    const rows =
-      range === 0
+    const day = range === 5,
+      session = tape.get(selected);
+    const rows = day
+      ? session?.points || []
+      : range === 0
         ? prices.slice(-2)
         : prices.filter((p) => Date.parse(p.date) >= end - [1, 7, 31, 92, 366][range] * 864e5);
     const v = rows.map((p) => p.close),
@@ -1047,7 +1318,7 @@
       a[1] +
       "</span>" +
       (a[1] === a[0] ? "" : '<small dir="ltr">' + a[0] + "</small>");
-    const delta = N > 1 ? 100 * (v[N - 1] / v[0] - 1) : null;
+    const delta = day ? (N ? a[3] : null) : N > 1 ? 100 * (v[N - 1] / v[0] - 1) : null;
     one("#wquote").innerHTML =
       "<small>" +
       a[6] +
@@ -1062,26 +1333,40 @@
     const candles = mode === "candle" && rows.every((p) => num(p.open) && num(p.high) && num(p.low));
     const date = rows.at(-1)?.date;
     const label = one(".wdemo");
-    label.textContent =
-      N < 2
+    label.classList.toggle(
+      "recent",
+      !!(day && session && !interrupted.has(selected) && Date.now() / 1000 - session.as_of < 180),
+    );
+    label.textContent = day
+      ? quoteStatus(selected)
+      : N < 2
         ? ""
-        : (failures.has("price" + selected) ? "עדכון נכשל · " : "") +
-          dateLabel(date) +
-          (mode === "candle" && !candles ? " · אין נרות" : "");
+        : (failures.has("price" + selected) ? "עדכון נכשל · " : "סגירה · ") + dateLabel(date);
+    if (N && mode === "candle" && !candles) label.textContent += " · קו בלבד";
     if (N < 2) {
-      const retry = failures.has("price" + selected) || prices.length > 1;
+      const retry = day
+        ? interrupted.has(selected) && !batch
+        : failures.has("price" + selected) || prices.length > 1;
       plot.replaceChildren();
-      plot.setAttribute("aria-label", retry ? "אין סדרת מחירים זמינה" : "טוען מחירים");
+      const msg = N ? "ממתין לתצפית נוספת" : retry ? "אין נתונים בטווח" : "טוען מחירים";
+      plot.setAttribute("aria-label", msg);
       one(".graphState").innerHTML = retry
-        ? button("retry", "אין נתונים בטווח · ניסיון נוסף", "ghost")
-        : "טוען מחירים…";
+        ? button("retry", msg + " · ניסיון נוסף", "ghost") +
+          (day ? button("weekly", "לגרף השבועי", "ghost") : "")
+        : msg + "…";
       return;
     }
     one(".graphState").replaceChildren();
     const W = Math.floor(plot.clientWidth),
       H = Math.floor(plot.clientHeight);
     if (W < 110 || H < 65) return;
-    const dt = (f) => dateLabel(rows[Math.round(f * (N - 1))].date).slice(0, range === 4 ? 10 : 5);
+    const dt = (f) =>
+      day
+        ? shortTime(rows[Math.round(f * (N - 1))].time)
+        : dateLabel(rows[Math.round(f * (N - 1))].date).slice(0, range === 4 ? 10 : 5);
+    const firstTime = rows[0].time,
+      span = day ? rows.at(-1).time - firstTime : 0;
+    const fraction = (j) => (day && span > 0 ? (rows[j].time - firstTime) / span : j / (N - 1));
     const mx = Math.max(...(candles ? rows.map((r) => r.high) : v)),
       mn = Math.min(...(candles ? rows.map((r) => r.low) : v)),
       gap = Math.max(mx - mn, mx * 0.00001);
@@ -1091,7 +1376,10 @@
       step = pow * [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((x) => x * pow >= step0 * 0.999);
     const prec = Math.max(
       0,
-      Math.min(4, Math.ceil(-Math.log10(step * 1.001)) + (Number.isInteger(+(step / pow).toFixed(4)) ? 0 : 1)),
+      Math.min(
+        4,
+        Math.ceil(-Math.log10(step * 1.001)) + (Number.isInteger(+(step / pow).toFixed(4)) ? 0 : 1),
+      ),
     );
     const pmax = mx + 0.12 * gap,
       pmin = mn - 0.1 * gap,
@@ -1106,7 +1394,7 @@
     const valueTag = fmt(v[N - 1], a[4]);
     const yEnd = Y(v[N - 1]),
       path = v
-        .map((n, j) => (j === 0 ? "M" : "L") + X(j / (N - 1)).toFixed(2) + " " + Y(n).toFixed(2))
+        .map((n, j) => (j === 0 ? "M" : "L") + X(fraction(j)).toFixed(2) + " " + Y(n).toFixed(2))
         .join(" ");
     const txt = (x, y, t, anchor = "start", cl = "var(--dim)") =>
       '<text x="' +
@@ -1137,7 +1425,7 @@
     }
     const count = Math.min(N, Math.max(2, Math.floor((right - left) / (range === 4 ? 97 : 74)) + 1));
     for (let j = 0; j < count; j++) {
-      const f = Math.round(((N - 1) * j) / (count - 1)) / (N - 1),
+      const f = day ? j / (count - 1) : Math.round(((N - 1) * j) / (count - 1)) / (N - 1),
         x = X(f);
       if (j && j < count - 1)
         html +=
@@ -1148,7 +1436,12 @@
           "V" +
           bot +
           '" stroke="var(--softer)" stroke-width=".7" opacity=".76" stroke-dasharray="2 5"/>';
-      html += txt(x, H - 5, dt(f), j === 0 ? "start" : j === count - 1 ? "end" : "middle");
+      html += txt(
+        x,
+        H - 5,
+        day ? shortTime(firstTime + span * f) : dt(f),
+        j === 0 ? "start" : j === count - 1 ? "end" : "middle",
+      );
     }
     if (!candles) {
       html +=
@@ -1169,7 +1462,7 @@
       const dx = (right - left) / N;
       for (const [j, row] of rows.entries()) {
         const { open: o, close: c, high: h, low: l } = row,
-          x = X(j / (N - 1)),
+          x = X(fraction(j)),
           col = c >= o ? "var(--up)" : "var(--down)";
         html +=
           '<path d="M' +
@@ -1231,14 +1524,18 @@
     tip.hidden = true;
     pick = (e) => {
       const cx = e.clientX - plot.getBoundingClientRect().left;
-      const ix = Math.round(Math.max(0, Math.min(1, (cx - left) / (right - left))) * (N - 1)),
-        x = X(ix / (N - 1)),
+      const f = Math.max(0, Math.min(1, (cx - left) / (right - left)));
+      const ix = day
+          ? rows.reduce((j, r, k) => (Math.abs(fraction(k) - f) < Math.abs(fraction(j) - f) ? k : j), 0)
+          : Math.round(f * (N - 1)),
+        x = X(fraction(ix)),
         y = Y(v[ix]);
       let cross = one("#wcross");
       cross.setAttribute("visibility", "visible");
       cross.setAttribute("transform", "translate(" + x + " 0)");
       cross.querySelector("circle").setAttribute("cy", y);
-      tip.textContent = dt(ix / (N - 1)) + "  ·  " + formatVal(v[ix]);
+      tip.textContent =
+        (day ? dayAt(rows[ix].time) + " " : "") + dt(ix / (N - 1)) + "  ·  " + formatVal(v[ix]);
       tip.hidden = false;
       tip.style.left =
         Math.max(2, Math.min(x + (x > right * 0.55 ? -tip.offsetWidth - 12 : 12), W - tip.offsetWidth - 2)) +
@@ -1292,7 +1589,14 @@
     for (let i = 0; i < 22; i++) {
       const a = i / 21;
       const d = [
-        "M0 " + (90 - i * 3) + " Q70 " + (4 + i * 5) + " 131 51 T250 " + (30 + i * 2) + " T400 " + (5 + i * 3),
+        "M0 " +
+          (90 - i * 3) +
+          " Q70 " +
+          (4 + i * 5) +
+          " 131 51 T250 " +
+          (30 + i * 2) +
+          " T400 " +
+          (5 + i * 3),
         "M0 " +
           (62 + i * 1.4) +
           " L90 " +
@@ -1366,7 +1670,9 @@
       return;
     }
     const events = values.calendar
-      .filter((e) => num(Date.parse(e.date)) && sameDay.format(new Date(e.date)) === sameDay.format(new Date()))
+      .filter(
+        (e) => num(Date.parse(e.date)) && sameDay.format(new Date(e.date)) === sameDay.format(new Date()),
+      )
       .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
     values.today = events;
     root.innerHTML =
@@ -1394,9 +1700,11 @@
         .join("") || '<p class="blank">אין אירועים להיום ביומן</p>';
   }
   const eventTime = (e) =>
-    new Intl.DateTimeFormat("en-GB", { timeZone: WaveTime.zone(), hour: "2-digit", minute: "2-digit" }).format(
-      new Date(e.date),
-    );
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: WaveTime.zone(),
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date(e.date));
   function news() {
     const lead = values.news?.stories?.[0];
     if (!lead) {
@@ -1453,17 +1761,19 @@
                   : failures.has("price" + j)
                     ? " · אין מחיר זמין"
                     : " · בטעינה");
-          const meta = num(diff) ? "מרחק של " + fmt(Math.abs(diff), 1) + "%" : dateLabel(data[j].at(-1)?.date);
+          const meta = num(diff)
+            ? "מרחק של " + fmt(Math.abs(diff), 1) + "%"
+            : quoteStatus(j, true) || dateLabel(data[j].at(-1)?.date);
           const why = ready
-            ? "מחיר הסגירה הוא " +
+            ? "המחיר האחרון הוא " +
               fmt(p, a[4]) +
               " " +
               a[6] +
               ". " +
               (num(diff)
                 ? "המרחק מהרף שבחרת הוא " + fmt(Math.abs(t - p), a[4]) + "."
-                : "אפשר לקבוע רף להשוואה מול מחיר הסגירה.")
-            : "אין כרגע מחיר סגירה זמין.";
+                : "אפשר לקבוע רף להשוואה מול המחיר האחרון.")
+            : "אין כרגע מחיר זמין.";
           return (
             '<div class="wi-event"><button data-row="' +
             j +
@@ -1501,7 +1811,7 @@
           week = data[i].find((p) => Date.parse(p.date) >= Date.parse(last?.date) - 7 * 864e5);
         const pct =
           state.period === 0
-            ? prev?.price > 0 && num(a[2]) && prev.date <= last?.date
+            ? prev?.price > 0 && num(a[2]) && prev.date <= (tape.get(i)?.date ?? last?.date)
               ? (a[2] / prev.price - 1) * 100
               : null
             : state.period === 1
@@ -1516,7 +1826,7 @@
     const first = moves[0];
     one("#wi-lead").textContent = first
       ? first.pct === 0
-        ? "מחירי הסגירה לא השתנו"
+        ? "המחירים לא השתנו"
         : "התנועה הבולטת ברשימה שלך"
       : "עדיין אין בסיס להשוואה";
     one("#wi-copy").textContent = first
@@ -1525,7 +1835,7 @@
           .map((m) => assets[m.i][0] + " · " + signed(m.pct))
           .join("　")
       : state.period === 0
-        ? "בביקור הבא נציג כאן את השינוי במחירי הסגירה. אפשר לבחור גם ביום מסחר או בשבוע."
+        ? "בביקור הבא נציג כאן את השינוי בהמחירים. אפשר לבחור גם ביום מסחר או בשבוע."
         : "ממתינים למחירים מתאימים.";
     one("#wi-spark").innerHTML = moves
       .slice(0, 3)
@@ -1563,7 +1873,8 @@
     one("#wi-sector").textContent = selectedSector
       ? selectedSector.symbol + " · " + signed(selectedSector.pct)
       : "רוחב השוק לפי סקטורים";
-    one("#wi-count").textContent = up + " מתוך " + rows.length + " עלו · " + dateLabel(values.sectors.session);
+    one("#wi-count").textContent =
+      up + " מתוך " + rows.length + " עלו · " + dateLabel(values.sectors.session);
     const parts = [
       [up, "עלו", "var(--em)"],
       [flat, "ללא שינוי", "var(--dim)"],
@@ -1659,7 +1970,7 @@
               '<span><strong dir="ltr">' +
               assets[i][0] +
               "</strong><small>" +
-              dateLabel(data[i].at(-1)?.date) +
+              (quoteStatus(i, true) || dateLabel(data[i].at(-1)?.date)) +
               "</small></span>" +
               change(assets[i][3]),
             "mover",
@@ -2084,7 +2395,7 @@
         const a = assets[j];
         popup(
           "רף מחיר · " + a[0],
-          info("הרף נשמר בדפדפן ומושווה למחיר הסגירה בזמן הצפייה ברדאר. אין שליחת הודעות מחוץ לטרמינל.") +
+          info("הרף נשמר בדפדפן ומושווה למחיר האחרון בזמן הצפייה ברדאר. אין שליחת הודעות מחוץ לטרמינל.") +
             '<label>הרף שלי<input id="level" dir="ltr" type="number" min="0.0001" max="10000000" step="any" required value="' +
             (profile.thresholds[j] || a[2] || "") +
             '"></label>' +
@@ -2107,6 +2418,7 @@
         selected = j;
         hide();
         openWidget("chart");
+        refreshQuotes(true);
         getPrices(j, true);
         repaint();
         break;
@@ -2215,7 +2527,7 @@
           isCoin = [6, 7, 8, 16].includes(j);
         popup(
           a[1],
-          info(signed(a[3]) + " · " + dateLabel(data[j].at(-1)?.date)) +
+          info(signed(a[3]) + " · " + (quoteStatus(j, true) || dateLabel(data[j].at(-1)?.date))) +
             (profile.follow.includes(j) ? info("הנכס ברשימת המעקב שלך.") : "") +
             stockopt(j) +
             (isCoin ? opt("go:crypto", "לסקירת הקריפטו") : opt("why:" + j, "בדיקת אירועים סביב התנועה")),
@@ -2265,6 +2577,10 @@
         );
         return;
       }
+      case "weekly":
+        range = 1;
+        repaint();
+        break;
       case "retry":
         failures.clear();
         completed.clear();
@@ -2295,6 +2611,7 @@
     }
     if ("range" in d) {
       range = +d.range;
+      if (range === 5) refreshQuotes(true);
       repaint();
     }
     if ("type" in d) {
@@ -2357,6 +2674,7 @@
     page.classList.toggle("hasOverview", !classic);
     pane.scrollTop = 0;
     if (!classic) start();
+    else stopQuotes();
     if (typeof syncMobileDrawerTop === "function") syncMobileDrawerTop();
     try {
       sessionStorage.setItem("wave.classic", classic ? "1" : "0");
@@ -2364,6 +2682,7 @@
   }
   new MutationObserver(() => {
     if (!page.classList.contains("active")) {
+      stopQuotes();
       hide();
       return;
     }
@@ -2376,10 +2695,18 @@
   window.addEventListener("wc-tz", () => {
     clocks();
     calendar();
+    if (active()) repaint();
   });
-  window.addEventListener("pagehide", remember);
+  window.addEventListener("pagehide", () => {
+    remember();
+    stopQuotes();
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted && active()) refreshQuotes(true);
+  });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) ensureData();
+    else stopQuotes();
   });
   sheet.onload = () => {
     try {
@@ -2474,6 +2801,7 @@
       if (typeof syncMobileDrawerTop === "function") syncMobileDrawerTop();
 
       setInterval(ensureData, 300000);
+      setInterval(refreshQuotes, 20000);
       setInterval(() => {
         if (page.classList.contains("active") && !host.hidden) loadCalendar();
       }, 900000);
@@ -2489,7 +2817,7 @@
       sources(
         "overview",
         "תמונת השוק",
-        "רוחב השוק מציג את התפלגות השינוי בקרנות הסקטורים הזמינות. תנועות חריגות מדורגות לפי גודל השינוי המוחלט במהלך יום המסחר האחרון בקבוצת מעקב נבחרת. ההשוואה לביקור האחרון מבוססת על מחירי סגירה שנשמרו בדפדפן זה. קווי המגמה ברשימה מציגים עד 22 ימי מסחר.",
+        "רוחב השוק מציג את התפלגות השינוי בקרנות הסקטורים הזמינות. תנועות חריגות מדורגות לפי גודל השינוי המוחלט לפי העדכון האחרון בקבוצת מעקב נבחרת. ההשוואה לביקור האחרון מבוססת על מחירי סגירה שנשמרו בדפדפן זה. קווי המגמה ברשימה מציגים עד 22 ימי מסחר.",
       );
     } catch (error) {
       hide();
