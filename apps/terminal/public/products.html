@@ -14,7 +14,27 @@
     .products-page .wp-hero{padding:24px 0 12px}
     .products-page .wp-title{font-size:clamp(28px,2.5vw,32px);line-height:1.2;letter-spacing:-.6px;margin:8px 0}
     .products-page .wp-sub{margin:0}
-    .products-page .coming{margin-top:16px;text-align:center}
+    .products-page .products-grid{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(220px,1fr);direction:rtl;gap:18px;margin:18px 0}
+    .products-page .course-banner{padding:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch;overflow:hidden;text-decoration:none;color:var(--wp-text);transition:border-color .2s}
+    .products-page .course-banner:hover{border-color:var(--wp-blue)}
+    .course-banner:focus-visible{outline:3px solid var(--wp-blue);outline-offset:4px}
+    .course-copy{align-self:center;padding:24px 24px 24px 0}
+    .course-copy h2{margin:9px 0 6px;font-size:clamp(21px,2vw,28px);line-height:1.25;letter-spacing:-.35px;text-wrap:balance}
+    .course-copy p{margin:0 0 17px;line-height:1.5;font-size:15px;color:#b3c4da}
+    .course-banner .wp-btn{gap:10px;padding:9px 15px;font-weight:600}
+    .course-banner:hover .wp-btn{background:#206cea}
+    .course-art{position:relative;min-height:194px}
+    .course-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% center}
+    .products-page .coming{display:grid;place-content:center;text-align:center}
+    .products-page .coming h3,.products-page .coming p{margin:4px 0}
+    @media(max-width:980px){.products-page .products-grid{grid-template-columns:1fr}.products-page .coming{padding:16px}}
+    @media(max-width:650px){
+      .products-page .course-banner{grid-template-columns:1fr}
+      .course-copy{padding:5px 18px 20px}
+      .course-art{grid-row:1;min-height:0;aspect-ratio:2.55;mask-image:linear-gradient(#000 75%,transparent)}
+      .course-art img{object-position:50% 35%}
+      .course-copy h2{font-size:22px}
+    }
     .products-page .coming-icon{font-size:40px;margin-bottom:16px}
     .products-page .coming p{color:var(--wp-muted);font-size:14px;line-height:1.75}
     .products-footer{border-top:1px solid var(--wp-line);padding-top:24px;margin-top:48px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;color:var(--wp-muted);font-size:12px}
@@ -47,17 +67,23 @@
   <h1 class="wp-title" data-i18n="products.title">Products</h1>
   <p class="wp-sub" data-i18n="products.sub">Quantitative tools built for serious traders.</p>
   </section>
-  <section class="wp-card" dir="rtl" lang="he" aria-labelledby="candles-heading" style="margin:18px 0;display:grid;gap:12px">
-    <div class="wp-kicker">WAVE UNIVERSITY · קורס בתהליך בנייה</div>
-    <h2 id="candles-heading" style="font-size:clamp(23px,3vw,34px);margin:0">קריאת גרפים ופעולת מחיר</h2>
-    <p style="color:var(--wp-muted);max-width:680px;line-height:1.8;margin:0">לומדים מהבסיס: איך נוצרים מחירים, כיצד קוראים גרפים ומה אפשר להבין מנרות יפניים. 56 שיעורים בתכנון, יחידה ראשונה זמינה לפיילוט.</p>
-    <div><a class="wp-btn" href="candlesticks-course.html" style="text-decoration:none;display:inline-block">פתיחת הקורס — יחידה 1 (שיעורים 1.1–1.4)</a></div>
-    <small style="color:var(--wp-muted)">תצוגת פיתוח לביקורת · טרם אושר לפרסום</small>
-  </section>
-  <div class="coming wp-card">
-    <div class="coming-icon">🚀</div>
-    <h3 data-i18n="products.soon">Coming Soon</h3>
-    <p data-i18n="products.soonSub">Backtest Suite, Strategy Analyzer, and more — in development.</p>
+  <div class="products-grid">
+    <a class="wp-card course-banner" dir="rtl" lang="he" href="candlesticks-course.html" aria-labelledby="course-action candles-heading">
+      <div class="course-copy">
+        <div class="wp-kicker">Wave University</div>
+        <h2 id="candles-heading">קורס ניתוח טכני ונרות יפניים</h2>
+        <p>לומדים לקרוא גרפים ולזהות תבניות נרות.</p>
+        <span class="wp-btn primary" id="course-action">לפתיחת הקורס
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+        </span>
+      </div>
+      <div class="course-art"><img src="assets/candles-banner.svg" alt="" width="520" height="300"></div>
+    </a>
+    <div class="coming wp-card" dir="auto">
+      <div class="coming-icon">🚀</div>
+      <h3 data-i18n="products.soon">Coming Soon</h3>
+      <p data-i18n="products.soonSub">Backtest Suite, Strategy Analyzer, and more — in development.</p>
+    </div>
   </div>
 <footer class="products-footer">
   <span class="footer-copy">© 2026 Wave Capital</span>

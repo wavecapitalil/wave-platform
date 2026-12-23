@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" fill="none">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#081833"/><stop offset=".63" stop-color="#254673"/><stop offset="1" stop-color="#10233f"/>
+    </linearGradient>
+    <linearGradient id="sun" x2=".2" y2="1">
+      <stop stop-color="#ffbc8b"/><stop offset=".85" stop-color="#ea566c"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#ff9455" stop-opacity=".45"/><stop offset="1" stop-color="#ff8768" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" stroke="#b3dcff" stroke-opacity=".14"/>
+    </pattern>
+    <pattern id="mist" width="17" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 2H17" stroke="#162947" stroke-opacity=".18" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="blend">
+      <stop offset=".71" stop-color="#111a2b" stop-opacity="0"/><stop offset="1" stop-color="#111a2b"/>
+    </linearGradient>
+    <path id="ridge" d="M0 189l54-19 42-15 26-15 32-26 15-19 6-2 9 2 6-2 12 10 18 16 29 20 47 19 43 7 120 35 79 13v98H0Z"/>
+    <g id="prices" stroke-width="2" stroke-linecap="round">
+      <g stroke="#49eed7" fill="#39e2c6">
+        <path d="M22 206v38m25-42v32m50-41v41m25-73v54m25-66v39m75-12v40m25-65v45m25-80v56m50-64v47m25-83v65m75-76v55m25-83v54"/>
+        <rect x="15" y="216" width="14" height="20" rx="1.5"/><rect x="40" y="208" width="14" height="11" rx="1.5"/>
+        <rect x="90" y="202" width="14" height="18" rx="1.5"/><rect x="115" y="173" width="14" height="31" rx="1.5"/>
+        <rect x="140" y="159" width="14" height="14" rx="1.5"/><rect x="215" y="186" width="14" height="16" rx="1.5"/>
+        <rect x="240" y="160" width="14" height="25" rx="1.5"/><rect x="265" y="128" width="14" height="31" rx="1.5"/>
+        <rect x="315" y="118" width="14" height="24" rx="1.5"/><rect x="340" y="88" width="14" height="30" rx="1.5"/>
+        <rect x="415" y="69" width="14" height="35" rx="1.5"/><rect x="440" y="49" width="14" height="20" rx="1.5"/>
+      </g>
+      <g stroke="#ff7988" fill="#ff6479">
+        <path d="M72 195v43m100-95v44m25-16v45m100-101v40m75-79v36m25-25v42m75-91v34"/>
+        <rect x="65" y="209" width="14" height="12" rx="1.5"/><rect x="165" y="159" width="14" height="20" rx="1.5"/>
+        <rect x="190" y="179" width="14" height="22" rx="1.5"/><rect x="290" y="128" width="14" height="14" rx="1.5"/>
+        <rect x="365" y="89" width="14" height="9" rx="1.5"/><rect x="390" y="97" width="14" height="9" rx="1.5"/>
+        <rect x="465" y="49" width="14" height="12" rx="1.5"/>
+      </g>
+    </g>
+    <filter id="glow" x="-.1" y="-.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <path fill="url(#night)" d="M0 0h520v300H0z"/>
+  <circle cx="142" cy="105" r="163" fill="url(#bloom)"/>
+  <circle cx="142" cy="105" r="62" fill="url(#sun)"/><circle cx="142" cy="105" r="62" fill="url(#mist)"/>
+  <path d="M34 87h86m-51-4h43m81 17h96m-78-5h70M5 117h72" stroke="#ffc396" opacity=".48" stroke-width="2"/>
+  <use href="#ridge" fill="#20395f"/>
+  <path fill="#93b6d5" d="m87 159 35-19 32-26 15-19 6-2 9 2 6-2 12 10 18 16 29 20-40-17 6 9-19-16 2 9-12-17-6 6-2-8-20 24 5-14-25 23 4-7z"/>
+  <path fill="#132947" d="M0 124l55 25 45 29 45-16 28-4 27-14 35 6 57 18 33-16 44-9 59-36 92-8v201H0Z"/>
+  <path fill="#091a32" d="m0 163 63 10 65 24 46-2 60 20 54-43 61-4 54-30 63-5 54-27v194H0Z"/>
+  <path fill="url(#grid)" d="M0 0h520v300H0z"/>
+  <path d="M-10 253C85 236 110 179 173 196S241 222 300 163 375 162 440 105L520 49" stroke="#5ab6ff" stroke-width="2.3"/>
+  <path d="M-10 261Q80 249 145 231T238 213T360 177T515 95" stroke="#f7b873" stroke-width="1.6"/>
+  <use href="#prices" opacity=".52" filter="url(#glow)"/><use href="#prices"/>
+  <path fill="url(#blend)" d="M0 0h520v300H0z"/>
+</svg>
