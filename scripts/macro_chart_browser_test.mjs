@@ -27,7 +27,15 @@ try{
   await page.keyboard.press('End');assert.match(await readout.innerText(),/1.341 % MoM/);
   const box=await svg.boundingBox();
   const march=page.locator('.macro-column').nth(2);
-  const pin=async()=>{if(width<600)await march.tap();else await march.click();};
+  // A zero bar has no painted rectangle. Select its actual point on the
+  // baseline through the chart's normal pointer and touch hit testing.
+  const pin=async()=>{
+   const [x,y]=await march.evaluate(bar=>{
+    const b=bar.getBBox(), p=new DOMPoint(b.x+b.width/2,b.y).matrixTransform(bar.getScreenCTM());
+    return [p.x,p.y];
+   });
+   if(width<600)await page.touchscreen.tap(x,y);else await page.mouse.click(x,y);
+  };
   await pin();
   assert.match(await readout.innerText(),/2026\/03 · 0 % MoM/);
   assert.equal(await page.locator('.macro-column.is-selected').count(),1);
