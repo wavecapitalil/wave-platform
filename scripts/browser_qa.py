@@ -317,12 +317,15 @@ async def run_viewport(browser, name, width, height):
     await net_margin.click()
     await page.locator("#fcTicker1").fill("MSFT")
     await page.locator("#fcTicker2").fill("HOOD")
+    assert await page.locator("#fcTicker1").input_value() == "MSFT"
+    assert await page.locator("#fcTicker2").input_value() == "HOOD"
     await page.locator('#erFinancialEngine button[onclick="runFundChart()"]').click()
     print(json.dumps(await page.evaluate("""() => ({
       viewport:innerWidth,ticker1:document.querySelector('#fcTicker1').value,
       ticker2:document.querySelector('#fcTicker2').value,metrics:_fcMetrics,
       status:document.querySelector('#fcStatus').innerText
     })""")), flush=True)
+    assert await page.locator("#fcTicker2").input_value() == "HOOD", "comparison field was cleared on run"
     await page.wait_for_function("""() => {
       const wrap=document.querySelector('#fcChartWrap');
       const legend=document.querySelector('#fcLegend');
@@ -373,6 +376,23 @@ async def run_viewport(browser, name, width, height):
     assert "Cross-Asset Flows" in nav_text
     assert "Confluence" in nav_text
     assert "Hormuz Risk" in nav_text
+
+    # Check the industry table and the shared lesson sidebar before leaving the public pages.
+    await page.evaluate("navigate('ev')")
+    company = page.locator("#evCompanyTable button.ev-company").first
+    await company.wait_for(timeout=30000)
+    symbol = (await company.locator("..").locator(".ev-symbol").inner_text()).strip()
+    await company.click()
+    assert (await page.locator("#researchInput").input_value()) == symbol
+    assert await page.locator("#page-research").is_visible()
+    await page.goto(BASE + "/candlesticks-unit-5.html?lesson=1", wait_until="domcontentloaded")
+    for button, sequence in [("#lesson-next",range(2,9)),("#lesson-prev",range(7,0,-1))]:
+        for n in sequence:
+            await page.locator(button).click()
+            assert f"5.{n}" in await page.locator("#lesson h1").inner_text()
+            assert (await page.locator(".wave-lesson-link[aria-current=page]").get_attribute("data-lesson")) == f"5.{n}"
+    await page.goto(BASE + "/research/sui.html",wait_until="domcontentloaded")
+    assert await page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), f"{name}/sui overflow"
 
     # Unified platform shell: Account persistence + University progress.
     await page.goto(BASE + "/account.html", wait_until="domcontentloaded", timeout=30000)

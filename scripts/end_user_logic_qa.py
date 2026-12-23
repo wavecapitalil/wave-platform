@@ -68,7 +68,7 @@ try:
         raise AssertionError(f"composite {score.get('composite')} != recomputed {recomputed}")
     meta=d.get("meta") or {}
     source=(meta.get("source") or "")
-    if "Yahoo Finance" not in source or "CBOE" not in source:
+    if "Yahoo Finance" not in source or not any(x in source for x in ("OCC","CBOE")):
         raise AssertionError(f"unexpected risk source: {source}")
     record("risk_meter_logic",True,f"composite={recomputed} · 7 signals · source={source}",{
         "composite":recomputed,"weights":weight,"logic_version":meta.get("logic_version")
@@ -245,6 +245,28 @@ try:
     record("foreign_filer_TSM",True,"stock-info + annual IFRS/20-F; quarterly SEC series not required")
 except Exception as e:
     record("foreign_filer_TSM",False,str(e))
+
+# Validate session coverage and reconstruct both averages independently.
+try:
+    from datetime import date, datetime, timezone
+    report=get("/api/pcr",45)
+    hist=report["history"]
+    days=[date.fromisoformat(row["date"]) for row in hist]
+    assert len(days)==20 and days==sorted(set(days)), "need 20 ordered, distinct sessions"
+    assert report["date"]==days[-1].isoformat(), "date disagrees with history"
+    age=(datetime.now(timezone.utc).date()-days[-1]).days
+    assert 0<=age<=4 and not report.get("stale"), "stale SPY volume"
+    assert all(day.weekday()<5 for day in days) and all((b-a).days<=4 for a,b in zip(days,days[1:])), "session gap"
+    assert report.get("source")=="https://marketdata.theocc.com/volume-query", "expected OCC volume"
+    for row in hist:
+        assert row["put_vol"]>0 and row["call_vol"]>0
+        assert row["pcr"]==round(row["put_vol"]/row["call_vol"],3), "incorrect ratio"
+    assert all(report[k]==hist[-1][k] for k in ("pcr","put_vol","call_vol"))
+    for window in (5,20):
+        assert report["ma"+str(window)]==round(sum(r["pcr"] for r in hist[-window:])/window,3), "incorrect mean"
+    record("spy_option_sessions",True,report["date"]+" · 20 sessions")
+except Exception as e:
+    record("spy_option_sessions",False,str(e))
 
 # 13) End-user feature endpoint availability
 endpoint_cases={

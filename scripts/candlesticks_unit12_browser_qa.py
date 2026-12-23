@@ -21,7 +21,7 @@ EXPECTED_FIGURES = {
     "candlesticks-lesson-2-2.html": ["fig-2-2-03.png", "fig-2-2-02-verified.svg", "fig-2-2-01.png"],
     "candlesticks-lesson-2-3.html": ["fig-2-3-01.png", "fig-2-3-02.png", "fig-2-3-03.png"],
     "candlesticks-lesson-2-4.html": ["fig-2-4-01.png", "fig-2-4-03.png", "fig-2-4-02.png"],
-    "candlesticks-lesson-2-5.html": ["fig-2-5-01.png", "fig-2-5-02.png", "fig-2-5-03.png"],
+    "candlesticks-lesson-2-5.html": ["fig-2-5-01-verified.svg", "fig-2-5-02.png", "fig-2-5-03.png"],
 }
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):

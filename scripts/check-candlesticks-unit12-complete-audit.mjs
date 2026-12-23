@@ -12,7 +12,7 @@ const expected={
  'candlesticks-lesson-2-2.html':['fig-2-2-03.png','fig-2-2-02-verified.svg','fig-2-2-01.png'],
  'candlesticks-lesson-2-3.html':['fig-2-3-01.png','fig-2-3-02.png','fig-2-3-03.png'],
  'candlesticks-lesson-2-4.html':['fig-2-4-01.png','fig-2-4-03.png','fig-2-4-02.png'],
- 'candlesticks-lesson-2-5.html':['fig-2-5-01.png','fig-2-5-02.png','fig-2-5-03.png']
+ 'candlesticks-lesson-2-5.html':['fig-2-5-01-verified.svg','fig-2-5-02.png','fig-2-5-03.png']
 };
 for(const page of [...first,...second]){
  const s=read(page);const label=page;
@@ -25,6 +25,12 @@ for(const page of [...first,...second]){
  if(expected[page]){
   const refs=[...s.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(x=>x[1].split('/').at(-1).split('?')[0]);
   assert.deepEqual(refs,expected[page],label+' figure/caption mapping incorrect');
+  for(const [,src] of s.matchAll(/<img\b[^>]*src="([^"]+)"/g)){
+    const raw='https://raw.githubusercontent.com/wavecapitalil/wave-platform/main/';
+    const file=src.split('?')[0];
+    const local=file.startsWith(raw)?file.slice(raw.length):path.join(dir,file);
+    assert(fs.existsSync(local),label+' missing '+file);
+  }
   assert.equal((s.match(/<figcaption class="visnote">/g)||[]).length,3,label+' must explain all 3 figures');
   assert(!s.includes('יש להציג את האיור לצד ההסבר'),label+' editorial instructions visible to students');
  }

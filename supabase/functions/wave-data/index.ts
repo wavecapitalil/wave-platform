@@ -16,7 +16,7 @@ import {historicalPEWithAvailability} from './historical-pe.ts';
 import {createHistoricalPriceLoader} from './historical-price-cache.ts';
 import {insiderFilingLinks,statementSeries,collectResearchSeasonality,collectDailyTape} from './research-data.ts';
 import {createCompanyFactsLoader} from './company-facts.ts';
-import {SECTOR_DATASET, SECTOR_LOCK, LOCK_MS, LOGIC_VERSION, needsRefresh, collectSectorRows, snapshotRecord, lockRecord} from './sector-pulse.ts';
+import {lastCloseMs, SECTOR_DATASET, SECTOR_LOCK, LOCK_MS, LOGIC_VERSION, needsRefresh, collectSectorRows, snapshotRecord, lockRecord} from './sector-pulse.ts';
 import {NEWS_DATASET, NEWS_LOCK, NEWS_LOCK_MS, newsNeedsRefresh, collectHomeNews, newsSnapshotRecord, newsLockRecord, LOGIC_VERSION as NEWS_LOGIC} from './home-news.ts';
 
 const SUPABASE_URL=Deno.env.get("SUPABASE_URL")!;
@@ -745,6 +745,14 @@ Deno.serve(async(req:Request)=>{
     }
     if(p.endsWith("/api/flows/crypto")){
       return await liveCryptoPositioning(u);
+    }
+    if(p.endsWith("/api/pcr")){
+      return await snapshotResponse("api:/api/pcr",(data,row)=>{
+        const value=data?.payload ?? data;
+        const expected=new Date(lastCloseMs(new Date())).toISOString().slice(0,10);
+        return {...value,expected_session:expected,meta:meta(row),
+                stale:!!value?.stale || !value?.date || value.date!==expected};
+      });
     }
     if(p.endsWith("/api/risk-signals")){
       return await snapshotResponse("risk:composite");

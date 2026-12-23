@@ -118,7 +118,7 @@ function evRenderCompanies(companies){
     var chgSign  = c.chg_pct >= 0 ? '+' : '';
     var gmColor  = c.gm_pct === null ? '#475569' : c.gm_pct >= 15 ? '#22c55e' : c.gm_pct >= 5 ? '#f59e0b' : '#ef4444';
     html += '<tr style="border-bottom:1px solid #0f172a;'+(i%2===0?'background:#080d14':'')+'">'
-      + '<td style="padding:9px 6px;color:#e2e8f0;font-weight:600">'+c.flag+' <span style="cursor:pointer;color:#93c5fd" onclick="navigate(\'research\');setTimeout(function(){document.getElementById(\'resSearchInput\').value=\''+c.ticker+'\';researchTicker(\''+c.ticker+'\');},300)">'+c.name+'</span> <span style="color:#334155;font-size:10px">'+c.ticker+'</span></td>'
+      + '<td style="padding:9px 6px;color:#e2e8f0;font-weight:600">'+c.flag+' <button type="button" class="ev-company" style="cursor:pointer;color:#93c5fd;font:inherit;border:0;padding:4px;background:transparent"></button> <span class="ev-symbol" style="color:#8497ad;font-size:10px"></span></td>'
       + '<td style="padding:9px 6px;text-align:right;color:#e2e8f0">'+(c.price ? '$'+c.price.toFixed(2) : '—')+'</td>'
       + '<td style="padding:9px 6px;text-align:right;color:'+chgColor+'">'+chgSign+c.chg_pct+'%</td>'
       + '<td style="padding:9px 6px;text-align:right;color:#94a3b8">'+(c.rev_usd !== null ? '$'+c.rev_usd+'B' : '—')+'</td>'
@@ -130,5 +130,14 @@ function evRenderCompanies(companies){
   html += '</tbody></table>';
   if(window.WaveDataLog)WaveDataLog.record('industries:ev-fx',{section:'Industries · EV',metric:'Revenue and market cap',source:'Company filings and live FX',coverage:'USD presentation',notes:'Revenue and market cap are converted to USD. CNY and EUR tickers use live FX rates. The table is sorted by market cap.',skipSources:true});
   el.innerHTML = html;
+  el.querySelectorAll('button.ev-company').forEach(function(button,index){
+    var company = companies[index];
+    button.textContent = company.name;
+    button.nextElementSibling.textContent = company.ticker;
+    button.addEventListener('click',function(){
+      navigate('research');
+      researchTicker(company.ticker);
+    });
+  });
 }
 

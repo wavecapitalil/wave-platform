@@ -44,6 +44,7 @@ function render(){
  aside.replaceChildren(makeNav(state.u,state.n));
  if(savedToc){const details=el('details','wave-section-toc');const summary=el('summary',null,'סעיפי השיעור');details.append(summary,savedToc);aside.append(details)}
 }
+document.addEventListener('wave:unit5-change',render);
 document.addEventListener('DOMContentLoaded',()=>{render();
  const menu=$('#lesson-menu'),nav=$('#lesson-nav');
  // Interactive unit 4/5 applications navigate without a page reload.

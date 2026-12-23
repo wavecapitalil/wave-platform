@@ -278,16 +278,24 @@ function pcrRenderGauge(d){
     + '<div style="font-size:11px;font-weight:700;letter-spacing:2px;color:'+zone.color+';margin-top:6px;padding:3px 10px;background:'+zone.color+'22;border-radius:4px">'+zone.label+'</div>'
     + '</div>';
 
-  // Meta
-  html += '<div style="flex:1;min-width:200px">';
-  html += '<div style="display:flex;gap:12px;margin-bottom:10px">';
-  if(d.ma5)  html += '<div style="background:#0a0f1a;border:1px solid #1e293b;border-radius:6px;padding:8px 14px"><div style="font-size:18px;font-weight:600;color:#e2e8f0">'+d.ma5+'</div><div style="font-size:10px;color:#475569;margin-top:2px">5-DAY AVG</div></div>';
-  if(d.ma20) html += '<div style="background:#0a0f1a;border:1px solid #1e293b;border-radius:6px;padding:8px 14px"><div style="font-size:18px;font-weight:600;color:#e2e8f0">'+d.ma20+'</div><div style="font-size:10px;color:#475569;margin-top:2px">20-DAY AVG</div></div>';
-  html += '</div>';
-  html += '<div style="font-size:11px;color:#475569">Put vol: <b style="color:#94a3b8">'+(d.put_vol||0).toLocaleString()+'</b> &nbsp;·&nbsp; Call vol: <b style="color:#94a3b8">'+(d.call_vol||0).toLocaleString()+'</b></div>';
-  html += '<div data-wave-source="Put/Call — sources" style="font-size:10px;color:#334155;margin-top:4px">Source: CBOE delayed SPY options · cdn-api.cboe.com'+(d.stale?' · last cached '+d.as_of:' · as of '+d.date)+'</div>';
-  html += '</div>';
-  html += '</div>';
+  var hebrew = document.documentElement.lang === 'he';
+  var day = /^\d{4}-\d\d-\d\d$/.test(d.date) ? d.date : '';
+  var delayed = d.stale || !day || Date.now() - Date.parse(day) > 5*86400000;
+  var label = hebrew ? 'יום מסחר' : 'Trading session';
+  var note = delayed ? (hebrew ? 'העדכון מתעכב' : 'Update delayed') + ' · ' : '';
+  html += '<div style="flex:1;min-width:0;flex-basis:220px">';
+  html += '<div id="pcrSession" role="status" style="font-size:14px;margin-bottom:10px;color:' +
+    (delayed ? '#f6bc61' : '#b6cae0') + '">' + note +
+    (day ? label+' '+day.split('-').reverse().join('/') : (hebrew ? 'תאריך לא זמין' : 'Date unavailable')) + '</div>';
+  html += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">';
+  [5,20].forEach(function(n){
+    var avg=d['ma'+n];
+    html+='<div style="background:#0a0f1a;border:1px solid #263953;border-radius:6px;padding:8px 12px">' +
+      '<strong style="font-size:17px;color:#e2e8f0">'+(Number.isFinite(avg) ? avg.toFixed(3) : (hebrew ? 'חסר מידע' : 'Unavailable'))+'</strong>'+
+      '<div style="font-size:12px;color:#a1b5cf">'+(hebrew ? 'ממוצע '+n+' ימים' : n+' session average')+'</div></div>';
+  });
+  html += '</div><div style="font-size:13px;color:#a1b5cf" dir="ltr">Puts '+d.put_vol.toLocaleString('en-US')+
+    ' · Calls '+d.call_vol.toLocaleString('en-US')+'</div></div></div>';
 
   // Zone gauge bar
   html += '<div style="position:relative;height:20px;border-radius:6px;overflow:hidden;background:#1e293b;margin-bottom:6px">';
@@ -314,7 +322,7 @@ function pcrRenderChart(history){
   var ctx = document.getElementById('pcrChart');
   if(_pcrChart){ _pcrChart.destroy(); _pcrChart = null; }
 
-  var labels = history.map(function(h){ return h.date.slice(5); });
+  var labels = history.map(function(h){ return h.date.slice(5).split('-').reverse().join('/'); });
   var vals   = history.map(function(h){ return h.pcr; });
 
   _pcrChart = new Chart(ctx, {
@@ -357,38 +365,35 @@ function pcrRenderChart(history){
   });
 }
 
-function pcrRenderExplainer(v){
-  var zone = pcrZone(v);
-  var bullets = [
-    {icon:'📊', title:'What is the Put/Call Ratio?',
-     text:'It measures how many put options (bets that the market goes down) are traded relative to call options (bets it goes up). A ratio above 1.0 means more puts than calls — traders are hedging or bearish. Below 1.0 means calls dominate — traders are bullish.'},
-    {icon:'🔄', title:'Why is it a contrarian indicator?',
-     text:'Extreme readings are contrarian signals. When everyone is buying puts (very high PCR), markets are often near a bottom — panic is already priced in. When everyone is buying calls (very low PCR), complacency may be setting in and a pullback could follow.'},
-    {icon: zone.color === '#94a3b8' ? '✅' : (v < 0.85 ? '⚠️' : '🔔'),
-     title: 'Right now: ' + zone.label + ' (' + (v !== null ? v.toFixed(3) : '—') + ')',
-     text: v === null ? 'Data unavailable.'
-       : v < 0.80 ? 'Very few puts being bought relative to calls. Markets may be overconfident. Watch for a surprise reversal — complacency can get punished quickly.'
-       : v < 1.00 ? 'Call volume is elevated. Sentiment is optimistic. Not dangerous on its own, but a reading near lows warrants caution.'
-       : v < 1.30 ? 'Balanced activity between puts and calls. No extreme signal. Markets are functioning with normal two-sided hedging activity.'
-       : v < 1.60 ? 'Elevated put buying. Traders are paying up to hedge downside. This can indicate worry, but also a healthy wall of worry that markets often climb.'
-       : 'Very high put activity. Fear is elevated. Historically, extreme PCR readings have preceded short-term bounces — though timing is imprecise.'},
-  ];
-  var host=document.getElementById('pcrExplainer'); if(host) host.innerHTML='';
-  if(window.WaveDataLog)WaveDataLog.record('put-call:explainer',{section:'Macro · Put/Call',metric:'SPY put/call ratio',source:'CBOE delayed SPY options · cdn-api.cboe.com',notes:bullets.map(function(b){return b.title+' — '+b.text;}).join('\n')+'\nThe ratio is SPY put volume divided by SPY call volume. cdn.cboe.com now redirects that chain to cdn-api.cboe.com, which returns HTTP 403 to automated clients. The route answers 503 upstream_unavailable and keeps the last cached session when one exists. The equity/index/total CSV files on cdn.cboe.com stop on 2019-10-04 and are not used.',links:[{title:'CBOE delayed SPY options',url:'https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json'}],skipSources:true});
+function pcrRecordSources(){
+  if(window.WaveSources)WaveSources.record('spy-options','SPY · נפחי אופציות',
+    'היחס מחושב מחלוקת נפח אופציות המכר בנפח אופציות הרכש על SPY לפי דוחות הסליקה היומיים של OCC. הממוצעים מתייחסים לימי מסחר מלאים בלבד.',
+    [{title:'OCC · Volume Query',url:'https://www.theocc.com/market-data/market-data-reports/volume-and-open-interest/volume-query'}]);
 }
 
+var pcrRequest=0;
 function loadPcrSection(){
-  fetch(API + '/api/pcr')
-    .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, status:r.status, body:d}; }); })
-    .then(function(res){
-      var d=res.body||{};
-      if(window.WaveDataLog)WaveDataLog.record('put-call:pull',{section:'Macro · Put/Call',metric:'SPY put/call ratio',source:'CBOE delayed SPY options · cdn-api.cboe.com',pulledAt:d.as_of||d.date||'',notes:(d.status==='upstream_unavailable'?'Upstream unavailable (HTTP '+(d.upstream_status||res.status)+'). ':'')+'Put volume / call volume on the SPY chain. Cached sessions stay in the response when CBOE blocks the live chain.',links:[{title:'CBOE delayed SPY options',url:d.source||'https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json'}],skipSources:true});
-      if(!res.ok || (d.status==='upstream_unavailable' && d.pcr==null)){ document.getElementById('pcrContent').innerHTML = '<div style="color:#ef4444;font-size:12px">PCR data unavailable: '+(d.error||('HTTP '+res.status))+'</div>'; return; }
+  var request=++pcrRequest, content=document.getElementById('pcrContent');
+  var he=document.documentElement.lang==='he';
+  document.getElementById('pcrChartWrap').style.display='none';
+  content.textContent=he ? 'טוען נתוני אופציות…' : 'Loading options volume…';
+  fetch(API + '/api/pcr',{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw Error();return r.json();})
+    .then(function(d){
+      if(request!==pcrRequest)return;
+      if(!Number.isFinite(d.pcr)||!Number.isInteger(d.put_vol)||!Number.isInteger(d.call_vol)||d.call_vol<=0||
+        d.source!=='https://marketdata.theocc.com/volume-query')throw Error();
+      if(window.WaveDataLog)WaveDataLog.record('put-call:pull',{section:'Macro · Put/Call',metric:'SPY put/call ratio',
+        source:'OCC · SPY daily option volume',pulledAt:d.date,notes:d.stale?'Latest publication pending':'Completed session'});
       pcrRenderGauge(d);
       pcrRenderChart(d.history);
-      pcrRenderExplainer(d.pcr);
+      pcrRecordSources();
     })
-    .catch(function(){ document.getElementById('pcrContent').innerHTML = '<div style="color:#475569;font-size:12px">Could not load PCR data.</div>'; });
+    .catch(function(){
+      if(request!==pcrRequest)return;
+      content.textContent=he ? 'נתוני האופציות אינם זמינים כעת' : 'Options volume unavailable';
+      document.getElementById('pcrChartWrap').style.display='none';
+    });
 }
 
 
