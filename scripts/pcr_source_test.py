@@ -55,7 +55,40 @@ def test_blocked_route():
     assert "Traceback" not in response.get_data(as_text=True)
 
 
+def test_occ_history():
+    from datetime import datetime
+    from unittest.mock import patch
+    from services import spy_pcr as occ
+    header="quantity,underlying,symbol,actype,porc,exchange,actdate,contractDate"
+    def row(n, side):
+        return f"{n},SPY,SPY,C,{side},CBOE,12/22/2026,12/22/2026"
+    csv="\n".join([header,row(20,"C"),row(15,"P")])
+    assert occ.parse_volume(csv,"2026-12-22")["pcr"]==0.75
+    for bad in [csv.replace("SPY","QQQ"),csv.replace("2026","2025"),csv+"\n"+row(7,"P"),header+"\n"+row(6,"P")]:
+        try:
+            occ.parse_volume(bad,"2026-12-22")
+        except ValueError:
+            continue
+        raise AssertionError("Accepted invalid OCC data")
+    now=datetime(2026,12,23,8,tzinfo=occ.NY)
+    def get(day):
+        return {"date":day,"put_vol":15,"call_vol":20,"pcr":0.75}
+    with patch.object(occ,"_cache",{}), patch.object(occ,"download",side_effect=get) as fetch:
+        report=occ.load(now=now)
+        assert report["date"]=="2026-12-22" and not report["stale"]
+        assert report["ma20"]==report["ma5"]==0.75 and len(report["history"])==20
+        assert "2026-11-26" not in [r["date"] for r in report["history"]]
+        assert occ.load(now=now)==report and fetch.call_count==20
+        fetch.side_effect=lambda d: None if d=="2026-12-23" else get(d)
+        late=occ.load(now=now.replace(hour=19))
+        assert late["date"]=="2026-12-22" and late["stale"]
+    with patch.object(occ,"_cache",{}), patch.object(occ,"download",side_effect=lambda d: None if d=="2026-12-21" else get(d)):
+        gap=occ.load(now=now)
+        assert gap["ma5"] is None and gap["ma20"] is None
+
+
 if __name__ == "__main__":
+    test_occ_history()
     test_parse()
     test_blocked_route()
     print("pcr source tests passed")

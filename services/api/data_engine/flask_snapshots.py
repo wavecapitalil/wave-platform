@@ -70,7 +70,7 @@ def _spec(path, query=None, group="api", ttl=60, version="flask_route_v1.0", opt
 def route_specs():
     specs = [
         _spec("/api/fear-greed", group="market", ttl=15),
-        _spec("/api/pcr", group="risk", ttl=60),
+        _spec("/api/pcr", group="risk", ttl=60, version="spy_occ_v2"),
         _spec("/api/news", group="news", ttl=15),
         _spec("/api/macro-news", group="macro", ttl=15),
         _spec("/api/hormuz/summary", group="hormuz", ttl=15),
@@ -206,6 +206,8 @@ def collect_flask_route(spec: RouteSpec):
 
     if response.is_json:
         payload = response.get_json()
+        if spec.path == "/api/pcr" and (len(payload.get("history", [])) < 20 or not payload.get("date")):
+            raise RuntimeError("Incomplete SPY volume history, preserving the last complete snapshot")
         data = {
             "_response_type": "json",
             "_status_code": status,
@@ -225,8 +227,9 @@ def collect_flask_route(spec: RouteSpec):
 
     return {
         "data": data,
-        "source": f"WAVE Flask route {spec.path}",
-        "source_timestamp": datetime.now(UTC).isoformat(),
+        "source": payload["source"] if spec.path == "/api/pcr" else f"WAVE Flask route {spec.path}",
+        "source_timestamp": (payload["date"] + "T00:00:00Z" if spec.path == "/api/pcr"
+                             else datetime.now(UTC).isoformat()),
         "logic_version": spec.logic_version,
         "_snapshot_status": "ok",
     }

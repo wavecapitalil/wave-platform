@@ -131,6 +131,20 @@ def main():
             continue
         due_items.append((key,group,ttl,collector))
 
+    # The runner is ephemeral. Reuse previously verified OCC rows across hourly runs.
+    if any(key in {"api:/api/pcr","risk:composite"} for key,*_ in due_items):
+        from services import spy_pcr
+        try:
+            res = requests.get(SUPABASE_URL+"/rest/v1/data_snapshots",
+                               params={"select":"data", "dataset_key":"eq.api:/api/pcr"},
+                               headers={"apikey":PUBLISHABLE}, timeout=10)
+            res.raise_for_status()
+            rows = res.json()
+            if rows:
+                spy_pcr.load(previous=rows[0]["data"]["payload"])
+        except (requests.RequestException, ValueError, KeyError, TypeError):
+            print("WARN unable to reuse OCC history, rebuilding from daily reports", file=sys.stderr)
+
     # Deterministic core collectors stay sequential. Flask/API snapshots are
     # independent HTTP contracts and can be evaluated with a small worker pool.
     core_items=[x for x in due_items if not x[0].startswith("api:")]

@@ -125,7 +125,9 @@ def collect_risk() -> dict:
 
     vix_hist = yf.download("^VIX", period="7d", interval="1d", auto_adjust=True, progress=False)
     vix_closes = [round(float(x),2) for x in _series(vix_hist,"^VIX").tail(5).tolist()]
-    pcr = _fetch_pcr()
+    from services import spy_pcr
+    report = spy_pcr.load()
+    pcr = report["pcr"] if report else _fetch_pcr()
 
     ro = round(sum(quotes[s]["pct"] for s in ["XLK","XLY","XLC"]) / 3, 3)
     rf = round(sum(quotes[s]["pct"] for s in ["XLU","XLP","XLV"]) / 3, 3)
@@ -143,12 +145,13 @@ def collect_risk() -> dict:
         "spy_200dma": {"current":spy_price,"ma200":round(ma200,2),"pct_above":round(pct_above,2)},
         "pcr": pcr,
         "pcr_status": "ok" if pcr is not None else "upstream_unavailable",
-        "pcr_source": "https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json",
+        "pcr_date": report["date"] if report else None,
+        "pcr_source": spy_pcr.URL if report else "https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json",
     }
     scored = score_risk_signals(raw)
     return {
         "data": {**raw, "score": scored},
-        "source": "Yahoo Finance + CBOE",
+        "source": "Yahoo Finance + OCC" if report else "Yahoo Finance + CBOE",
         "source_timestamp": _now().isoformat(),
         "logic_version": RISK_LOGIC_VERSION,
     }

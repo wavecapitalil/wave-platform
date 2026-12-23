@@ -1,28 +1,15 @@
 """Cross-asset market risk and options-sentiment routes."""
 
 from concurrent.futures import ThreadPoolExecutor
-import os
-import sqlite3 as _sqlite3
-import threading
 import time as _time
 
 import requests
 from flask import Blueprint, jsonify
+from services import spy_pcr
 
 bp = Blueprint("market_risk", __name__)
 
 # ── Put/Call Ratio ────────────────────────────────────────────────────────────
-DATA_DIR = os.path.abspath(os.getenv("WAVE_DATA_DIR", os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")))
-os.makedirs(DATA_DIR, exist_ok=True)
-_PCR_DB = os.path.join(DATA_DIR, "wave_cache.db")
-_pcr_lock = threading.Lock()
-
-def _pcr_db():
-    con = _sqlite3.connect(_PCR_DB)
-    con.execute('CREATE TABLE IF NOT EXISTS pcr_history (date TEXT PRIMARY KEY, pcr REAL, put_vol INTEGER, call_vol INTEGER)')
-    con.commit()
-    return con
-
 # CBOE moved delayed quotes off cdn.cboe.com. That host now 307s to cdn-api.cboe.com,
 # which answers automated clients with a Cloudflare HTML 403. The old
 # volume_and_call_put_ratios CSVs still download but their last row is 2019-10-04.
@@ -79,62 +66,22 @@ def _fetch_pcr_live():
 
 @bp.route('/api/pcr')
 def pcr_route():
-    from datetime import date as _date
     try:
-        today = _date.today().isoformat()
-        con = _pcr_db()
-        # Try to get today's cached value
-        row = con.execute('SELECT pcr, put_vol, call_vol FROM pcr_history WHERE date=?', (today,)).fetchone()
-        upstream = None
-        if row is None:
-            try:
-                pcr_val, pv, cv = _fetch_pcr_live()
-            except PcrUpstreamError as exc:
-                upstream = exc
-                pcr_val, pv, cv = None, None, None
-            if pcr_val is not None:
-                with _pcr_lock:
-                    con.execute('INSERT OR REPLACE INTO pcr_history VALUES (?,?,?,?)', (today, pcr_val, pv, cv))
-                    con.commit()
-        else:
-            pcr_val, pv, cv = row
-
-        # Last 20 trading days of history
-        rows = con.execute('SELECT date, pcr FROM pcr_history ORDER BY date DESC LIMIT 20').fetchall()
-        con.close()
-        history = [{'date': r[0], 'pcr': r[1]} for r in reversed(rows)]
-
-        # 5-day and 20-day averages
-        vals = [r['pcr'] for r in history if r['pcr'] is not None]
-        ma5  = round(sum(vals[-5:])  / len(vals[-5:]),  3) if len(vals) >= 5  else None
-        ma20 = round(sum(vals[-20:]) / len(vals[-20:]), 3) if len(vals) >= 20 else None
-
-        body = {
-            'pcr':      pcr_val,
-            'put_vol':  pv,
-            'call_vol': cv,
-            'ma5':      ma5,
-            'ma20':     ma20,
-            'history':  history,
-            'date':     today,
-            'source':   PCR_SOURCE_URL,
-            'status':   'ok',
-        }
-        if upstream is not None and pcr_val is None:
-            body.update({
-                'status': 'upstream_unavailable',
-                'code': 'cboe_blocked',
-                'error': upstream.detail,
-                'upstream_status': upstream.status,
-            })
-            # A prior session is still a ratio. An empty cache is an upstream outage, not a server fault.
-            if history:
-                body['pcr'] = history[-1]['pcr']
-                body['stale'] = True
-                body['as_of'] = history[-1]['date']
-                return jsonify(body)
-            return jsonify(body), 503
-        return jsonify(body)
+        report = spy_pcr.load()
+        if report:
+            return jsonify(report)
+        # A live chain is a separate source. Never append it to cleared daily volume.
+        try:
+            ratio, puts, calls = _fetch_pcr_live()
+        except PcrUpstreamError as exc:
+            return jsonify(status="upstream_unavailable", code="cboe_blocked",
+                           error=exc.detail, upstream_status=exc.status, source=PCR_SOURCE_URL,
+                           pcr=None), 503
+        if ratio is None:
+            return jsonify(status="upstream_unavailable", code="empty_chain",
+                           source=PCR_SOURCE_URL, pcr=None), 503
+        return jsonify(pcr=ratio, put_vol=puts, call_vol=calls, source=PCR_SOURCE_URL,
+                       status="intraday", stale=True, date=None, history=[], ma5=None, ma20=None)
     except Exception:
         return jsonify({'error': 'PCR request failed', 'code': 'internal', 'status': 'error'}), 500
 
@@ -192,16 +139,8 @@ def risk_signals():
     except Exception:
         pass
 
-    # PCR from SQLite cache
-    pcr_val = 1.1
-    try:
-        con = _pcr_db()
-        row = con.execute('SELECT pcr FROM pcr_history ORDER BY date DESC LIMIT 1').fetchone()
-        con.close()
-        if row:
-            pcr_val = float(row[0])
-    except Exception:
-        pass
+    report = spy_pcr.load()
+    pcr_val = report["pcr"] if report else None
 
     ro_avg  = round(sum(d[s][1] for s in ['XLK','XLY','XLC']) / 3, 3)
     rof_avg = round(sum(d[s][1] for s in ['XLU','XLP','XLV']) / 3, 3)
@@ -219,7 +158,8 @@ def risk_signals():
             'risk_off_detail':  {s: round(d[s][1], 2) for s in ['XLU','XLP','XLV']},
         },
         'spy_200dma':      {'current': spy_price, 'ma200': spy_200dma, 'pct_above': spy_pct_vs_200},
-        'pcr':             round(pcr_val, 3),
+        'pcr':             pcr_val,
+        'pcr_date': report['date'] if report else None,
     }
     _risk_signals_cache = {'data': result, 'ts': _t.time()}
     return jsonify(result)
