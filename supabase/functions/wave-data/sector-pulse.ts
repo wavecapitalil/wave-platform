@@ -112,7 +112,7 @@ function isWeekendDate(date: string): boolean {
   return day === 0 || day === 6;
 }
 
-function previousTradingDay(date: string): string {
+export function previousTradingDay(date: string): string {
   let cursor = shiftDate(date, -1);
   while (isWeekendDate(cursor) || HOLIDAYS.has(cursor)) cursor = shiftDate(cursor, -1);
   return cursor;

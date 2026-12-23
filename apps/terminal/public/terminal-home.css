@@ -1556,6 +1556,22 @@
   font-size: 12px;
   color: var(--mid);
 }
+.wi-module .wi-breadth > .wi-flex,
+#wi-legend {
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+.wi-module .wi-breadth #wi-legend span {
+  white-space: nowrap;
+}
+.wi-module .wi-breadth #wi-legend b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+#wi-band:empty, #wi-legend:empty {
+  display: none;
+}
 #wi-band {
   height: 7px;
   display: flex;

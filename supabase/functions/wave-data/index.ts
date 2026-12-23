@@ -1,3 +1,4 @@
+import {sectorBreadth} from './sector-breadth.ts';
 import {intradayResponse} from './intraday.ts';
 import {catalogue as macroCatalogue, history as macroHistory, componentHistory as macroComponents} from './macro.ts';
 import {refreshConsensusIfStale} from './macro-consensus.ts';
@@ -748,6 +749,7 @@ Deno.serve(async(req:Request)=>{
     if(p.endsWith("/api/risk-signals")){
       return await snapshotResponse("risk:composite");
     }
+    if(p.endsWith("/api/sector-breadth"))return sectorBreadth(u,snapshot,json);
     if(p.endsWith("/api/sectors")){
       return await sectorResponse();
     }

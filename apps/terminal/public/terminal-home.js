@@ -55,7 +55,7 @@
   const shadow = host.attachShadow({ mode: "open" });
   const sheet = document.createElement("link");
   sheet.rel = "stylesheet";
-  sheet.href = "terminal-home.css?v=20261223.1";
+  sheet.href = "terminal-home.css?v=20261223.3";
   shadow.innerHTML = `<div id="wave-desk" lang="he">
       <div class="wstage" dir="rtl">
         <div class="wnew" aria-label="סביבת העבודה של Wave">
@@ -340,7 +340,7 @@
     "panels-top-left":
       '<svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>',
   };
-  const state = { period: 0, sector: 0, detail: -1 };
+  const state = { period: 0, sector: "SPY", detail: -1 };
   const modules = {
     chart: ["גרף ראשי", 7],
     watch: ["רשימת שווקים", 5],
@@ -1877,23 +1877,43 @@
       .map(({ i, pct }) => "<div><small>" + assets[i][0] + "</small>" + change(pct) + "</div>")
       .join("");
   }
+  const breadthKey = (fund) => "breadth:" + fund + ":" + values.sectors.session;
+  function companyBreadth(fund) {
+    const key = breadthKey(fund), session = values.sectors.session;
+    if (!failures.has(key)) {
+      read(key, "sector-breadth?sector=" + fund + "&session=" + encodeURIComponent(session), (d) => {
+        const counts = [d.up, d.down, d.flat, d.missing];
+        if (d.fund !== fund || d.session !== session || !validDate(session) ||
+            !counts.every((n) => Number.isInteger(n) && n >= 0) || d.total <= d.missing ||
+            counts.reduce((a,b) => a+b,0) !== d.total) throw Error();
+        values[key] = d;
+        sources("companies:" + fund, "רוחב הסקטור · " + sectorNames[fund],
+          "הרכב קרן " + fund + " של State Street ליום " + dateLabel(d.as_of) +
+          ". מחירי המסחר הרגיל מ Yahoo Finance ליום " + dateLabel(session) +
+          " לעומת הסגירה ב " + dateLabel(d.previous_session) +
+          ". כל חברה נספרת פעם אחת. באלפאבית, פוקס וניוז קורפ נבחרת מניית A כשיש לה נתון. " +
+          "מחירים מושווים בסנטים. חברה ללא שני מחירים מוצגת בנפרד.");
+      }, true, values[key]?.missing ? 60000 : 300000);
+    }
+    return failures.has(key) ? null : values[key];
+  }
   function updateSector() {
     const rows = values.sectors?.sectors?.filter((s) => sectorNames[s.symbol] && num(s.pct)) || [];
     if (!rows.length) {
       empty("wi-map", "sectors");
+      for (const id of ["wi-sector","wi-count","wi-band","wi-legend"]) one("#"+id).replaceChildren();
       return;
     }
-    const up = rows.filter((s) => s.pct > 0).length,
-      flat = rows.filter((s) => s.pct === 0).length,
-      down = rows.length - up - flat;
-    const selectedSector = rows[state.sector - 1];
-    one("#wi-map").innerHTML = [{ symbol: "SPY", pct: assets[0][3] }, ...rows]
+    const selected = rows.find((s) => s.symbol === state.sector);
+    if (!selected) state.sector = "SPY";
+    const map = one("#wi-map");
+    const html = [{ symbol: "SPY", pct: assets[0][3] }, ...rows]
       .map(
         ({ symbol, pct }, i) =>
           '<button data-tile="' +
-          i +
+          symbol +
           '" aria-pressed="' +
-          (state.sector === i) +
+          (state.sector === symbol) +
           '" style="--tone:var(' +
           (i === 0 ? "--bl" : pct >= 0 ? "--em" : "--rs") +
           ");--intens:" +
@@ -1905,16 +1925,39 @@
           "</b></button>",
       )
       .join("");
-    one("#wi-sector").textContent = selectedSector
-      ? selectedSector.symbol + " · " + signed(selectedSector.pct)
-      : "רוחב השוק לפי סקטורים";
-    one("#wi-count").textContent =
-      up + " מתוך " + rows.length + " עלו · " + dateLabel(values.sectors.session);
+    if (map.innerHTML !== html) {
+      const focus = shadow.activeElement?.dataset.tile;
+      map.innerHTML = html;
+      if (focus) map.querySelector('[data-tile="' + focus + '"]')?.focus({preventScroll:true});
+    }
+    const title = one("#wi-sector"), info = one("#wi-count");
+    const date = dateLabel(values.sectors.session);
+    let up, flat, down, missing;
+    if (selected) {
+      const fund = selected.symbol, stats = companyBreadth(fund);
+      title.textContent = sectorNames[fund] + " · " + fund;
+      if (!stats) {
+        const failed = failures.has(breadthKey(fund));
+        info.textContent = failed ? "נתוני החברות אינם זמינים" : "טוען נתוני חברות…";
+        one("#wi-band").replaceChildren();
+        one("#wi-legend").innerHTML = failed ? '<button class="ghost" data-breadth-retry>ניסיון נוסף</button>' : "";
+        return;
+      }
+      ({ up, down, flat, missing } = stats);
+      info.textContent = stats.total + " חברות · " + date;
+    } else {
+      up = rows.filter((s) => s.pct > 0).length;
+      flat = rows.filter((s) => s.pct === 0).length;
+      down = rows.length - up - flat;
+      title.textContent = "רוחב השוק לפי סקטורים";
+      info.textContent = up + " מתוך " + rows.length + " עלו · " + date;
+    }
     const parts = [
       [up, "עלו", "var(--em)"],
       [flat, "ללא שינוי", "var(--dim)"],
       [down, "ירדו", "var(--rs)"],
     ];
+    if (missing) parts.push([missing, "חסר נתון", "var(--au)"]);
     one("#wi-band").innerHTML = parts
       .filter(([n]) => n)
       .map(([n, m, c]) => '<b style="flex:' + n + ";--tone:" + c + '"></b>')
@@ -2658,7 +2701,12 @@
       updatePeriod();
     }
     if ("tile" in d) {
-      state.sector = state.sector === +d.tile ? 0 : +d.tile;
+      state.sector = state.sector === d.tile ? "SPY" : d.tile;
+      if (state.sector !== "SPY") failures.delete(breadthKey(state.sector));
+      updateSector();
+    }
+    if ("breadthRetry" in d && state.sector !== "SPY") {
+      failures.delete(breadthKey(state.sector));
       updateSector();
     }
     if ("row" in d) {
