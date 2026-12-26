@@ -39,9 +39,10 @@ with sync_playwright() as p:
  assert t.inner_text('#price')=='—' and t.text_content('#score')=='—'
  t.unroute('**/api/**')
  now=int(time.time())
- t.route('**/api/**',lambda r:r.fulfill(json={'score':{'composite':43}} if 'risk-signals' in r.request.url else {'items':[{'symbol':'BTC-USD','as_of':now,'previous':99,'points':[{'time':now-60,'close':101},{'time':now,'close':102}]}]}))
+ t.route('**/api/**',lambda r:r.fulfill(json={'score':{'composite':43}} if 'risk-signals' in r.request.url else {'items':[{'symbol':'QQQ','as_of':now,'previous':20,'samples':[19,21,22]},{'symbol':'BTC-USD','as_of':now,'previous':99,'points':[{'time':now-60,'close':101},{'time':now,'close':102}]}]}))
  t.tap('#feed');t.wait_for_function("document.getElementById('price').textContent==='102.00'")
  assert t.text_content('#score')=='43'
+ t.locator('.asset').nth(1).tap();assert t.inner_text('#price')=='22.00'
  t.tap('#demo');assert 'הדגמה' in t.inner_text('#status')
  assert not errors,errors
  print('PASS')
