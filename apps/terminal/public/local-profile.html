@@ -538,7 +538,7 @@ if(card){
  document.body.className='inCard';$('#radar').hidden=false;paintBook();refresh()
  const notify=()=>parent.postMessage({waveCardHeight:$('#radar').offsetHeight},location.origin)
  new ResizeObserver(notify).observe($('#radar'));notify()
-}else{document.body.className='accountMode';$('#personal').hidden=false;profile()}
+}else{document.body.className='accountMode';document.body.insertAdjacentHTML('beforeend','<div style="text-align:center;font:13px/1.8 sans-serif;padding:16px 0"><a style="color:inherit" href="terms.html">תנאי שימוש</a><br><a style="color:inherit" dir="ltr" href="https://yogiweb-studio.vercel.app/" target="_blank" rel="noopener">Built by Yogi</a></div>');$('#personal').hidden=false;profile()}
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 addEventListener('storage',e=>{if(e.key===storeKey || e.key===null){if(card)location.reload()}})
 setInterval(()=>{if(!document.hidden)refresh(true)},60000)
