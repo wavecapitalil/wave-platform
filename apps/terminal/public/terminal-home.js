@@ -55,7 +55,7 @@
   const shadow = host.attachShadow({ mode: "open" });
   const sheet = document.createElement("link");
   sheet.rel = "stylesheet";
-  sheet.href = "terminal-home.css?v=20261226.1";
+  sheet.href = "terminal-home.css?v=20261226.2";
   shadow.innerHTML = `<div id="wave-desk" lang="he">
       <div class="wstage" dir="rtl">
         <div class="wnew" aria-label="סביבת העבודה של Wave">
@@ -2228,15 +2228,19 @@
       " שנים</div>";
   }
   const studies = [
-    ["sector-research", "מניות", "מחקר סקטורים וענפים"],
-    ["btc-bb-research", "קריפטו", "מחקר רצועות בולינגר בביטקוין"],
-    ["uber-tracker", "חברות", "מעקב אחר פעילות Uber"],
+    ["btc-bb-research", "קריפטו", "מחקר רצועות בולינגר בביטקוין", "btc-bb-cover.svg?v=20261116-banner1"],
+    ["uber-tracker", "חברות", "מעקב אחר פעילות Uber", "uber-cover.svg"],
   ];
   one("#studies").innerHTML = studies
-    .map(([route, label, name], i) =>
-      button("go:" + route, art(i) + "<small>" + label + "</small><strong>" + name + "</strong>", "paper"),
+    .map(([route, label, name, cover]) =>
+      button("go:" + route,
+        '<img loading="lazy" decoding="async" alt="" src="assets/research/' + cover +
+        '"><small>' + label + '</small><strong>' + name + '</strong>', "paper"),
     )
-    .join("");
+    .join("") + button("go:sector-research", "מחקר סקטורים וענפים ←", "sectorLink");
+  all(".paper img").forEach((img) => {
+    img.addEventListener("error", () => img.remove(), { once: true });
+  });
   function render() {
     repaint();
     risk();
