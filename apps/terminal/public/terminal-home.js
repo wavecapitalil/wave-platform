@@ -55,22 +55,22 @@
   const shadow = host.attachShadow({ mode: "open" });
   const sheet = document.createElement("link");
   sheet.rel = "stylesheet";
-  sheet.href = "terminal-home.css?v=20261226.3";
+  sheet.href = "terminal-home.css?v=20261226-v3p1";
   shadow.innerHTML = `<div id="wave-desk" lang="he">
       <div class="wstage" dir="rtl">
         <div class="wnew" aria-label="סביבת העבודה של Wave">
           <div class="wwork"><main class="wmain">
-              <div class="wintro">
+              <section class="v3Hero"><div class="wintro">
                 <svg class="wfil" preserveAspectRatio="none" viewBox="0 0 680 100" aria-hidden="true"></svg>
                 <div class="wgreet"><h2>תמונת השוק</h2><button data-go="tz" class="wtime"><span id="wdate"></span><em></em><span id="wclock"></span><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
-<div class="wactions"><button class="ghost wtheme" data-go="theme" aria-label="מצב תאורה"></button><button class="ghost smalltool" data-go="search" aria-label="חיפוש בשווקים"></button><button class="ghost" data-go="profile" aria-label="בחירת תצוגה"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span id="profileName">תצוגה</span><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <h3 class="marketLead" hidden></h3><div class="wactions"><a class="localEnter" href="local-profile.html">התיקים שלי</a><button class="ghost wtheme" data-go="theme" aria-label="מצב תאורה"></button><button class="ghost smalltool" data-go="search" aria-label="חיפוש בשווקים"></button><button class="ghost" data-go="profile" aria-label="בחירת תצוגה"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span id="profileName">תצוגה</span><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
 <button class="ghost" id="edit" data-go="edit" aria-label="התאמה אישית"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg><span>התאמה אישית</span></button>
 <button class="wbrief" data-go="brief"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>לבריף המלא</button></div></div>
-<h3 class="marketLead" hidden></h3>
+<div class="v3Risk" hidden><span>מד הסיכון של Wave</span></div></section>
 <div id="editbar" hidden><strong>עריכת דף הבית</strong><span>גרור כרטיס או שנה את הסדר והגודל בכפתורים</span><button class="ghost" data-go="choose">הוספה והסתרה</button><button class="ghost" data-go="cancel">ביטול</button><button class="blue" data-go="edit">שמירה</button></div>
 <div id="board"><div id="box-chart" data-box="chart" class="module"><div class="edittools" hidden></div><div class="piece">                <section class="wpane wplot" aria-label="גרף הנכס הנבחר">
                   <div class="wplottop"><div class="wselection" id="wselection" aria-live="polite"></div>
-                    <div class="wtools"><div class="wmodes">
+                    <div class="wtools"><button class="closeChart" data-go="tiles" aria-label="חזרה לקוביות">×</button><div class="wmodes">
                       <button aria-label="גרף קווי" data-type="line" aria-pressed="true"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg></button>
                       <button aria-label="גרף נרות" data-type="candle" aria-pressed="false"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/></svg></button>
                     </div><button class="wfull" data-go="expand" aria-label="הרחבת גרף"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></button></div>
@@ -114,9 +114,9 @@
         </div>
       </section>
 </div></div>
-<div id="box-radar" data-box="radar" class="module"><div class="edittools" hidden></div><div class="piece wi-module">      <section class="wi-box wi-personal" aria-label="הרדאר האישי">
-        <div class="wi-flex wi-title"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg>הרדאר שלי</h3><button data-go="follow" class="linkedit">ניהול מעקב</button></div>
-        <div id="wi-alerts"></div>
+<div id="box-radar" data-box="radar" class="module"><div class="edittools" hidden></div><div class="piece wi-module">      <section class="wi-box wi-personal" aria-label="תיק המסחר שלי">
+        <div class="wi-flex wi-title"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg>תיק המסחר שלי</h3><a href="local-profile.html" class="localEnter">ניהול תיק ←</a></div>
+        <iframe title="תיק מקומי" id="localCard" src="local-profile.html?card"></iframe>
       </section>
 </div></div>
 <div id="box-movers" data-box="movers" class="module"><div class="edittools" hidden></div><div class="piece"><section class="wpane generic"><div class="wtitle"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>תנועות חריגות</h3><div class="minitabs"><button data-option="movers:0">מניות</button><button data-option="movers:1">קריפטו</button></div><button data-go="movers" aria-label="פרטים על תנועות חריגות"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div id="movers"></div></section></div></div>
@@ -351,7 +351,7 @@
     cal: ["אירועי היום", 4],
     change: ["מה השתנה", 12],
     map: ["מפת הסקטורים ורוחב השוק", 7],
-    radar: ["הרדאר שלי", 5],
+    radar: ["תיק המסחר שלי", 5],
     movers: ["תנועות חריגות", 4],
     smart: ["כסף חכם", 4],
     flows: ["זרימות הון", 4],
@@ -480,6 +480,7 @@
       tool("show:" + k, "הסתרה", "eye-off")
     );
   }
+  let chartOpen = false;
   function layout() {
     board.classList.toggle("editing", editing);
     one("#editbar").hidden = !editing;
@@ -503,18 +504,33 @@
       row = [];
       weight = 0;
     }
-    for (let k of profile.order) {
+    // Keep the original gauge, source and click handler. Restore it during customization.
+    const pinRisk = !editing && !profile.hidden.includes("risk") &&
+      profile.order.join(" ") === templates[0][0] && !profile.sizes.risk;
+    const riskSlot = one(".v3Risk");
+    const gauge = one("#gauge");
+    const target = pinRisk ? riskSlot : boxes.risk.querySelector(".generic");
+    riskSlot.hidden = !pinRisk;
+    if (gauge.parentNode !== target) target.appendChild(gauge);
+    const standard = !editing && profile.order.join(" ") === templates[0][0];
+    const displayOrder = standard
+      ? ["watch", "story", "chart", "clocks", ...profile.order.filter(k => !["watch","story","chart","clocks"].includes(k))]
+      : profile.order;
+    const compact = !editing && !profile.hidden.includes("watch");
+    one(".closeChart").hidden = !compact;
+    for (let k of displayOrder) {
       const el = boxes[k],
-        hidden = profile.hidden.includes(k);
+        hidden = profile.hidden.includes(k) || (pinRisk && k === "risk") || (k === "chart" && compact && !chartOpen);
       el.hidden = hidden;
       el.draggable = false;
       el.querySelector(".piece").inert = editing;
       el.querySelector(".edittools").hidden = !editing;
       if (editing) el.querySelector(".edittools").innerHTML = toolsFor(k);
-      if (!el.parentNode || el !== board.children[profile.order.indexOf(k)])
-        board.insertBefore(el, board.children[profile.order.indexOf(k)] || null);
+      if (!el.parentNode || el !== board.children[displayOrder.indexOf(k)])
+        board.insertBefore(el, board.children[displayOrder.indexOf(k)] || null);
       if (hidden) continue;
-      let n = profile.sizes[k] || modules[k][1];
+      let n = profile.sizes[k] || (standard && k === "watch" ? 7 : standard && k === "story" ? 5 : modules[k][1]);
+      if (compact && k === "chart") n = 12;
       if (cols === 1 || (k === "chart" && big)) n = 12;
       if (cols === 2 && n === 4) n = 6;
       if (weight + n > 12 || row.length >= cols) flush();
@@ -538,6 +554,10 @@
   }).observe(board);
   function openWidget(k) {
     hide();
+    if (k === "chart" && !chartOpen) {
+      chartOpen = true;
+      layout();
+    }
     if (profile.hidden.includes(k)) {
       profile.hidden = profile.hidden.filter((x) => x !== k);
       layout();
@@ -1145,6 +1165,7 @@
           .sort((a, b) => a.date.localeCompare(b.date));
         if (points.length < 2) throw Error();
         const last = points.at(-1);
+        historySource.set(i, d.meta?.price_source || "Wave");
         data[i] = points;
         if (!tape.has(i)) {
           assets[i][2] = num(last.raw_close) ? last.raw_close : last.close;
@@ -1297,7 +1318,7 @@
 
   function marketLead() {
     const lead = one(".marketLead");
-    const ids = [1, 0].filter((i) =>
+    const ids = [0, 1].filter((i) =>
       num(assets[i][3]) && !interrupted.has(i) && validDate(tape.get(i)?.date)
     );
     const date = ids.map((i) => tape.get(i).date).sort().at(-1);
@@ -1309,10 +1330,39 @@
     });
     lead.hidden = !parts.length;
     const summary = parts.join("  ·  ") + (date && date !== new Date().toISOString().slice(0, 10) ? " (" + dateLabel(date) + ")" : "");
-    if (lead.textContent !== summary) {
-      lead.textContent = summary;
+    if (lead.dataset.summary !== summary || lead.dataset.date !== date) {
+      lead.dataset.summary = summary;
+      lead.dataset.date = date || "";
+      lead.replaceChildren();
+      for (const i of ids.filter(i => tape.get(i).date === date)) {
+        const pct = assets[i][3];
+        const row = document.createElement("span");
+        const ticker = document.createElement("bdi");
+        ticker.textContent = assets[i][0];
+        const amount = document.createElement("bdi");
+        const flat = Math.abs(pct) < 0.005;
+        amount.className = flat ? "" : shade(pct);
+        amount.textContent = flat ? "" : fmt(Math.abs(pct)) + "%";
+        row.append(ticker, flat ? " ללא שינוי" : pct > 0 ? " בעלייה של " : " בירידה של ", amount);
+        lead.append(row);
+      }
+      if (date && parts.length) {
+        const period = document.createElement("small");
+        period.textContent = "שינוי מול הסגירה הקודמת · " + dateLabel(date);
+        lead.append(period);
+      }
       sources("headline", "תמונת השוק", summary ? dateLabel(date) + " · שינוי ביחס לסגירה הקודמת · " + summary : "אין נתונים");
     }
+  }
+  const historySource = new Map();
+  function quoteStamp(i) {
+    const t = tape.get(i);
+    if (t) {
+      return esc((interrupted.has(i) ? "עדכון נכשל · " : "") + (t.source || "Wave") + " · " + dayAt(t.as_of) + " " + shortTime(t.as_of) + " · " + WaveTime.zone() + " · תוך יומי");
+    }
+    const last = data[i]?.at(-1);
+    if (!last) return interrupted.has(i) || failures.has("price"+i) ? "אין נתונים" : "ממתין לנתונים";
+    return esc((historySource.get(i) || "Wave") + " · סגירת " + dateLabel(last.date) + " · " + Math.min(22, data[i].length) + " ימי מסחר");
   }
   function market() {
     marketLead();
@@ -1343,7 +1393,7 @@
           '<small dir="rtl" class="' +
           (interrupted.has(i) || Date.now() / 1000 - tape.get(i)?.as_of > 180 ? "lag" : "") +
           '">' +
-          quoteStatus(i, true) +
+          quoteStamp(i) +
           "</small>" +
           "</span>" +
           (!tape.has(i) && failures.has("price" + i) ? '<span class="wdown">לא עודכן</span>' : change(a[3])) +
@@ -1351,6 +1401,7 @@
         );
       })
       .join("");
+    one("#wlist").insertAdjacentHTML("beforeend",button("watch",'<b>＋</b><span>בחירת נכסים</span><small>'+ids.length+' מתוך 7</small>',"pickAssets"));
     one("#wsort").firstChild.textContent = ["שינוי יומי", "מהעלייה החדה", "מהירידה החדה"][sort];
   }
   const plot = one("#wgraph"),
@@ -1390,6 +1441,7 @@
     const candles = mode === "candle" && rows.every((p) => num(p.open) && num(p.high) && num(p.low));
     const date = rows.at(-1)?.date;
     const label = one(".wdemo");
+    const provider = day ? session?.source : historySource.get(selected);
     label.classList.toggle(
       "recent",
       !!(day && session && !interrupted.has(selected) && Date.now() / 1000 - session.as_of < 180),
@@ -1399,13 +1451,15 @@
       : N < 2
         ? ""
         : (failures.has("price" + selected) ? "עדכון נכשל · " : "סגירה · ") + dateLabel(date);
+    if (N>=2) label.textContent=(provider||"Wave")+" · "+(day?dayAt(session.as_of)+" "+shortTime(session.as_of)+" · "+WaveTime.zone()+(interrupted.has(selected)?" · עדכון נכשל":""):label.textContent);
+    else label.textContent="";
     if (N && mode === "candle" && !candles) label.textContent += " · קו בלבד";
     if (N < 2) {
       const retry = day
         ? interrupted.has(selected) && !batch
         : failures.has("price" + selected) || prices.length > 1;
       plot.replaceChildren();
-      const msg = N ? "ממתין לתצפית נוספת" : retry ? "אין נתונים בטווח" : "טוען מחירים";
+      const msg = N ? "ממתין לתצפית נוספת" : retry ? (prices.length>1?"אין נתונים בטווח":"מקור המחירים אינו זמין") : "טוען מחירים";
       plot.setAttribute("aria-label", msg);
       one(".graphState").innerHTML = retry
         ? button("retry", msg + " · ניסיון נוסף", "ghost") +
@@ -1775,31 +1829,82 @@
       hour: "2-digit",
       minute: "2-digit",
     }).format(new Date(e.date));
+  // This editorial and illustration are specific to one verified story only.
+  const featuredURL = "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html";
+  const approvedStory = {
+    "source": "CNBC",
+    "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
+    "published_at": "2026-12-26T17:02:36.000Z",
+    "desc": "Cruise passengers spotted a U.S. Navy ship off Cuba on Christmas Eve as U.S. officials weighed possible military options."
+};
   function news() {
     const lead = values.news?.stories?.[0];
-    if (!lead) {
+    const slot = one("#leadStory");
+    if (!lead || typeof lead.title !== "string" || !lead.title.trim()) {
+      delete slot.dataset.story;
       empty("leadStory", "news");
       return;
     }
-    const image = storyImageUrl(lead);
-    if (one("#leadStory").dataset.story === lead.title) return;
-    one("#leadStory").dataset.story = lead.title;
-    one("#leadStory").innerHTML = button(
-      "headline:0",
-      (image ? '<img referrerpolicy="no-referrer" alt="" src="' + esc(image) + '">' : art(0)) +
-        "<small>" +
-        esc(_catalystLabel(lead)) +
-        '</small><strong dir="auto">' +
-        esc(lead.title) +
-        "</strong>",
-      "cover",
-    );
-    const img = one(".cover img");
-    if (img)
-      img.onerror = () => {
-        img.remove();
-        one(".cover").insertAdjacentHTML("afterbegin", art(0));
-      };
+    // Only the current lead may use an editorial. Revisions require fresh approval.
+    const featured = lead.link === featuredURL &&
+      Object.entries(approvedStory).every(([key, value]) => lead[key] === value);
+    const identity = JSON.stringify([featured, lead.source, lead.link, lead.published_at,
+      lead.pub, lead.title, lead.desc, lead.image_url, lead.category, lead.catalyst]);
+    if (slot.dataset.story === identity) return;
+    slot.replaceChildren();
+    slot.dataset.story = identity;
+    if (featured) {
+      slot.innerHTML = `<a class="v3Art" target="_blank" rel="noopener noreferrer" href="${featuredURL}">
+        <img alt="" src="assets/news-cuba-illustration.png">
+        <span>איור שנוצר ב־AI</span>
+        <strong>ספינת הצי האמריקאי נצפתה מול קובה. מה השוק מחפש עכשיו?</strong>
+        </a>
+        <div class="v3Editorial">
+          <p><b>הדיווח</b> לפי CNBC, נוסעים בספינת תענוגות תיעדו ב־24 בדצמבר כלי שיט של הצי האמריקאי סמוך לחופי קובה.</p>
+          <p><b>הפרשנות שלנו</b> התיעוד לבדו לא מעיד שהתקבלה החלטה לתקוף. מבחינת חברות הספנות, הסימן שכדאי לחפש הוא שינוי בתעריפי הביטוח או בנתיבי ההפלגה. שם אפשר יהיה לראות אם המתיחות כבר עולה כסף.</p>
+          <div><span>CNBC · 26.12.2026 · 19:02 שעון ישראל</span><a target="_blank" rel="noopener noreferrer" href="${featuredURL}">לכתבה המקורית ↗</a></div>
+        </div>`;
+      const img = slot.querySelector("img");
+      img.onerror = () => { img.nextElementSibling.hidden = true; img.remove(); };
+      return;
+    }
+    // An unreviewed lead uses its own source text only.
+    const card = document.createElement("button");
+    card.className = "cover";
+    card.dataset.go = "headline:0";
+    const source = document.createElement("small");
+    source.textContent = lead.source || "חדשות";
+    const headline = document.createElement("strong");
+    headline.dir = "auto";
+    headline.textContent = lead.title;
+    card.append(source, headline);
+    const line = document.createElement("div");
+    line.className = "v3Editorial";
+    if (lead.desc) {
+      const desc = document.createElement("p");
+      desc.dir = "auto";
+      desc.textContent = lead.desc;
+      line.append(desc);
+    }
+    const meta = document.createElement("div");
+    const time = document.createElement("bdi");
+    const stamp = Date.parse(lead.published_at || lead.pub || "");
+    if (Number.isFinite(stamp)) {
+      time.textContent = new Intl.DateTimeFormat("he-IL", {
+        timeZone:"Asia/Jerusalem", dateStyle:"short", timeStyle:"short"
+      }).format(stamp) + " · שעון ישראל";
+      meta.append(time);
+    }
+    if (/^https:\/\//i.test(lead.link || "")) {
+      const original = document.createElement("a");
+      original.href = lead.link;
+      original.rel = "noopener noreferrer";
+      original.target = "_blank";
+      original.textContent = "לכתבה המקורית ↗";
+      meta.append(original);
+    }
+    line.append(meta);
+    slot.append(card, line);
   }
   function explain(text) {
     const match = profile.follow.filter((i) =>
@@ -1812,65 +1917,15 @@
       : info("אין אזכור ישיר לנכס ברשימת המעקב שלך.");
   }
   function radar() {
-    one("#wi-alerts").innerHTML =
-      profile.follow
-        .map((j) => {
-          const a = assets[j],
-            t = profile.thresholds[j],
-            p = a[2],
-            ready = num(p),
-            diff = t && ready ? (p / t - 1) * 100 : null;
-          const name = a[7],
-            head =
-              name +
-              (num(diff)
-                ? (diff < 0 ? " מתחת לרף " : diff > 0 ? " מעל לרף " : " ברף ") +
-                  fmt(t, Number.isInteger(t) ? 0 : a[4])
-                : ready
-                  ? " · " + signed(a[3])
-                  : failures.has("price" + j)
-                    ? " · אין מחיר זמין"
-                    : " · בטעינה");
-          const meta = num(diff)
-            ? "מרחק של " + fmt(Math.abs(diff), 1) + "%"
-            : quoteStatus(j, true) || dateLabel(data[j].at(-1)?.date);
-          const why = ready
-            ? "המחיר האחרון הוא " +
-              fmt(p, a[4]) +
-              " " +
-              a[6] +
-              ". " +
-              (num(diff)
-                ? "המרחק מהרף שבחרת הוא " + fmt(Math.abs(t - p), a[4]) + "."
-                : "אפשר לקבוע רף להשוואה מול המחיר האחרון.")
-            : "אין כרגע מחיר זמין.";
-          return (
-            '<div class="wi-event"><button data-row="' +
-            j +
-            '" aria-expanded="' +
-            (state.detail === j) +
-            '">' +
-            coin(j) +
-            "<span><strong>" +
-            head +
-            "</strong><small><b>" +
-            a[0] +
-            "</b>　" +
-            meta +
-            "</small></span>" +
-            I("chevron-down") +
-            '</button><div class="alertDetail" ' +
-            (state.detail === j ? "" : "hidden") +
-            "><p>" +
-            why +
-            "</p>" +
-            button("plot:" + j, "פתיחת גרף") +
-            button("limit:" + j, t ? "שינוי רף" : "הגדרת רף") +
-            "</div></div>"
-          );
-        })
-        .join("") || button("follow", "בחירת נכסים למעקב", "ghost");
+    const f=one('#localCard')
+    if(!f)return
+    try{const h=f.contentDocument?.querySelector('#radar')?.offsetHeight;if(h>0)f.style.height=h+'px'}catch{}
   }
+  window.addEventListener('message',e=>{
+    const f=one('#localCard')
+    if(f&&e.origin===location.origin&&e.source===f.contentWindow&&Number.isFinite(e.data?.waveCardHeight))radar()
+  })
+  window.addEventListener('pageshow',e=>{if(e.persisted){const f=one('#localCard');if(f)f.src='local-profile.html?card'}})
   function updatePeriod() {
     all("[data-window]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.window === state.period));
     const moves = profile.watch
@@ -2289,7 +2344,7 @@
       max = marketList ? 7 : 5,
       active = profile[type];
     popup(
-      marketList ? "רשימת השווקים" : "הרדאר שלי",
+      marketList ? "רשימת השווקים" : "תיק המסחר שלי",
       info(
         (marketList ? "בחר עד שבעה נכסים להצגה." : "בחר עד חמישה נכסים להתראות ולהסברים אישיים.") +
           " הבחירה נשמרת בתצוגה הנוכחית.",
@@ -2435,6 +2490,12 @@
         sort = (sort + 1) % 3;
         market();
         break;
+      case "tiles":
+        chartOpen = big = false;
+        layout();
+        openWidget("watch");
+        one('#wlist [aria-pressed="true"]')?.focus({preventScroll:true});
+        return;
       case "expand":
         big = !big;
         layout();
@@ -2853,74 +2914,6 @@
         classic = sessionStorage.getItem("wave.classic") === "1";
       } catch {}
       toggleView(classic);
-      const navIcons = {
-        welcome:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>',
-        brief:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></svg>',
-        risk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>',
-        macro:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>',
-        fx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>',
-        rates:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>',
-        commodities:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5"/><path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16"/><path d="M2 21h13"/><path d="M3 9h11"/></svg>',
-        hormuz:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.189V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>',
-        btcgold:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"/></svg>',
-        pcr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
-        housing:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
-        seasonality:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>',
-        sectors:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>',
-        breadth:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>',
-        research:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>',
-        "sector-research":
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>',
-        "btc-bb-research":
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/></svg>',
-        catalysts:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
-        mover:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>',
-        institutions:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>',
-        confluence:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>',
-        earnings:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg>',
-        correlation:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
-        "comm-flows":
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>',
-        ev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
-        crypto:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg>',
-        scanner:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>',
-        backtest:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>',
-        ideas:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
-        "uber-tracker":
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
-        sources:
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
-      };
-      document.querySelectorAll("#navPanel .nav-item[data-page]").forEach((item) => {
-        const icon = navIcons[item.dataset.page];
-        if (!icon) return;
-        const node = document.createElement("span");
-        node.className = "homeNavGlyph";
-        node.innerHTML = icon;
-        item.prepend(node);
-      });
       const launcher = document.querySelector(".wave-search-launch");
       if (launcher) launcher.setAttribute("aria-label", "חיפוש בטרמינל");
       if (typeof syncMobileDrawerTop === "function") syncMobileDrawerTop();
