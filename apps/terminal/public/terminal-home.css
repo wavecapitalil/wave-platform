@@ -2578,19 +2578,19 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
-  padding: 0 0 14px;
+  padding: 0 0 10px;
   background: var(--hero);
   text-align: start;
 }
 .paper img {
   display: block;
   width: 100%;
-  height: clamp(124px, 40cqi, 216px);
+  height: clamp(76px, 23cqi, 124px);
   object-fit: contain;
   background: #091522;
 }
 .wstage .paper small {
-  padding: 8px 14px 0;
+  padding: 3px 14px 0;
   font-size: 13px;
   color: var(--mid);
 }
