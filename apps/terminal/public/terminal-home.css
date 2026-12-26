@@ -3685,3 +3685,63 @@
   .wstage .wperiods .wdemo {line-height:15px;min-height:15px;}
   .wstage .liveValue small {font-size:9px;}
 }
+
+/* Market overview: keep secondary labels legible in both themes. */
+.wnew {
+  --price-tag: light-dark(#165abd, #89c6ff);
+  --price-text: light-dark(white, #0a2037);
+}
+.wnew:not(.light), .wnew:not(.light) .wi-module {
+  --dim: #fff;
+  --mid: #fff;
+  --surface: #101e32;
+  --line: #293d55;
+  --softer: #24354b;
+}
+.wnew:not(.light) .wplot {
+  --blue: #78baff;
+}
+.wstage .marketLead {
+  margin: 0 0 18px;
+  font: 700 clamp(20px, 2vw, 30px)/1.35 Heebo, sans-serif;
+  text-wrap: balance;
+}
+.wnew:not(.light) .wplot { background: linear-gradient(155deg,#142b48,#0f1c30 66%); }
+.wstage .wtitle h3 { font-size: 17px; }
+.wstage .liveValue small { font-size: 12px; white-space: normal; text-align: end; }
+.wstage .wrow .wchg {
+  border-radius: 6px;
+  padding: 4px 2px;
+  justify-content: center;
+}
+.wrow .wchg:is(.wup,.wdown) { background: color-mix(in srgb,currentColor 12%,transparent); }
+.wnew:not(.light) .wrow[aria-pressed="true"] { background: #203d60; }
+.wstage .wrow { min-height: 48px; }
+.wstage .meter svg { height: 110px; }
+.wstage .meter span { font: 650 16px/1.3 Heebo,sans-serif; }
+.wstage .meter span.wup { color: var(--up); }
+.wstage .meter span.wdown { color: var(--down); }
+.wstage .meter small { color: var(--dim); font: 500 14px/1.45 Heebo,sans-serif; text-align: center; }
+.wstage .eventRow { gap: 8px; padding-inline: 12px; }
+.wstage .eventRow b { font-size: 15px; }
+.wstage .importance {
+  white-space: nowrap;
+  font: 600 12px/1.5 Heebo,sans-serif;
+  border-radius: 5px;
+  padding: 2px 6px;
+  color: light-dark(#823900,#ffcc87);
+  background: light-dark(#fff0d5,#422f24);
+}
+.wstage .cover small { background: #184478; color: white; font-size: 13px; }
+.wstage .cover strong { font-size: 21px; line-height: 1.25; }
+@container module (min-width: 431px) {
+  .wstage .wrow { font-size: 15px; grid-template-columns: 90px minmax(32px,1fr) 90px 78px; }
+  .wstage .wquote strong { font-size: 38px; }
+}
+@container module (max-width: 355px) {
+  .wstage .wrow { padding-inline: 7px; grid-template-columns: 76px minmax(0,1fr) 78px 65px; }
+  .wstage .wrow .wspark { min-width: 0; width: 100%; }
+  .wstage .eventRow { display:grid; grid-template-columns: 1fr auto; gap: 3px 8px; }
+  .eventRow .importance { grid-column:1; grid-row:2; justify-self:start; }
+  .eventRow time { grid-column:2; grid-row:1; }
+}
