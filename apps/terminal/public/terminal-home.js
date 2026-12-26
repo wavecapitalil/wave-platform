@@ -55,7 +55,7 @@
   const shadow = host.attachShadow({ mode: "open" });
   const sheet = document.createElement("link");
   sheet.rel = "stylesheet";
-  sheet.href = "terminal-home.css?v=20261223.3";
+  sheet.href = "terminal-home.css?v=20261226.1";
   shadow.innerHTML = `<div id="wave-desk" lang="he">
       <div class="wstage" dir="rtl">
         <div class="wnew" aria-label="סביבת העבודה של Wave">
@@ -66,6 +66,7 @@
 <div class="wactions"><button class="ghost wtheme" data-go="theme" aria-label="מצב תאורה"></button><button class="ghost smalltool" data-go="search" aria-label="חיפוש בשווקים"></button><button class="ghost" data-go="profile" aria-label="בחירת תצוגה"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span id="profileName">תצוגה</span><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
 <button class="ghost" id="edit" data-go="edit" aria-label="התאמה אישית"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg><span>התאמה אישית</span></button>
 <button class="wbrief" data-go="brief"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>לבריף המלא</button></div></div>
+<h3 class="marketLead" hidden></h3>
 <div id="editbar" hidden><strong>עריכת דף הבית</strong><span>גרור כרטיס או שנה את הסדר והגודל בכפתורים</span><button class="ghost" data-go="choose">הוספה והסתרה</button><button class="ghost" data-go="cancel">ביטול</button><button class="blue" data-go="edit">שמירה</button></div>
 <div id="board"><div id="box-chart" data-box="chart" class="module"><div class="edittools" hidden></div><div class="piece">                <section class="wpane wplot" aria-label="גרף הנכס הנבחר">
                   <div class="wplottop"><div class="wselection" id="wselection" aria-live="polite"></div>
@@ -532,7 +533,7 @@
   new ResizeObserver(() => {
     if (board.clientWidth !== lastWidth) {
       lastWidth = board.clientWidth;
-      layout();
+      requestAnimationFrame(layout);
     }
   }).observe(board);
   function openWidget(k) {
@@ -1246,6 +1247,7 @@
         sources(
           "risk",
           "תיאבון לסיכון · Wave",
+          "השינוי מוצג בנקודות ביחס לקריאה שנשמרה בביקור הקודם בדפדפן הזה. " +
           Object.entries(d.score.signals || {})
             .map(
               ([key, s]) =>
@@ -1293,7 +1295,27 @@
     );
   }
 
+  function marketLead() {
+    const lead = one(".marketLead");
+    const ids = [1, 0].filter((i) =>
+      num(assets[i][3]) && !interrupted.has(i) && validDate(tape.get(i)?.date)
+    );
+    const date = ids.map((i) => tape.get(i).date).sort().at(-1);
+    const parts = ids.filter((i) => tape.get(i).date === date).map((i) => {
+      const pct = assets[i][3];
+      const direction = Math.abs(pct) < 0.005 ? "ללא שינוי" :
+        (pct > 0 ? "בעלייה של " : "בירידה של ") + fmt(Math.abs(pct)) + "%";
+      return assets[i][0] + " " + direction;
+    });
+    lead.hidden = !parts.length;
+    const summary = parts.join("  ·  ") + (date && date !== new Date().toISOString().slice(0, 10) ? " (" + dateLabel(date) + ")" : "");
+    if (lead.textContent !== summary) {
+      lead.textContent = summary;
+      sources("headline", "תמונת השוק", summary ? dateLabel(date) + " · שינוי ביחס לסגירה הקודמת · " + summary : "אין נתונים");
+    }
+  }
   function market() {
+    marketLead();
     const ids = profile.watch.slice();
     if (sort) ids.sort((i, j) => (sort === 1 ? 1 : -1) * ((assets[j][3] ?? 0) - (assets[i][3] ?? 0)));
     one("#wlist").style.gridTemplateRows =
@@ -1470,7 +1492,7 @@
           top +
           "V" +
           bot +
-          '" stroke="var(--softer)" stroke-width=".7" opacity=".76" stroke-dasharray="2 5"/>';
+          '" stroke="var(--softer)" stroke-width=".7" opacity=".48" stroke-dasharray="2 5"/>';
       html += txt(
         x,
         H - 5,
@@ -1547,8 +1569,8 @@
       (yEnd - 10) +
       '" rx="4" width="' +
       (W - right - 8) +
-      '" height="20" fill="#2566d7"/>' +
-      txt((right + 8 + W) / 2, yEnd + 3.7, valueTag, "middle", "#fff") +
+      '" height="20" fill="var(--price-tag)"/>' +
+      txt((right + 8 + W) / 2, yEnd + 3.7, valueTag, "middle", "var(--price-text)") +
       '<g id="wcross" visibility="hidden"><path d="M0 ' +
       top +
       "V" +
@@ -1602,6 +1624,15 @@
       return;
     }
     const v = values.risk.score.composite,
+      regime = typeof riskScoreToLabel === "function" ? riskScoreToLabel(v) : "",
+      label = {
+        "EXTREME RISK-OFF": "תיאבון נמוך מאוד לסיכון",
+        "RISK-OFF": "תיאבון נמוך לסיכון",
+        NEUTRAL: "תיאבון ניטרלי לסיכון",
+        "RISK-ON": "תיאבון מוגבר לסיכון",
+        "EXTREME RISK-ON": "תיאבון גבוה מאוד לסיכון",
+      }[regime] || "תיאבון לסיכון",
+      tone = regime.endsWith("-ON") ? "wup" : regime.endsWith("-OFF") ? "wdown" : "",
       a = (v / 100 - 1) * Math.PI;
     one("#gauge").innerHTML = button(
       "risk",
@@ -1613,9 +1644,8 @@
         (109 + 98 * Math.sin(a)) +
         '" fill="var(--ink)" stroke="var(--surface)" stroke-width="3" r="8"/><g text-anchor="middle" fill="var(--dim)" font-size="13"><text x="17" y="125">0</text><text x="213" y="125">100</text><text x="115" y="112">מתוך 100</text><text fill="var(--ink)" x="115" y="89" font-size="44" font-weight="650">' +
         v +
-        "</text></g></svg><span>תיאבון לסיכון <b>·</b> " +
-        riskDelta(v) +
-        "</span>",
+        '</text></g></svg><span class="' + tone + '">' + label + "</span><small>" +
+        riskDelta(v) + "</small>",
       "meter",
     );
   }
@@ -1688,9 +1718,15 @@
     vix_term_structure: "מבנה התנודתיות",
   };
   const riskDelta = (v) => {
-    const diff = num(previous.risk) ? v - previous.risk : null;
-    if (diff) return (diff > 0 ? "עלייה של " : "ירידה של ") + fmt(Math.abs(diff), 0) + " מהביקור האחרון";
-    return dateLabel(values.risk.meta?.calculated_at?.slice(0, 10)) || "לכל הרכיבים";
+    const prev = previous.risk;
+    if (!num(prev)) {
+      const date = dateLabel(values.risk.meta?.calculated_at?.slice(0, 10));
+      return date ? "נכון ל־" + date : "לכל הרכיבים";
+    }
+    if (prev === v) return "ללא שינוי מאז הביקור האחרון";
+    const delta = Number((v - prev).toFixed(4));
+    return 'שינוי אחרון <bdi dir="ltr">' + (delta > 0 ? "+" : "") + delta +
+      '</bdi> נק׳<br>מ־' + prev + " ל־" + v + " מאז הביקור האחרון";
   };
   function calendar() {
     const root = one("#eventsToday");
@@ -1722,12 +1758,11 @@
         .map(([e, i]) =>
           button(
             "event:" + i,
-            '<i class="' +
-              (e.impact === "High" ? "high" : "") +
-              '"></i><b dir="auto">' +
+            '<b dir="auto">' +
               esc(e.title) +
-              "</b><time>" +
-              eventTime(e) +
+              "</b>" +
+              (e.impact === "High" ? '<em class="importance">חשיבות גבוהה</em>' : "") +
+              "<time>" + eventTime(e) +
               "</time>",
             "eventRow",
           ),
