@@ -23,4 +23,6 @@ const details=el('details');details.append(el('summary','','פתיחת תמלו�
 }catch(e){host.replaceChildren(el('p','status','שגיאה בטעינת קובץ מקור '+source+': '+e.message))}}
 lessons.forEach((v,i)=>{let b=el('button','',v[0]+' — '+v[1]);b.append(el('small','',i<5?'חלק א׳':'חלק ב׳'));b.onclick=()=>show(i);nav.append(b)});const initial=Number(new URLSearchParams(location.search).get('lesson'));show(initial>=1&&initial<=12?initial-1:0);
 })();
-</script></body></html>
+</script>
+<div style="text-align:center;font:13px/1.8 sans-serif;padding:16px 0"><a style="color:inherit" href="terms.html">תנאי שימוש</a><br><a style="color:inherit" dir="ltr" href="https://yogiweb-studio.vercel.app/" target="_blank" rel="noopener">Built by Yogi</a></div>
+</body></html>

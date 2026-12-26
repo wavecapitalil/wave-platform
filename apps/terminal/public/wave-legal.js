@@ -21,6 +21,12 @@
     var nav = document.createElement('nav'); nav.setAttribute('aria-label', T.label);
     T.links.forEach(function (l) { var a = document.createElement('a'); a.href = l[0]; a.textContent = l[1]; nav.appendChild(a); });
     box.appendChild(nav);
+    var credit = document.createElement('a');
+    credit.href = 'https://yogiweb-studio.vercel.app/';
+    credit.target = '_blank'; credit.rel = 'noopener'; credit.dir = 'ltr';
+    credit.textContent = 'Built by Yogi';
+    credit.style.cssText = 'display:inline-block;margin-top:10px';
+    box.appendChild(credit);
   }
   render(he);
   var prevLang = window.onLangChange;   // follow the platform's language button (i18n.js)
