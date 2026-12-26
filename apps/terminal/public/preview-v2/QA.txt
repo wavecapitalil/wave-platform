@@ -1,4 +1,4 @@
-Local chart ready (ms) 216
+Local chart ready (ms) 201
 320 320
 375 375
 390 390
