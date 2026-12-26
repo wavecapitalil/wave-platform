@@ -9,4 +9,6 @@ document.getElementById('progress-label').textContent='הושלמו '+count+' מ
 document.querySelectorAll('.unit-nav').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.unit-nav').forEach(n=>n.classList.remove('active'));a.classList.add('active');const section=document.getElementById(a.getAttribute('href').slice(1));if(!section)return;const button=section.querySelector('.unit-toggle'),panel=document.getElementById(button.getAttribute('aria-controls'));panel.hidden=false;button.setAttribute('aria-expanded','true');}));
 // Legacy link #unit-5 now points to part B within merged unit 4.
 if(location.hash==='#unit-5'){const merged=document.getElementById('unit-4'),button=merged.querySelector('.unit-toggle');document.getElementById('panel-4').hidden=false;button.setAttribute('aria-expanded','true');}
-})();</script><script src="wave-back.js" defer></script></body></html>
+})();</script><script src="wave-back.js" defer></script>
+<div style="text-align:center;font:13px/1.8 sans-serif;padding:16px 0"><a style="color:inherit" href="terms.html">תנאי שימוש</a><br><a style="color:inherit" dir="ltr" href="https://yogiweb-studio.vercel.app/" target="_blank" rel="noopener">Built by Yogi</a></div>
+</body></html>
