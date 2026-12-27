@@ -76,16 +76,16 @@ async def check(browser, name, width, height, lang="he"):
         await menu.click()
     research_link = page.locator("#items-equities [data-page=research]")
     async def open_research():
-        if width <= 800:
-            group = panel.locator(".wmGroup[data-key=equities]")
-            await group.wait_for(state="visible")
-            if await group.get_attribute("aria-expanded") != "true":
-                await group.click()
-            assert await group.get_attribute("aria-expanded") == "true"
-            label = await research_link.locator("[data-i18n]").first.text_content()
-            await panel.locator("#wm-equities .wmLink").filter(has_text=label.strip()).first.click()
-        else:
-            await research_link.click()
+        if width > 800 and await panel.locator("#wmDrawer.wmSmall").count():
+            await panel.locator(".wmBrand").focus()
+            await page.keyboard.press("Enter")
+        group = panel.locator(".wmGroup[data-key=equities]")
+        await group.wait_for(state="visible")
+        if await group.get_attribute("aria-expanded") != "true":
+            await group.click()
+        assert await group.get_attribute("aria-expanded") == "true"
+        label = await research_link.locator("[data-i18n]").first.text_content()
+        await panel.locator("#wm-equities .wmLink").filter(has_text=label.strip()).first.click()
     await open_research()
     valuation_link = page.locator("#er-tab-valuation")
     await valuation_link.scroll_into_view_if_needed()
