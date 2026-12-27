@@ -61,14 +61,28 @@ async def check(browser, name, width, height, lang="he"):
         await page.evaluate("window.dispatchEvent(new Event('resize'))")
         await page.wait_for_timeout(200)
         assert await menu.get_attribute("aria-expanded") == "true"
-        await page.wait_for_function("""() => Math.abs(document.querySelector('#navPanel').getBoundingClientRect().right-document.querySelector('#navBackdrop').getBoundingClientRect().left)<1""")
-        bounds=await page.evaluate("""() => ({panel:document.querySelector('#navPanel').getBoundingClientRect().right,backdrop:document.querySelector('#navBackdrop').getBoundingClientRect().left})""")
-        assert abs(bounds["panel"]-bounds["backdrop"]) <= 1, bounds
-        await page.locator("#navBackdrop").click(position={"x":5,"y":5})
+        # The floating mobile drawer sits over a full-width dismiss layer.
+        await page.wait_for_function("""() => {
+            const panel = document.querySelector('#navPanel').getBoundingClientRect();
+            const backdrop = document.querySelector('#navBackdrop').getBoundingClientRect();
+            const rtl = document.documentElement.dir === 'rtl';
+            const gap = rtl ? backdrop.right-panel.right : panel.left-backdrop.left;
+            return Math.abs(gap-9)<1 && backdrop.left===0 && backdrop.right===innerWidth
+                && panel.left>0 && panel.right<innerWidth;
+        }""")
+        outside = 5 if lang == "he" else width - 5
+        await page.locator("#navBackdrop").click(position={"x":outside,"y":55})
         assert await panel.get_attribute("aria-hidden") == "true"
         await menu.click()
     research_link = page.locator("#items-equities [data-page=research]")
-    await research_link.click()
+    if width <= 800:
+        group = panel.locator(".wmGroup[data-key=equities]")
+        await group.click()
+        assert await group.get_attribute("aria-expanded") == "true"
+        label = await research_link.locator("[data-i18n]").first.text_content()
+        await panel.locator("#wm-equities .wmLink").filter(has_text=label.strip()).first.click()
+    else:
+        await research_link.click()
     valuation_link = page.locator("#er-tab-valuation")
     await valuation_link.scroll_into_view_if_needed()
     await page.screenshot(path=str(OUT / f"{name}-menu.png"), full_page=True)

@@ -1,4 +1,5 @@
 @media(max-width:800px){
+#navBackdrop.nav-backdrop{left:0!important;right:0!important}
 html[dir=rtl] #navPanel.collapsed:not(.wmReady){left:auto!important;right:9px!important;transform:translateX(112%)!important}
 #navPanel:has(#wmDrawer.wmSmall){width:68px!important}
 #navPanel.wmReady,#navPanel.wmReady.collapsed{
