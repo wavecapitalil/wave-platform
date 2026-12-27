@@ -1,0 +1,77 @@
+@media(max-width:800px){
+html[dir=rtl] #navPanel.collapsed:not(.wmReady){left:auto!important;right:9px!important;transform:translateX(112%)!important}
+#navPanel:has(#wmDrawer.wmSmall){width:68px!important}
+#navPanel.wmReady,#navPanel.wmReady.collapsed{
+ --ice:#dbf1ff;--rail:50px;
+ left:9px!important;right:auto!important;top:calc(var(--wave-mobile-drawer-top,92px) + 7px)!important;
+ bottom:max(9px,env(safe-area-inset-bottom),var(--wm-keyboard,0px))!important;width:min(366px,94vw)!important;max-width:none!important;
+ border:0!important;border-radius:25px!important;overflow:hidden!important;padding:0!important;margin:0!important;
+ background:radial-gradient(ellipse at 85% 0,#194671bf,transparent 55%),linear-gradient(#10263bf7,#071527fa)!important;
+ box-shadow:inset 0 0 0 1px #acdfff42,0 12px 38px #0008!important;backdrop-filter:blur(18px);
+ transition:transform .23s ease-out,opacity .18s,width .24s ease!important;
+}
+html[dir=rtl] #navPanel.wmReady{right:9px!important;left:auto!important}
+body:has(#navPanel.wmReady:not(.collapsed)) #waveTutorLauncher{visibility:hidden!important}
+#wmDrawer .wmSearch input[type=search]{background:transparent!important;box-shadow:none!important}
+html[dir=rtl] #navPanel.wmReady.collapsed{transform:translateX(112%)!important}
+#navPanel.wmReady>:not(#wmDrawer){display:none!important}
+#wmDrawer{display:flex;flex-direction:row-reverse;width:100%;height:100%;min-height:0;flex:1;color:white;font:16px/1.28 Arial,sans-serif;text-align:start}
+#wmDrawer *{box-sizing:border-box}
+#wmDrawer :is(button,a){appearance:none;font:inherit;color:inherit;letter-spacing:normal;display:flex;align-items:center;text-decoration:none;min-height:44px;min-width:44px;padding:0;justify-content:center;cursor:pointer;border:0;border-radius:14px;background:none;text-align:start;touch-action:manipulation}
+#wmDrawer button:active{opacity:.75}
+#wmDrawer :focus-visible{outline:2px solid #439bef;outline-offset:-3px}
+#wmDrawer svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#wmDrawer .wmRail{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--ice);color:#123252;flex:0 0 var(--rail);padding:6px 0;overflow:auto;scrollbar-width:none}
+#wmDrawer .wmRail :is(.wmFold,[aria-pressed=true]){background:#143b68;color:#fff;border-radius:50%}
+#wmDrawer .wmExit{margin-top:auto}
+#wmDrawer .wmBody{display:flex;flex-direction:column;min-width:0;flex:1;overflow:hidden}
+#wmDrawer .wmTop,#wmDrawer .wmBottom,#wmDrawer .wmSearch{margin:5px 11px;flex:none;display:flex;align-items:center}
+#wmDrawer .wmBrand{font:bold 14px Arial;letter-spacing:1.5px;gap:10px;padding-inline:6px}
+#wmDrawer .wmBrand svg{width:34px;height:30px;stroke:#80ddff;stroke-width:3}
+#wmDrawer .wmSearch{background:#00122e66;box-shadow:inset 0 0 0 1px #96c8ff4d;border-radius:14px;margin-top:0}
+#wmDrawer input{background:none;border:none;color:white;min-width:0;font:16px Arial;padding:0 4px;flex:1;height:44px}
+#wmDrawer input::placeholder{color:#fff}
+#wmDrawer .wmList{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:14px 0 15px;min-height:0}
+#wmDrawer .wmSection{margin-bottom:6px}
+#wmDrawer :is(.wmGroup,.wmUtility){width:calc(100% - 22px);margin-inline:11px;justify-content:start;gap:11px;min-height:46px;padding:5px 12px;background:linear-gradient(110deg,#b4dfff04,#a5d7ff12);font-weight:bold;position:relative;isolation:isolate}
+#wmDrawer .wmGroup svg:last-child{margin-inline-start:auto;width:17px;transform:rotate(90deg);transition:transform .23s}
+#wmDrawer[dir=ltr] .wmGroup svg:last-child{transform:rotate(-90deg)}
+#wmDrawer .wmGroup.wmOn svg:last-child{transform:none}
+#wmDrawer .wmGroup.wmOn{color:#102d49;background:var(--ice);margin-inline-end:0;width:calc(100% - 11px);padding-inline-end:23px;border-end-end-radius:0;border-start-end-radius:0;border-start-start-radius:24px;border-end-start-radius:24px}
+#wmDrawer[dir=rtl] .wmGroup.wmOn{border-radius:0 24px 24px 0!important}
+#wmDrawer[dir=ltr] .wmGroup.wmOn{border-radius:24px 0 0 24px!important}
+#wmDrawer .wmGroup.wmOn:before,#wmDrawer .wmGroup.wmOn:after{content:"";position:absolute;inset-inline-end:0px;width:14px;height:14px;bottom:100%;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--ice) 14px);pointer-events:none}
+#wmDrawer .wmGroup.wmOn:after{top:100%;transform:scaleY(-1)}
+#wmDrawer[dir=ltr] .wmGroup.wmOn:before{transform:scaleX(-1)}
+#wmDrawer[dir=ltr] .wmGroup.wmOn:after{transform:scale(-1)}
+#wmDrawer .wmGroup:has(.wmInk){background:transparent}
+#wmDrawer .wmInk{pointer-events:none;position:absolute;inset:0;background:var(--ice);border-radius:inherit;z-index:-1}
+#wmDrawer .wmWrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .23s ease}
+#wmDrawer .wmOn+.wmWrap{grid-template-rows:1fr}
+#wmDrawer .wmBox{overflow:hidden;min-height:0;border-inline-start:1px solid #7195b978;margin-inline:33px 9px}
+#wmDrawer .wmLine,#wmDrawer .wmHead{display:flex;align-items:center;justify-content:space-between;margin-inline:10px 4px}
+#wmDrawer .wmLink{flex:1;justify-content:start;padding:5px 9px;font-size:15px;overflow-wrap:anywhere}
+#wmDrawer .wmLink[aria-current]{color:#80e1ff;font-weight:bold}
+#wmDrawer .wmPin svg{width:17px;color:#b7d2ee}
+#wmDrawer .wmPin[aria-pressed=true] svg{fill:#81dfff;color:#81dfff}
+#wmDrawer .wmEmpty{padding:18px;line-height:1.6}
+#wmDrawer .wmBottom{border-top:1px solid #b5d8ff22;padding-top:5px}
+#wmDrawer .wmAccount{gap:10px;font-weight:bold;font-size:15px}
+#wmDrawer .wmAccount svg{width:42px;height:42px;padding:10px;border-radius:50%;background:#183e65}
+#wmDrawer small{display:block;font-size:13px;color:#b9ddff;font-weight:400}
+#wmDrawer .wmTinyExit{display:none}
+#wmDrawer.wmSmall .wmGroup:before,#wmDrawer.wmSmall .wmGroup:after,#wmDrawer.wmSmall :is(.wmRail,span,input,.wmGroup svg:last-child,.wmWrap){display:none}
+#wmDrawer.wmSmall :is(.wmGroup,.wmUtility,.wmBrand){margin-inline:auto;width:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}
+#wmDrawer.wmSmall .wmBottom{flex-direction:column}
+#wmDrawer.wmSmall .wmTinyExit{display:flex}
+@media(max-height:555px){
+ #wmDrawer .wmTop,#wmDrawer .wmBottom small{display:none}
+ #wmDrawer.wmSmall .wmTop{display:flex}
+ #wmDrawer .wmSearch{margin-top:4px}
+ #wmDrawer .wmBottom{margin-block:0;padding:0}
+ #wmDrawer.wmSmall .wmBottom{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #navPanel.wmReady,#navPanel.wmReady.collapsed,#wmDrawer *{transition:none!important;animation:none!important}
+}
+}
