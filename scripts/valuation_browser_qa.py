@@ -75,14 +75,18 @@ async def check(browser, name, width, height, lang="he"):
         assert await panel.get_attribute("aria-hidden") == "true"
         await menu.click()
     research_link = page.locator("#items-equities [data-page=research]")
-    if width <= 800:
-        group = panel.locator(".wmGroup[data-key=equities]")
-        await group.click()
-        assert await group.get_attribute("aria-expanded") == "true"
-        label = await research_link.locator("[data-i18n]").first.text_content()
-        await panel.locator("#wm-equities .wmLink").filter(has_text=label.strip()).first.click()
-    else:
-        await research_link.click()
+    async def open_research():
+        if width <= 800:
+            group = panel.locator(".wmGroup[data-key=equities]")
+            await group.wait_for(state="visible")
+            if await group.get_attribute("aria-expanded") != "true":
+                await group.click()
+            assert await group.get_attribute("aria-expanded") == "true"
+            label = await research_link.locator("[data-i18n]").first.text_content()
+            await panel.locator("#wm-equities .wmLink").filter(has_text=label.strip()).first.click()
+        else:
+            await research_link.click()
+    await open_research()
     valuation_link = page.locator("#er-tab-valuation")
     await valuation_link.scroll_into_view_if_needed()
     await page.screenshot(path=str(OUT / f"{name}-menu.png"), full_page=True)
@@ -162,7 +166,7 @@ async def check(browser, name, width, height, lang="he"):
     assert "331,839" in await page.locator("#vw-history-context").inner_text()
     # Return through another real menu item and reopen valuation in the same shell.
     if width <= 800: await menu.click()
-    await page.locator('#items-equities [data-page="research"]').click()
+    await open_research()
     assert await page.locator("#page-research").is_visible()
     assert not page.url.endswith("#valuation")
     await valuation_link.click()
