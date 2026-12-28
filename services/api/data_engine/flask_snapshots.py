@@ -281,6 +281,7 @@ def collect_flask_route(spec: RouteSpec):
             if spec.path=="/api/cohort-prices" and len(payload)<len(COHORT_REP):
                 raise ValueError("Missing representative chart, retaining prior history")
             source = "DeFiLlama" if spec.path in ("/api/onchain-kpi","/api/cohort-prices") else "CoinGecko"
+            observed = None
             if spec.path=="/api/token-detail":
                 fallback=bool(payload.get("profile_unavailable"))
                 source="DeFiLlama daily history" if payload.get("history_only") else "CoinGecko · DeFiLlama daily history"
@@ -290,7 +291,6 @@ def collect_flask_route(spec: RouteSpec):
                 source="DeFiLlama"
                 fallback=True
                 observed=datetime.fromtimestamp(min(x["as_of"] for g in payload for x in g["coins"]),UTC).isoformat()
-            observed = None
         if spec.path=="/api/ticker-mover" and payload.get("error"):
             if not payload.get("price") and not payload.get("sources"):
                 raise ValueError("No raw mover data")
