@@ -59,3 +59,14 @@ html[data-wc] body.wcReport{color:var(--c-ink)}
 html[data-wc] body.wcReport .block{background:var(--c-pane);border-color:var(--c-frame);box-shadow:var(--c-shade);backdrop-filter:var(--c-filter)}
 html[data-wc] body.wcReport :is(h1,h2,h3,td,th,p,.commentary){color:var(--c-ink)}
 @media print{html[data-wc] body.wcReport,html[data-wc] body.wcReport *{background:white!important;color:black!important;box-shadow:none!important}}
+
+/* Midnight drawer: the active tab, curved joins and utility rail share a surface. */
+html[data-wc=midnight] #navPanel.wmReady #wmDrawer{--ice:#19364a}
+html[data-wc=midnight] #wmDrawer .wmRail{color:var(--c-ink)}
+html[data-wc=midnight] #wmDrawer .wmGroup.wmOn,
+html[data-wc=midnight] #wmDrawer .wmLink[aria-current],
+html[data-wc=midnight] #wmDrawer .wmBrand svg{color:var(--c-hi)}
+html[data-wc=midnight] #wmDrawer .wmBrand svg{stroke:currentColor}
+html[data-wc=midnight] #wmDrawer .wmRail :is(.wmFold,[aria-pressed=true]){background:#0b2233;color:var(--c-hi);box-shadow:inset 0 0 0 1px #54edd24d}
+html[data-wc=midnight] #navPanel.wmReady #wmDrawer .wmRail button:hover{background:#245260;color:var(--c-ink)}
+html[data-wc=midnight] #wmDrawer :focus-visible{outline-color:var(--c-hi)}
