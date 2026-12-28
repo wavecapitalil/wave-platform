@@ -1,6 +1,8 @@
 """Crypto dashboard, cohort, token-detail and on-chain routes."""
 
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+import time, threading, math, re
 import requests
 import xml.etree.ElementTree as ET
 
@@ -73,6 +75,50 @@ def crypto_global():
         return jsonify({'error': str(e)})
 
 
+_basket_lock = threading.Lock()
+_basket_ids = sorted({i for ids in COHORT_COINS.values() for i in ids} | set(COHORT_REP.values()))
+
+
+@lru_cache(maxsize=12)
+def _basket_prices(day_count, slot):
+    now = slot*300
+    target=now-day_count*86400
+    endpoint="historical/"+str(target) if day_count else "current"
+    keys=",".join("coingecko:"+coin for coin in _basket_ids)
+    r=requests.get("https://coins.llama.fi/prices/"+endpoint+"/"+keys,timeout=16)
+    r.raise_for_status()
+    values={}
+    for symbol, row in r.json()["coins"].items():
+        if (symbol.removeprefix("coingecko:") in _basket_ids
+                and abs(row.get("timestamp",0)-target)<3600
+                and row.get("confidence",0)>=0.9 and row.get("price",0)>0
+                and math.isfinite(row["price"]) and re.fullmatch(r"[A-Za-z0-9.-]{1,20}",row.get("symbol",""))):
+            values[symbol.removeprefix("coingecko:")]=row
+    return values
+
+
+def _basket_fallback(period):
+    slot=int(time.time()/300)
+    with _basket_lock:
+        latest=_basket_prices(0,slot)
+        earlier=_basket_prices({"24h":1,"7d":7,"30d":30,"1y":365}[period],slot)
+    groups=[]
+    for cohort, ids in COHORT_COINS.items():
+        coins=[]
+        for cid in ids:
+            if cid not in latest or cid not in earlier:
+                continue
+            curr=latest[cid]
+            coins.append({"id":cid,"name":curr["symbol"],"price":curr["price"],"mcap_b":None,
+                          "change":round((curr["price"]/earlier[cid]["price"]-1)*100,2),"as_of":curr["timestamp"]})
+        if coins:
+            groups.append({"cohort":cohort,"coins":coins,"n":len(coins),"expected":len(ids),
+                           "source":"DeFiLlama","change":round(sum(x["change"] for x in coins)/len(coins),2)})
+    if not groups:
+        raise ValueError("No timestamped comparisons")
+    return sorted(groups,key=lambda x:x["change"],reverse=True)
+
+
 @bp.route('/api/cohort-performance')
 def cohort_performance():
     import time as _t
@@ -123,15 +169,13 @@ def cohort_performance():
         _cohort_perf_cache[cache_key] = result
         _cohort_perf_cache[cache_key + '_ts'] = _t.time()
         return jsonify(result)
-    except Exception as e:
-        return jsonify({'error': str(e)})
+    except Exception:
+        try:
+            return jsonify(_basket_fallback(period))
+        except Exception:
+            return jsonify({"error":"No recent cohort data"}),503
 
 
-from functools import lru_cache
-import time
-
-
-import threading
 _chart_locks={key:threading.Lock() for key in COHORT_REP.values()}
 
 
@@ -402,7 +446,17 @@ def token_detail():
                 result["price_change_"+period]=row.get("price_change_percentage_"+period+"_in_currency")
             return jsonify(result)
         except Exception:
-            return jsonify({"error":"Token data unavailable"}),503
+            try:
+                if coin_id not in COHORT_REP.values():
+                    raise ValueError("Not a representative")
+                history=_daily_prices(coin_id,30)
+                if len(history)<2:
+                    raise ValueError("No history")
+                return jsonify({"id":coin_id,"symbol":coin_id.upper(),"name":coin_id.title(),
+                                "categories":[],"profile_unavailable":True,"history_only":True,
+                                "price":history[-1][1],"prices_30d":history,"as_of":history[-1][0]})
+            except Exception:
+                return jsonify({"error":"Token data unavailable"}),503
 
 
 from urllib.parse import urlsplit

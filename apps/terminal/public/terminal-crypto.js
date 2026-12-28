@@ -227,7 +227,7 @@ function showCohortBreakdown(cohortData){
       + '<div class="cd-token-name">'+sym+'</div>'
       + '<div class="cd-token-sym">'+safeId+'</div>'
       + '<div class="cd-token-chg" style="color:'+col+'">'+fmtPct(c.change)+'</div>'
-      + '<div class="cd-token-meta">$'+priceStr+' · $'+c.mcap_b+'B</div>'
+      + '<div class="cd-token-meta">$'+priceStr+(c.mcap_b==null?'':' · $'+c.mcap_b+'B')+'</div>'
       + '</div>';
   }
 
@@ -237,9 +237,9 @@ function showCohortBreakdown(cohortData){
   var html = '<div class="cd-drill-panel">'
     + '<div class="cd-drill-header">'
     + '<div>'
-    + '<span class="cd-drill-title">'+cohortData.cohort+' — '+coins.length+' tokens</span>'
+    + '<span class="cd-drill-title">'+cohortData.cohort+' — '+coins.length+(cohortData.expected?'/'+cohortData.expected+' · DeFiLlama':'')+' tokens</span>'
     + '<div style="display:flex;gap:12px;margin-top:5px">'
-    + '<span style="font-size:10px;color:#94a3b8">Total Mcap: <b style="color:#e2e8f0">$'+totalMcap.toFixed(1)+'B</b></span>'
+    + '<span style="font-size:10px;color:#94a3b8">Total Mcap: <b style="color:#e2e8f0">'+(coins.every(function(c){return c.mcap_b!=null})?'$'+totalMcap.toFixed(1)+'B':'—')+'</b></span>'
     + '<span style="font-size:10px;color:#94a3b8">Avg Move: <b style="color:'+pctColor(avgChange)+'">'+fmtPct(avgChange)+'</b></span>'
     + '</div>'
     + '</div>'
@@ -401,7 +401,7 @@ function renderTokenDetail(d){
   var descShort = desc.length > 400 ? desc.slice(0,400)+'…' : desc;
 
   var html = ''
-    + (d.profile_unavailable ? '<p>'+(getLang()==='he'?'נתוני שוק בלבד. פרופיל המטבע אינו זמין כרגע.':'Market data only. Token profile unavailable.')+'</p>':'')
+    + (d.history_only ? '<p dir="ltr">DeFiLlama · '+new Date(d.as_of).toISOString().slice(0,16).replace('T',' ')+' UTC · '+(getLang()==='he'?'מחיר היסטורי בלבד':'Historical price only')+'</p>' : d.profile_unavailable ? '<p>'+(getLang()==='he'?'נתוני שוק בלבד. פרופיל המטבע אינו זמין כרגע.':'Market data only. Token profile unavailable.')+'</p>':'')
     + '<div class="td-header">'
     + (d.image ? '<img class="td-logo" src="'+d.image+'" alt="">' : '<div class="td-logo"></div>')
     + '<div class="td-name-block">'

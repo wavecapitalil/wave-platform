@@ -283,7 +283,13 @@ def collect_flask_route(spec: RouteSpec):
             source = "DeFiLlama" if spec.path in ("/api/onchain-kpi","/api/cohort-prices") else "CoinGecko"
             if spec.path=="/api/token-detail":
                 fallback=bool(payload.get("profile_unavailable"))
-                source="CoinGecko · DeFiLlama daily history"
+                source="DeFiLlama daily history" if payload.get("history_only") else "CoinGecko · DeFiLlama daily history"
+                if payload.get("history_only"):
+                    observed=datetime.fromtimestamp(payload["as_of"]/1000,UTC).isoformat()
+            if spec.path=="/api/cohort-performance" and payload[0].get("source")=="DeFiLlama":
+                source="DeFiLlama"
+                fallback=True
+                observed=datetime.fromtimestamp(min(x["as_of"] for g in payload for x in g["coins"]),UTC).isoformat()
             observed = None
         if spec.path=="/api/ticker-mover" and payload.get("error"):
             if not payload.get("price") and not payload.get("sources"):

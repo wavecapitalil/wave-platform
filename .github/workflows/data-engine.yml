@@ -67,6 +67,8 @@ jobs:
           python scripts/peer_quotes_test.py
 
       - name: Build due snapshots
+        env:
+          COINGECKO_DEMO_API_KEY: ${{ github.event_name != 'pull_request' && secrets.COINGECKO_DEMO_API_KEY || '' }}
         shell: bash
         run: |
           FORCE=""
