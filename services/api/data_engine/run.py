@@ -76,7 +76,7 @@ def due(key,row,now,ttl,force=False):
         # from completion skips the next hourly run, leaving a stale snapshot.
         # Start early enough to cover the next scheduler slot, without extending expiry.
         minutes = effective_refresh_minutes(ttl)
-        lead = 15 if minutes == MIN_REFRESH_MINUTES else 0
+        lead = 15 if minutes == MIN_REFRESH_MINUTES else 45
         return calculated + timedelta(minutes=minutes - lead) <= now
     except Exception:
         return True

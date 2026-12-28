@@ -85,6 +85,12 @@ def route_specs():
         _spec("/api/blog/articles", {"limit":50,"offset":0}, group="content", ttl=60, optional=True),
     ]
 
+    for series in ("BAMLH0A0HYM2", "T10Y2Y", "NFCI"):
+        specs.append(_spec("/api/fred", {"series":series}, "macro", 360))
+    for sym in ("SOXX", "SMH", "XLK", "XLF", "XLE", "XLV", "QQQ", "SPY"):
+        specs.append(_spec("/api/etf-holdings", {"symbol":sym}, "etf_holdings", 360))
+    specs.append(_spec("/api/history", {"symbol":"DX-Y.NYB","days":100}, "market", 60))
+
     # Crypto cohort and on-chain states exposed by the current UI.
     for period in ("24h","7d","30d","1y"):
         specs.append(_spec("/api/cohort-performance", {"period":period}, "crypto", 15))
@@ -175,6 +181,37 @@ def _warm_for(spec: RouteSpec):
         except Exception as exc:
             print(f"WARN insider warmup: {exc}", file=sys.stderr)
 
+def fred_window(text, series, now):
+    import csv, math
+    rows = csv.reader(text.strip().splitlines())
+    header = next(rows)
+    if len(header) != 2 or header[1].strip() != series:
+        raise ValueError("Unexpected FRED series")
+    points = {}
+    for day, raw in rows:
+        if raw.strip() in ("", "."):
+            continue
+        dt = datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=UTC)
+        if dt > now or not math.isfinite(float(raw)):
+            raise ValueError("Invalid FRED observation")
+        points[dt] = raw
+    dates = sorted(points)[-520:]
+    if len(dates)<2 or (now-dates[-1]).days > (16 if series=="NFCI" else 10):
+        raise ValueError("Missing or outdated FRED observations")
+    return "observation_date,"+series+"\n"+"".join(f"{dt.date()},{points[dt]}\n" for dt in dates), dates[-1].isoformat()
+
+
+def positive_history(payload):
+    import math
+    dates, values = payload["dates"], payload["closes"]
+    if len(dates)!=len(values):
+        raise ValueError("Misaligned history")
+    pairs = [(d,v) for d,v in zip(dates,values) if isinstance(v,(float,int)) and math.isfinite(v) and v>0]
+    if len(pairs)<66:
+        raise ValueError("Insufficient valid sessions")
+    return {"dates":[d for d,v in pairs], "closes":[v for d,v in pairs]}
+
+
 def collect_flask_route(spec: RouteSpec):
     _warm_for(spec)
     app = _app()
@@ -201,8 +238,21 @@ def collect_flask_route(spec: RouteSpec):
             }
         raise RuntimeError(f"{spec.path} returned HTTP {status}: {detail}")
 
+    source = f"WAVE Flask route {spec.path}"
+    observed = datetime.now(UTC).isoformat()
     if response.is_json:
         payload = response.get_json()
+        if spec.path == "/api/history":
+            payload = positive_history(payload)
+            source = "Yahoo Finance · DX-Y.NYB"
+            observed = None
+        if spec.path == "/api/etf-holdings":
+            if payload.get("symbol") != spec.query_dict["symbol"] or not any(
+                s["symbol"] != "OTHER" and s["weight"] > 0 for s in payload["slices"]
+            ):
+                raise ValueError("Missing holdings, keeping previous snapshot")
+            source = next((v.get("source") for v in payload["log"]["fields"] if v["id"]=="holdings"), None) or source
+            observed = None
         if spec.path == "/api/earnings" and (payload.get("status") != "ready" or not payload.get("results")):
             raise RuntimeError("Incomplete calendar, preserving the last ready snapshot")
         if spec.path == "/api/pcr" and (len(payload.get("history", [])) < 20 or not payload.get("date")):
@@ -215,20 +265,24 @@ def collect_flask_route(spec: RouteSpec):
             "payload": payload,
         }
     else:
+        text = response.get_data(as_text=True)
+        if spec.path == "/api/fred":
+            text, observed = fred_window(text, spec.query_dict["series"], datetime.now(UTC))
+            source = "FRED · "+spec.query_dict["series"]
         data = {
             "_response_type": "text",
             "_content_type": content_type,
             "_status_code": status,
             "_route": spec.path,
             "_query": spec.query_dict,
-            "payload": response.get_data(as_text=True),
+            "payload": text,
         }
 
     return {
         "data": data,
-        "source": payload["source"] if spec.path in ("/api/pcr","/api/earnings") else f"WAVE Flask route {spec.path}",
+        "source": payload["source"] if spec.path in ("/api/pcr","/api/earnings") else source,
         "source_timestamp": (payload["date"] + "T00:00:00Z" if spec.path == "/api/pcr"
-                             else datetime.now(UTC).isoformat()),
+                             else observed),
         "logic_version": spec.logic_version,
         "_snapshot_status": "ok",
     }

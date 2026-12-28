@@ -4,6 +4,24 @@ from flask_snapshots import route_specs
 
 
 class RouteRegistryTests(unittest.TestCase):
+    def test_market_contracts(self):
+        from flask_snapshots import positive_history, fred_window
+        from datetime import datetime, timezone
+        keys = {s.key for s in route_specs()}
+        for series in ("BAMLH0A0HYM2","NFCI","T10Y2Y"):
+            self.assertIn("api:/api/fred?series="+series, keys)
+        self.assertIn("api:/api/etf-holdings?symbol=SOXX",keys)
+        self.assertIn("api:/api/history?days=100&symbol=DX-Y.NYB",keys)
+        now = datetime(2026,12,28,tzinfo=timezone.utc)
+        csv = "date,NFCI\n2026-12-10,-0.2\n2026-12-17,.\n2026-12-24,0"
+        self.assertNotIn(",.",fred_window(csv,"NFCI",now)[0])
+        with self.assertRaises(ValueError): fred_window(csv,"NFCI",now.replace(year=2027))
+        with self.assertRaises(ValueError): fred_window(csv,"T10Y2Y",now)
+        d = {"dates":list(range(68)),"closes":[0,None]+[108.0]*66}
+        self.assertEqual(positive_history(d)["dates"],list(range(2,68)))
+        d["closes"][3]=0
+        with self.assertRaises(ValueError): positive_history(d)
+
     def test_keys_are_unique(self):
         specs=route_specs()
         keys=[s.key for s in specs]
