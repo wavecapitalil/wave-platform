@@ -1,19 +1,41 @@
 """CoinGecko public API provider adapter."""
 
-import time
+import time, threading, os
 import requests
 
 BASE = "https://api.coingecko.com/api/v3"
 HEADERS = {"User-Agent": "WaveCapital/1.0"}
 
 
+_lock = threading.Lock()
+_cache = {}
+_next_call = 0.0
+
+
 def _get(path, *, params=None, timeout=15, retry_429=True):
-    response = requests.get(BASE + path, params=params, headers=HEADERS, timeout=timeout)
-    if response.status_code == 429 and retry_429:
-        time.sleep(2)
-        response = requests.get(BASE + path, params=params, headers=HEADERS, timeout=timeout)
-    response.raise_for_status()
-    return response.json()
+    global _next_call
+    key = (path, tuple(sorted((params or {}).items())))
+    headers = dict(HEADERS)
+    if os.getenv("COINGECKO_DEMO_API_KEY"):
+        headers["x-cg-demo-api-key"] = os.environ["COINGECKO_DEMO_API_KEY"]
+    with _lock:
+        now = time.monotonic()
+        cached = _cache.get(key)
+        if cached and now-cached[0]<600:
+            return cached[1]
+        if now<_next_call and _next_call-now>10:
+            raise RuntimeError("CoinGecko cooldown")
+        time.sleep(max(0, _next_call-now))
+        _next_call = time.monotonic() + (6.2 if os.getenv("GITHUB_ACTIONS") else 0.25)
+        response = requests.get(BASE + path, params=params, headers=headers, timeout=timeout)
+        if response.status_code == 429:
+            retry = response.headers.get("Retry-After","")
+            _next_call = time.monotonic()+max(60,int(retry) if retry.isdigit() else 60)
+        response.raise_for_status()
+        payload = response.json()
+        if payload and len(_cache)<256:
+            _cache[key] = (time.monotonic(),payload)
+        return payload
 
 
 def global_market():

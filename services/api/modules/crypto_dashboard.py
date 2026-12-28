@@ -89,7 +89,7 @@ def cohort_performance():
             '1y':  'price_change_percentage_1y_in_currency',
         }
         pct_field = field_map.get(period, field_map['24h'])
-        all_ids = list(set(cid for coins in COHORT_COINS.values() for cid in coins))
+        all_ids = sorted({cid for coins in COHORT_COINS.values() for cid in coins} | set(COHORT_REP.values()))
         raw = {
             item['id']: item
             for item in cg_markets(
@@ -109,7 +109,7 @@ def cohort_performance():
             coins_detail = []
             for cid in ids:
                 c = raw.get(cid)
-                if not c:
+                if not c or c.get(pct_field) is None:
                     continue
                 coins_detail.append({
                     'id': cid,
@@ -127,6 +127,44 @@ def cohort_performance():
         return jsonify({'error': str(e)})
 
 
+from functools import lru_cache
+import time
+
+
+import threading
+_chart_locks={key:threading.Lock() for key in COHORT_REP.values()}
+
+
+def _llama_history(coin, day):
+    with _chart_locks[coin]:
+        return _fetch_daily(coin,day)
+
+
+@lru_cache(maxsize=40)
+def _fetch_daily(coin, day):
+    key="coingecko:"+coin
+    r=requests.get("https://coins.llama.fi/chart/"+key,params={
+        "start":(day-365)*86400,"span":366,"period":"1d"},timeout=18)
+    r.raise_for_status()
+    series=r.json()["coins"][key]["prices"]
+    valid={}
+    for point in series:
+        ts, value=point["timestamp"],point["price"]
+        slot=round(ts/86400)
+        if abs(ts-slot*86400)<=7200 and day-365<=slot<=day and value and value>0:
+            valid[slot]=(ts*1000,value)
+    if not valid or max(valid)<day-1:
+        raise ValueError("Missing recent daily prices")
+    return valid
+
+
+def _daily_prices(coin, days):
+    day=int(time.time()//86400)
+    if coin not in COHORT_REP.values():
+        return cg_market_chart(coin, days=days, interval="daily", timeout=12).get("prices",[])
+    return list(sorted(_llama_history(coin,day).values()))[-(int(days)+1):]
+
+
 @bp.route('/api/cohort-prices')
 def cohort_prices():
     import time as _t
@@ -136,23 +174,25 @@ def cohort_prices():
     if _cohort_prices_cache.get(cache_key) and (_t.time() - _cohort_prices_cache.get(cache_key + '_ts', 0)) < 1800:
         return jsonify(_cohort_prices_cache[cache_key])
     try:
-        import time as _time
-        result = {}
-        for cohort, rep_id in COHORT_REP.items():
-            try:
-                prices_raw = cg_market_chart(rep_id, days=days, interval='daily', timeout=12).get('prices', [])
-                if len(prices_raw) < 2:
-                    continue
-                base = prices_raw[0][1]
-                if base == 0:
-                    continue
-                result[cohort] = {
-                    'timestamps': [p[0] for p in prices_raw],
-                    'indexed':    [round(p[1] / base * 100, 2) for p in prices_raw],
-                }
-                _time.sleep(0.35)
-            except Exception:
-                continue
+        if days not in ("7","30","90","365"):
+            return jsonify({"error":"unsupported range"}),400
+        day=int(time.time()//86400)
+        histories={k:_llama_history(v,day) for k,v in COHORT_REP.items()}
+        end=min(max(series) for series in histories.values())
+        start=end-int(days)
+        common=set.intersection(*(set(v) for v in histories.values()))
+        start=min(x for x in common if x>=start)
+        if end-start<int(days)-2:
+            raise ValueError("Incomplete common window")
+        result={}
+        for cohort, series in histories.items():
+            base=series[start][1]
+            result[cohort]={
+                "timestamps":[x*86400000 for x in range(start,end+1)],
+                "indexed":[round(series[x][1]/base*100,2) if x in series else None for x in range(start,end+1)],
+                "source":"DeFiLlama · USD daily",
+                "last_observation":series[end][0] if end in series else None,
+            }
         _cohort_prices_cache[cache_key] = result
         _cohort_prices_cache[cache_key + '_ts'] = _t.time()
         return jsonify(result)
@@ -259,10 +299,8 @@ def onchain_kpi():
                        'change_7d': round(p.get('change_7d') or 0, 2),
                        'category': p.get('category', ''), 'chain': p.get('chain', '')} for p in top]
         elif kpi in ('fees', 'revenue'):
-            protos = llama_overview('fees').get('protocols', [])
-            vk = 'total24h'
-            rk = 'revenue24h' if kpi == 'revenue' else None
-            key = rk if kpi == 'revenue' else vk
+            protos = llama_overview('fees', 'dailyRevenue' if kpi=='revenue' else 'dailyFees').get('protocols', [])
+            key = 'total24h'
             top = sorted([p for p in protos if p.get(key)],
                          key=lambda x: x.get(key, 0) or 0, reverse=True)[:20]
             result = [{'name': p.get('displayName') or p.get('name', ''),
@@ -301,7 +339,10 @@ def token_detail():
             return jsonify(entry['data'])
     try:
         d = cg_coin_detail(coin_id, timeout=12)
-        hist = cg_market_chart(coin_id, days=30, interval='daily', timeout=12)
+        try:
+            hist = {'prices':_daily_prices(coin_id,30)}
+        except Exception:
+            hist = {}
         md = d.get('market_data', {})
         links = d.get('links', {})
         result = {
@@ -342,8 +383,42 @@ def token_detail():
         }
         _token_detail_cache[coin_id] = {'ts': now, 'data': result}
         return jsonify(result)
-    except Exception as e:
-        return jsonify({'error': str(e)})
+    except Exception:
+        # A verified market row still provides real quotes if the profile is rate limited.
+        try:
+            ids=sorted({cid for coins in COHORT_COINS.values() for cid in coins}|set(COHORT_REP.values()))
+            row=next(x for x in cg_markets(ids,price_change_percentage="24h,7d,30d,1y") if x["id"]==coin_id)
+            if not row.get("current_price"):
+                raise ValueError("Missing price")
+            try:
+                hist=_daily_prices(coin_id,30)
+            except Exception:
+                hist=[]
+            result={k:row.get(k) for k in ("id","name","image","market_cap","market_cap_rank","circulating_supply","total_supply","max_supply","ath","atl","ath_date")}
+            result.update(symbol=row["symbol"].upper(),price=row["current_price"],fdv=row.get("fully_diluted_valuation"),
+                          volume_24h=row.get("total_volume"),prices_30d=hist,categories=[],description="",
+                          profile_unavailable=True,last_updated=row.get("last_updated"))
+            for period in ("24h","7d","30d"):
+                result["price_change_"+period]=row.get("price_change_percentage_"+period+"_in_currency")
+            return jsonify(result)
+        except Exception:
+            return jsonify({"error":"Token data unavailable"}),503
+
+
+from urllib.parse import urlsplit
+_feed_lock = threading.Lock()
+_feed_cache = {}
+
+
+def _feed_xml(url, now):
+    with _feed_lock:
+        cached = _feed_cache.get(url)
+        if cached and now-cached[0]<600:
+            return cached[1]
+        r = requests.get(url,headers={"User-Agent":"WaveCapital/1.0"},timeout=10)
+        r.raise_for_status()
+        _feed_cache[url] = (now,r.content)
+        return r.content
 
 
 _cohort_news_cache = {}
@@ -382,10 +457,7 @@ def cohort_news():
     stories = []
     for feed_url in feeds:
         try:
-            proxy_url = f'https://api.allorigins.win/get?url={requests.utils.quote(feed_url)}'
-            fr = requests.get(proxy_url, headers={'User-Agent':'Mozilla/5.0'}, timeout=8)
-            raw = fr.json().get('contents','')
-            root = ET.fromstring(raw)
+            root = ET.fromstring(_feed_xml(feed_url,now))
             ns = {'atom': 'http://www.w3.org/2005/Atom'}
             items = root.findall('.//item')
             for item in items[:30]:
@@ -393,6 +465,11 @@ def cohort_news():
                 link  = (item.findtext('link') or '').strip()
                 desc  = _html.unescape((item.findtext('description') or '')[:300]).strip()
                 pub   = (item.findtext('pubDate') or '')[:16]
+                host=urlsplit(link).hostname or ""
+                if not link.startswith("https://") or host.removeprefix("www.")!=urlsplit(feed_url).hostname.removeprefix("www."):
+                    continue
+                if any(c in link for c in ("'",'"','<','>',chr(92))) or '<' in title or '>' in title:
+                    continue
                 combined = (title + ' ' + desc).lower()
                 if any(kw in combined for kw in keywords):
                     stories.append({'title': title, 'url': link, 'desc': desc, 'pub': pub,

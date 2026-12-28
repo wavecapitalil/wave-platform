@@ -148,6 +148,9 @@ async function loadCohortChart(){
       canvas.style.opacity = '1';
 
       var cohorts = Object.keys(priceData);
+      if(!cohorts.length)return;
+      if(window.WaveSources && priceData[cohorts[0]].source)
+        WaveSources.record('crypto:daily','Crypto cohort charts','DeFiLlama · USD per representative coin, daily UTC buckets. Base 100 on the first common date. Missing values remain blank.',[{title:'DeFiLlama',url:'https://defillama.com/'}]);
       var datasets = cohorts.map(function(name, i){
         var series = priceData[name];
         var color = _COHORT_COLORS[i % _COHORT_COLORS.length];
@@ -279,15 +282,18 @@ async function loadCohortNews(cohort){
       container.innerHTML = '<div style="font-size:10px;color:#334155;padding:6px 0">No recent news found for this cohort.</div>';
       return;
     }
-    container.innerHTML = stories.map(function(s){
-      return '<div class="cd-news-item" onclick="window.open(\''+s.url+'\',\'_blank\')">'
-        + '<div style="flex:1">'
-        + '<div class="cd-news-headline">'+s.title+'</div>'
-        + '<div class="cd-news-source">'+s.source+' · '+s.pub+'</div>'
-        + '</div>'
-        + '<div style="color:#334155;font-size:12px;align-self:center">›</div>'
-        + '</div>';
-    }).join('');
+    container.replaceChildren();
+    stories.forEach(function(story){
+      var dest;
+      try{dest=new URL(story.url)}catch(e){return}
+      if(dest.protocol!=='https:')return;
+      var link=document.createElement('a'), column=document.createElement('div');
+      link.className='cd-news-item';link.href=dest.href;link.target='_blank';link.rel='noopener noreferrer';
+      var title=document.createElement('div'), pub=document.createElement('div');
+      title.className='cd-news-headline';title.textContent=story.title;
+      pub.className='cd-news-source';pub.textContent=story.source+' · '+story.pub;
+      column.append(title,pub);link.append(column);container.append(link);
+    });
   }catch(e){
     if(container) container.innerHTML = '<div style="font-size:10px;color:#334155">News unavailable.</div>';
   }
@@ -346,11 +352,12 @@ async function fetchTokenDetail(coinId){
 }
 
 function renderTokenDetail(d){
-  var chg24  = d.price_change_24h  || 0;
-  var chg7d  = d.price_change_7d   || 0;
-  var chg30d = d.price_change_30d  || 0;
+  var chg24  = d.price_change_24h;
+  var chg7d  = d.price_change_7d;
+  var chg30d = d.price_change_30d;
 
   function chgPill(v, label){
+    if(!Number.isFinite(v))return '<span class="td-chg-pill">— '+label+'</span>';
     var cls = v >= 0 ? 'up' : 'dn';
     return '<span class="td-chg-pill '+cls+'">'+(v>=0?'▲':'▼')+' '+Math.abs(v).toFixed(2)+'% '+label+'</span>';
   }
@@ -394,7 +401,7 @@ function renderTokenDetail(d){
   var descShort = desc.length > 400 ? desc.slice(0,400)+'…' : desc;
 
   var html = ''
-    // Header
+    + (d.profile_unavailable ? '<p>'+(getLang()==='he'?'נתוני שוק בלבד. פרופיל המטבע אינו זמין כרגע.':'Market data only. Token profile unavailable.')+'</p>':'')
     + '<div class="td-header">'
     + (d.image ? '<img class="td-logo" src="'+d.image+'" alt="">' : '<div class="td-logo"></div>')
     + '<div class="td-name-block">'

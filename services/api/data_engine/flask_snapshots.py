@@ -272,8 +272,24 @@ def collect_flask_route(spec: RouteSpec):
 
     source = f"WAVE Flask route {spec.path}"
     observed = datetime.now(UTC).isoformat()
+    fallback = False
     if response.is_json:
         payload = response.get_json()
+        if spec.path in ("/api/cohort-prices","/api/cohort-performance","/api/token-detail","/api/crypto-global","/api/onchain-kpi"):
+            if not payload or (isinstance(payload,dict) and payload.get("error")):
+                raise ValueError(f"{spec.path}: no provider data, retaining previous snapshot")
+            if spec.path=="/api/cohort-prices" and len(payload)<len(COHORT_REP):
+                raise ValueError("Missing representative chart, retaining prior history")
+            source = "DeFiLlama" if spec.path in ("/api/onchain-kpi","/api/cohort-prices") else "CoinGecko"
+            if spec.path=="/api/token-detail":
+                fallback=bool(payload.get("profile_unavailable"))
+                source="CoinGecko · DeFiLlama daily history"
+            observed = None
+        if spec.path=="/api/ticker-mover" and payload.get("error"):
+            if not payload.get("price") and not payload.get("sources"):
+                raise ValueError("No raw mover data")
+            fallback = True
+            payload["error"]="AI analysis unavailable. Showing raw sources only."
         if spec.path == "/api/sector-detail":
             payload["coverage"] = sector_coverage(payload, spec.query_dict["sector"])
             payload["collected_at"] = observed
@@ -322,6 +338,7 @@ def collect_flask_route(spec: RouteSpec):
                              else observed),
         "logic_version": spec.logic_version,
         "_snapshot_status": "ok",
+        "_fallback":fallback,
     }
 
 

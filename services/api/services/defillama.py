@@ -32,10 +32,11 @@ def protocols():
     return _get(BASE + "/protocols", timeout=15)
 
 
-def overview(kind):
+def overview(kind, data_type=None):
     return _get(
         BASE + f"/overview/{kind}",
         params={
+            **({"dataType":data_type} if data_type else {}),
             "excludeTotalDataChart": "true",
             "excludeTotalDataChartBreakdown": "true",
         },

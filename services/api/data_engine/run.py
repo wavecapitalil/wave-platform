@@ -105,7 +105,7 @@ def build_snapshot(key,group,ttl,collector,now):
         "logic_version":result["logic_version"],
         "freshness":f"{refresh_minutes}m_snapshot",
         "stale":False,
-        "fallback":False,
+        "fallback":bool(result.get("_fallback")),
         "status":status,
         "error":error,
     }

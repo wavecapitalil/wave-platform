@@ -54,6 +54,21 @@ class RouteRegistryTests(unittest.TestCase):
         client.get.side_effect=[Mock(status_code=429)]
         self.assertEqual(options_response(client,spec,delays.append).status_code,429)
 
+    def test_chart_base_and_gap(self):
+        from unittest.mock import patch
+        from flask import Flask
+        from modules import crypto_dashboard as cd
+        app=Flask(__name__)
+        day=20001
+        def prices(coin,d):
+            return {x:(x*86400000,2+(x-day+7)) for x in range(day-7,day+1) if x!=day-3}
+        with patch.object(cd, "_llama_history", prices), patch.object(cd, "_cohort_prices_cache", {}), patch("time.time",return_value=day*86400):
+            with app.test_request_context("/api/cohort-prices?days=7"):
+                payload=cd.cohort_prices().get_json()
+                self.assertEqual(set(payload),set(cd.COHORT_REP))
+                self.assertIsNone(payload["BTC"]["indexed"][4])
+                self.assertEqual(payload["BTC"]["indexed"][0],100)
+
     def test_keys_are_unique(self):
         specs=route_specs()
         keys=[s.key for s in specs]
