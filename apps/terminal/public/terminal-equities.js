@@ -1578,7 +1578,9 @@ function switchDetailPeriod(period, btn){
   loadSectorDetail();
 }
 
+var detailRequestId = 0;
 async function loadSectorDetail(){
+  var requestId = ++detailRequestId;
   document.getElementById('sectorDetailStatus').textContent = 'Loading...';
   document.getElementById('sectorDetailContent').innerHTML =
     '<div style="color:#334155;font-size:12px;padding:20px 0">Fetching data for all sub-sectors...</div>';
@@ -1586,12 +1588,23 @@ async function loadSectorDetail(){
     var url = API + '/api/sector-detail?sector=' + _detailSector + '&period=' + _detailPeriod;
     var r   = await fetch(url);
     var d   = await r.json();
-    if(d.error) throw new Error(d.error);
+    if(requestId!==detailRequestId)return;
+    if(!r.ok || d.error) throw new Error('Sector data unavailable');
     renderSectorDetail(d);
-    var periodLabel = {'1d':'Today','1w':'Past Week','1m':'Past Month','3m':'Past 3 Months'}[_detailPeriod] || _detailPeriod;
-    document.getElementById('sectorDetailStatus').textContent =
-      periodLabel + ' performance · ' + new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+    var he=getLang()==='he', c=d.coverage;
+    var label = (he?{'1d':'יום','1w':'שבוע','1m':'חודש','3m':'שלושה חודשים'}:{'1d':'Today','1w':'Past week','1m':'Past month','3m':'Past 3 months'})[_detailPeriod];
+    var line=[label];
+    if(c){
+      line.push((he?'כיסוי הסל ':'Basket coverage ')+c.included+'/'+c.expected);
+      if(c.missing.length)line.push((he?'ללא מחיר זמין ולא נכללו בממוצעים: ':'Excluded from averages, price unavailable: ')+c.missing.join(', '));
+    }
+    if(d.collected_at)line.push((he?'נאסף ב־':'Collected ')+new Date(d.collected_at).toLocaleString(he?'he-IL':'en-GB',{dateStyle:'short',timeStyle:'short'}));
+    var status=document.getElementById('sectorDetailStatus');
+    status.style.color='var(--c-ink,inherit)';
+    status.style.fontSize='13px';
+    status.textContent=line.join(' · ');
   }catch(e){
+    if(requestId!==detailRequestId)return;
     document.getElementById('sectorDetailContent').innerHTML =
       '<div style="color:#ef4444;font-size:12px;padding:20px 0">Error: ' + e.message + '</div>';
     document.getElementById('sectorDetailStatus').textContent = 'Failed to load';

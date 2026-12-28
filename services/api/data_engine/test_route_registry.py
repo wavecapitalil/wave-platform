@@ -22,6 +22,15 @@ class RouteRegistryTests(unittest.TestCase):
         d["closes"][3]=0
         with self.assertRaises(ValueError): positive_history(d)
 
+    def test_sector_coverage(self):
+        from flask_snapshots import sector_coverage
+        result = sector_coverage({"subsectors":[{"stocks":[{"symbol":"COP"}]}]},"XLE")
+        self.assertIn("MRO",result["missing"])
+        self.assertEqual(result["included"],1)
+        self.assertEqual(result["expected"],1+len(result["missing"]))
+        with self.assertRaises(ValueError):
+            sector_coverage({"subsectors":[]},"XLE")
+
     def test_keys_are_unique(self):
         specs=route_specs()
         keys=[s.key for s in specs]

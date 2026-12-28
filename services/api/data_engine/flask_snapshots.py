@@ -201,6 +201,14 @@ def fred_window(text, series, now):
     return "observation_date,"+series+"\n"+"".join(f"{dt.date()},{points[dt]}\n" for dt in dates), dates[-1].isoformat()
 
 
+def sector_coverage(payload, sector):
+    expected = {symbol for group in SECTOR_DETAIL[sector]["subsectors"].values() for symbol in group}
+    seen = {s["symbol"] for sub in payload["subsectors"] for s in sub["stocks"]}
+    if not seen or not seen.issubset(expected):
+        raise ValueError("No valid sector coverage, retaining previous snapshot")
+    return {"expected":len(expected),"included":len(seen),"missing":sorted(expected-seen)}
+
+
 def positive_history(payload):
     import math
     dates, values = payload["dates"], payload["closes"]
@@ -242,6 +250,11 @@ def collect_flask_route(spec: RouteSpec):
     observed = datetime.now(UTC).isoformat()
     if response.is_json:
         payload = response.get_json()
+        if spec.path == "/api/sector-detail":
+            payload["coverage"] = sector_coverage(payload, spec.query_dict["sector"])
+            payload["collected_at"] = observed
+            source = "Yahoo Finance · WAVE sector basket"
+            observed = None
         if spec.path == "/api/history":
             payload = positive_history(payload)
             source = "Yahoo Finance · DX-Y.NYB"
