@@ -31,11 +31,13 @@ def _fmt_pct(v):
         return "—"
 
 
-def collect_daily_brief():
-    market=_snapshot("market:core") or {}
-    risk=_snapshot("risk:composite") or {}
-    sectors=_snapshot("sectors:sp500") or {}
-    rates=_snapshot("rates:curve") or {}
+def collect_daily_brief(current=None):
+    def read(key):
+        return (current or {}).get(key) or _snapshot(key)
+    market=read("market:core") or {}
+    risk=read("risk:composite") or {}
+    sectors=read("sectors:sp500") or {}
+    rates=read("rates:curve") or {}
 
     quotes=(market.get("data") or {}).get("quotes") or {}
     risk_data=risk.get("data") or {}

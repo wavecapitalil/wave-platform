@@ -93,7 +93,7 @@ checks = [
     ("AI Tutor has page context and modes", "pageContext" in ai_tutor_js and all(x in ai_tutor_js for x in ["explain","socratic","quiz","research"])),
     ("AI Tutor UI loaded across platform", all("ai-tutor.js" in x for x in [html, account_html, university_html, blog_html, products_html])),
     ("AI Tutor responsive CSS present", "@media(max-width:720px)" in ai_tutor_css),
-    ("Data engine runs hourly off the top of hour", 'cron: "7 * * * *"' in data_engine_workflow),
+    ("Data engine checks due jobs three times per hour", 'cron: "7,27,47 * * * *"' in data_engine_workflow),
     ("Data engine uses GitHub OIDC", "id-token: write" in data_engine_workflow and "wave-snapshot-ingest" in data_engine_workflow),
     ("Data engine has versioned logic", "logic_version" in data_engine_runner and "RISK_LOGIC_VERSION" in data_engine_math),
     ("Hourly engine normalizes sub-hour refresh", "MIN_REFRESH_MINUTES=60" in data_engine_runner and "effective_refresh_minutes" in data_engine_runner),

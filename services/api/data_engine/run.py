@@ -158,6 +158,13 @@ def main():
             failures.append({"dataset_key":key,"error":str(exc)})
             print(f"FAIL {key}: {exc}",file=sys.stderr)
 
+    # Use dependencies built in this run, not the preceding publication.
+    current_core={row["dataset_key"]:row for row in snapshots if row["status"]=="ok"}
+    if any(key=="api:/api/daily-brief" for key,*_ in api_items):
+        from page_snapshots import collect_daily_brief
+        api_items=[(key,group,ttl,(lambda: collect_daily_brief(current_core)) if key=="api:/api/daily-brief" else fn)
+                   for key,group,ttl,fn in api_items]
+
     def _run(item):
         key,group,ttl,collector=item
         return key,build_snapshot(key,group,ttl,collector,now)

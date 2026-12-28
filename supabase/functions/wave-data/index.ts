@@ -65,7 +65,7 @@ function meta(row:any){
     calculated_at:row?.calculated_at||null,
     expires_at:row?.expires_at||null,
     freshness:row?.freshness||"snapshot",
-    stale:!exp||exp<now,
+    stale:Boolean(row?.stale)||!exp||exp<now,
     fallback:!!row?.fallback,
     logic_version:row?.logic_version||null
   };
@@ -181,6 +181,10 @@ async function dataHealthResponse(){
     partial:rows.filter((x:any)=>x.status==="partial").length,
     error:rows.filter((x:any)=>x.status==="error").length,
     stale:rows.filter((x:any)=>x.stale).length,
+    stale_locks:rows.filter((x:any)=>x.stale&&x.freshness==="lock").length,
+    stale_history:rows.filter((x:any)=>x.stale&&x.dataset_group==="research_history").length,
+    stale_scheduled:rows.filter((x:any)=>x.stale&&x.freshness?.endsWith("m_snapshot")).length,
+    fresh_primary:rows.filter((x:any)=>x.status==="ok"&&!x.stale&&!x.fallback).length,
     fallback:rows.filter((x:any)=>x.fallback).length,
     groups:new Set(rows.map((x:any)=>x.dataset_group)).size,
   };
@@ -216,8 +220,12 @@ async function genericApiSnapshot(u:URL){
   const key=canonicalApiKey(u);
   const row=await snapshot(key);
   if(!row || row.status!=="ok") return null;
+  const stamp=meta(row);
+  if(stamp.stale && (key.startsWith("api:/api/fred?") || key.startsWith("api:/api/etf-holdings?") || key==="api:/api/history?days=100&symbol=DX-Y.NYB")){
+    return json({error:"snapshot_expired",dataset_key:key,meta:stamp},503,{"cache-control":"no-store"});
+  }
   const d=row.data||{};
-  const headers={"x-wave-dataset":key,"x-wave-logic-version":row.logic_version||"","x-wave-source":"scheduled-flask"};
+  const headers={"x-wave-stale":String(stamp.stale),"x-wave-calculated-at":stamp.calculated_at||"","x-wave-dataset":key,"x-wave-logic-version":row.logic_version||"","x-wave-source":"scheduled-flask"};
   if(d._response_type==="text"){
     return new Response(String(d.payload??""),{
       status:Number(d._status_code||200),

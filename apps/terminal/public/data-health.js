@@ -44,7 +44,13 @@
 
   function renderSummary(d){
     var s=d.summary||{},rows=d.datasets||[];
-    setText('statTotal',s.total||0);setText('statOk',s.ok||0);setText('statGroups',(s.groups||0)+' groups');
+    var fresh=rows.filter(function(x){return rowStatus(x)==='ok'}).length;
+    var expired=rows.filter(function(x){return x.stale});
+    var locks=expired.filter(function(x){return x.freshness==='lock'}).length;
+    var cache=expired.filter(function(x){return x.dataset_group==='research_history'}).length;
+    var legacy=expired.filter(function(x){return x.dataset_key==='api:/api/top-stories'}).length;
+    var details=(expired.length-locks-cache-legacy)+' expired data feeds · '+cache+' historical caches · '+locks+' expired refresh locks · '+legacy+' legacy news copies';
+    setText('statTotal',s.total||0);setText('statOk',fresh);setText('statGroups',(s.groups||0)+' groups');
     setText('statStale',s.stale||0);setText('statIssues',(s.partial||0)+(s.error||0));setText('statFallback',s.fallback||0);
     var oldest=rows.reduce(function(m,x){return x.age_seconds!=null?Math.max(m,x.age_seconds):m;},0);
     setText('statOldest',duration(oldest));
@@ -52,7 +58,8 @@
     var banner=document.getElementById('healthBanner');
     var issues=(s.partial||0)+(s.error||0),stale=s.stale||0;
     if(issues){banner.className='dh-banner bad';setText('bannerTitle',issues+' dataset issue'+(issues===1?'':'s')+' need attention');setText('bannerSub',stale+' stale · '+(s.fallback||0)+' fallback · engine cadence '+(d.engine_cadence_minutes||15)+'m');}
-    else if(stale){banner.className='dh-banner warn';setText('bannerTitle',stale+' stale dataset'+(stale===1?'':'s'));setText('bannerSub','No hard errors · '+(s.ok||0)+' healthy · engine cadence '+(d.engine_cadence_minutes||15)+'m');}
+    else if(stale){banner.className='dh-banner warn';setText('bannerTitle',stale+' expired records');setText('bannerSub',details);}
+    else if(s.fallback){banner.className='dh-banner warn';setText('bannerTitle',s.fallback+' fallback records');setText('bannerSub',fresh+' fresh primary records');}
     else{banner.className='dh-banner healthy';setText('bannerTitle','All production datasets healthy');setText('bannerSub',(s.ok||0)+' / '+(s.total||0)+' OK · 0 stale · 0 errors · engine cadence '+(d.engine_cadence_minutes||15)+'m');}
   }
 

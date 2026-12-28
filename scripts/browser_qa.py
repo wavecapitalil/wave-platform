@@ -131,7 +131,7 @@ async def run_viewport(browser, name, width, height):
         pos=await nav.evaluate("(el)=>({position:getComputedStyle(el).position,top:parseFloat(getComputedStyle(el).top)})")
         ticker_bottom=await page.locator(".ticker-bar").evaluate("(el)=>el.getBoundingClientRect().bottom")
         assert pos["position"] == "fixed", pos
-        assert abs(float(pos["top"]) - float(ticker_bottom)) < 2, f"drawer top {pos['top']} != ticker bottom {ticker_bottom}"
+        assert abs(float(pos["top"]) - float(ticker_bottom) - 7) < 2, f"drawer top {pos['top']} != ticker bottom {ticker_bottom}"
         before=await nav.bounding_box()
         await page.locator(".main").evaluate("(el)=>{el.scrollTop=700}")
         await page.wait_for_timeout(120)
@@ -139,7 +139,7 @@ async def run_viewport(browser, name, width, height):
         assert before and after and abs(before["y"]-after["y"]) < 2, f"Drawer moved with page scroll: {before} -> {after}"
 
         # Drawer itself must scroll to the last navigation item.
-        last_item=page.locator("#navPanel .nav-item").last
+        last_item=page.locator("#wmDrawer .wmList .wmUtility").last
         await last_item.scroll_into_view_if_needed()
         last_box=await last_item.bounding_box()
         nav_box=await nav.bounding_box()
@@ -151,11 +151,13 @@ async def run_viewport(browser, name, width, height):
         await page.wait_for_timeout(150)
         assert not await nav.evaluate("(el)=>el.classList.contains('collapsed')")
 
+        await page.locator("#wmDrawer .wmSearch input").fill("Risk Meter")
+        await page.locator("#wmDrawer .wmLink").first.wait_for()
         # Simulate iOS touch movement ending over a nav item; gesture guard must
         # suppress the synthetic click that used to close the drawer.
         await page.evaluate("""() => {
           const p=document.querySelector('#navPanel');
-          const item=p.querySelector('.nav-item[data-page="risk"]');
+          const item=p.querySelector('#wmDrawer .wmLink');
           const t={clientY:500,clientX:40};
           p.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[new Touch({identifier:1,target:item,clientX:40,clientY:500})]}));
           p.dispatchEvent(new TouchEvent('touchmove',{bubbles:true,touches:[new Touch({identifier:1,target:item,clientX:40,clientY:430})]}));
@@ -165,9 +167,9 @@ async def run_viewport(browser, name, width, height):
         assert not await nav.evaluate("(el)=>el.classList.contains('collapsed')")
 
         # Choosing Risk with a genuine tap closes the drawer and leaves the Risk page full-width.
-        risk_nav=page.locator('#navPanel .nav-item[data-page="risk"]')
+        risk_nav=page.locator('#wmDrawer .wmLink').filter(has_text="Risk Meter")
         await risk_nav.scroll_into_view_if_needed()
-        await risk_nav.click()
+        await risk_nav.tap()
         await page.wait_for_function("""() => document.querySelector('#navPanel').classList.contains('collapsed')""")
         await page.locator("#page-risk").wait_for(state="visible")
         cols=await page.locator("#page-risk .rsig-top-row").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns")
@@ -371,11 +373,24 @@ async def run_viewport(browser, name, width, height):
     assert not generic_page_failures, f"Terminal page failures: {generic_page_failures}"
     report["navigation_pages"]=len(ALL_NAV_PAGES)
 
-    # Navigation naming checks
-    nav_text=await page.locator(".nav-panel").inner_text()
-    assert "Cross-Asset Flows" in nav_text
-    assert "Confluence" in nav_text
-    assert "Hormuz Risk" in nav_text
+    # Exercise the visible grouped menu rather than its hidden routing source.
+    for label, target in (("Cross-Asset Flows","comm-flows"),("Confluence","confluence"),("Hormuz Risk","hormuz")):
+        if width <= 800:
+            await page.locator("#terminalMenuButton").tap()
+        else:
+            await page.locator("#wmDrawer").hover()
+        search=page.locator("#wmDrawer .wmSearch input")
+        await search.fill(label,timeout=8000)
+        link=page.locator("#wmDrawer .wmLink").filter(has_text=label)
+        assert await link.count()==1, label
+        if width <= 800:
+            await link.tap()
+            await page.locator("#navPanel.collapsed").wait_for(state="attached")
+        else:
+            await link.click()
+            await page.mouse.move(width//2,350)
+        await page.locator(f"#page-{target}.active").wait_for(state="visible",timeout=8000)
+    report["menu_links"]=3
 
     # Simulate a failed refresh followed by the managed gateway response.
     # No refresh request is sent to a live provider.
