@@ -55,7 +55,7 @@
   const shadow = host.attachShadow({ mode: "open" });
   const sheet = document.createElement("link");
   sheet.rel = "stylesheet";
-  sheet.href = "terminal-home.css?v=20261226-v3p1";
+  sheet.href = "terminal-home.css?v=20261228-classic1";
   shadow.innerHTML = `<div id="wave-desk" lang="he">
       <div class="wstage" dir="rtl">
         <div class="wnew" aria-label="סביבת העבודה של Wave">
@@ -2318,7 +2318,7 @@
     selected = profile.asset;
     range = profile.range;
     mode = profile.mode;
-    light = session.light;
+    light = document.documentElement.dataset.wc ? document.documentElement.dataset.wc !== "midnight" : session.light;
     sort = 0;
     big = false;
     scenario = session.p === 2 ? 2 : 0;
@@ -2482,9 +2482,7 @@
         toast(styles[j]);
         return;
       case "theme":
-        light = !light;
-        repaint();
-        layout();
+        if(window.wcToggle)window.wcToggle();else {light=!light;repaint();layout()}
         break;
       case "sort":
         sort = (sort + 1) % 3;
@@ -2944,6 +2942,12 @@
       console.error("Terminal overview", error);
     }
   };
+  window.addEventListener('wave-appearance',({detail})=>{
+   const next=detail!=='midnight';
+   if(next===light)return;
+   light=next;
+   if(profile && !host.hidden){repaint();layout()}
+  });
   shadow.prepend(sheet);
 })();
 /*

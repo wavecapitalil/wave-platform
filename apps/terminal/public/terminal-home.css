@@ -3852,3 +3852,16 @@
 .wstage .wi-personal{min-height:0;height:auto}
 .wstage .wi-personal .wi-title{flex-wrap:wrap;gap:6px}
 @container wavebox (max-width:550px){.wstage .localEnter{font-size:13px;padding:6px 9px}}
+
+#wave-desk .wstage :is(.wnew,.wi-module){
+ --bg:var(--c-bg);--surface:var(--c-solid);--ink:var(--c-ink);--mid:var(--c-sub);--dim:var(--c-sub);--hero:var(--c-solid);--line:var(--c-line);--br:var(--c-line);--softer:var(--c2);--accent:var(--c-hi);--au:var(--c-chip);--blue:var(--c-accent);--bl:var(--c-accent);--up:var(--c-gain);--down:var(--c-loss);--em:var(--c-gain);--rs:var(--c-loss);--foil:var(--c2);--track:var(--c-track);--rad:20px;--radius:20px;color:var(--c-ink);background:transparent;box-shadow:none}
+#wave-desk .wstage :is(.wmain,.wwork,.wnew,.wi-module){background:transparent!important}
+#wave-desk .wstage .wnew :is(.wpane,.wi-box,.v3Hero,.wi-change,.wclocks){background:var(--c-pane)!important;border-color:var(--c-frame)!important;box-shadow:var(--c-shade)!important;border-radius:22px;backdrop-filter:var(--c-filter);-webkit-backdrop-filter:var(--c-filter)}
+#wave-desk .v3Hero .wgreet h2{color:var(--c-hi)}
+#wave-desk .v3Hero .wactions .wbrief{background:var(--c-hi);color:var(--c-cta)}
+#wave-desk .wstage .v3Hero .wactions :is(.ghost,.localEnter){background:var(--c-solid);border-color:var(--c-line);color:var(--c-ink)}
+#wave-desk .wstage #wlist .wrow{background:color-mix(in srgb,var(--c-solid) 47%,transparent);border-color:var(--c-line);border-radius:15px}
+#wave-desk .wstage #wlist .wrow[aria-pressed=true]{background:var(--c-chip);border-color:var(--c-hi)}
+#wave-desk .wstage #localCard{background:var(--c-solid)}
+#wave-desk .wstage .wplot{background:var(--c-solid)}
+@media(prefers-reduced-motion:no-preference){#wave-desk .wstage button{transition:transform .16s ease,background-color .18s}#wave-desk .wstage button:active{transform:scale(.98)}}

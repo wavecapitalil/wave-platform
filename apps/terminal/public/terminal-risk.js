@@ -406,6 +406,7 @@ var _hrgChart1=null, _hrgChart2=null, _hrgChart3=null;
 
 async function hrgFred(series){
   var r = await fetch(API + '/api/fred?series=' + series);
+  if (!r.ok) return [];
   var txt = await r.text();
   var rows = txt.trim().split('\n').slice(1);
   var out = [];
@@ -683,6 +684,16 @@ async function loadHousingGauge(){
     var curCurve= curveData.length ? curveData[curveData.length-1].value : null;
     var curNFCI = nfciData.length  ? nfciData[nfciData.length-1].value  : null;
 
+    var missing = Object.entries({WOOD:woodRet,GLD:gldRet,COPX:copxRet,XHB:xhbRet,SPY:spyRet,DXY:dxyRet,VIX:curVIX,BAMLH0A0HYM2:curHY,T10Y2Y:curCurve,NFCI:curNFCI}).filter(function(p){return !Number.isFinite(p[1])}).map(function(p){return p[0]});
+    if(missing.length){
+      var he=getLang()==='he';
+      ['hrg-gauge-wrap','hrg-summary','hrg-portfolio'].forEach(function(k){document.getElementById(k).replaceChildren()});
+      document.getElementById('hrg-score-num').textContent='—';
+      document.getElementById('hrg-label').textContent=he?'נתונים חלקיים':'Incomplete data';
+      updEl.textContent=(he?'אין ציון כולל. סדרות חסרות — ':'Composite unavailable. Missing series — ')+missing.join(', ');
+      hrgDrawCharts(woodH,gldH,copxH,hyData,curveData);
+      return;
+    }
     var fmt1 = function(v){ return v!==null ? (v>0?'+':'')+v.toFixed(1)+'%' : '—'; };
 
     var signals = {
@@ -747,7 +758,9 @@ async function loadHousingGauge(){
     if(window.WaveDataLog)WaveDataLog.record('housing:pull',{section:'Housing Risk Gauge',metric:'Composite',source:'Cross-asset signals',pulledAt:new Date().toISOString(),skipSources:true});
   }catch(e){
     console.error('loadHousingGauge:',e);
-    if(updEl) updEl.textContent = 'Error — '+e.message;
+    document.getElementById('hrg-score-num').textContent='—';
+    ['hrg-label','hrg-summary','hrg-portfolio'].forEach(function(k){document.getElementById(k).replaceChildren()});
+    if(updEl) updEl.textContent = getLang()==='he'?'מקור נתונים אינו זמין. אין ציון כולל.':'Source unavailable. No composite.';
     document.getElementById('hrg-gauge-wrap').innerHTML = '';
   }
 }

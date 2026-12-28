@@ -10,6 +10,7 @@ function receive(event){
   document.title=doc.title;
   document.head.appendChild(doc.querySelector('style'));
   document.body.replaceChildren.apply(document.body,Array.from(doc.body.childNodes).concat(credit));
+  if(window.wcRefreshReport)window.wcRefreshReport();
   received=true;window.removeEventListener('message',receive);window.opener=null;source=null;
  }catch(e){document.querySelector('[role=status]').textContent='לא ניתן להציג את הצילום. חזרו למחשבון ושמרו צילום חדש.';}
 }

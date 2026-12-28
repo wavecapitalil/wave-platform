@@ -190,7 +190,7 @@
     }};
     var name = document.getElementById('srName');
     var symbolNode = document.getElementById('srSymbol');
-    if (name) name.textContent = symbol;
+    if (name) name.textContent = symbol + (getLang()==='he'?' · נתוני החזקות אינם זמינים במקור':' · Holdings unavailable from source');
     if (symbolNode) symbolNode.textContent = symbol;
     renderChart([]);
     renderMetrics(current.metrics);
