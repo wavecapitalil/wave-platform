@@ -31,6 +31,29 @@ class RouteRegistryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sector_coverage({"subsectors":[]},"XLE")
 
+    def test_options_retry(self):
+        from flask_snapshots import options_response, _spec
+        from unittest.mock import Mock
+        spec=_spec("/api/flows/options",{"symbol":"SPY"})
+        bad=Mock(status_code=502)
+        ok=Mock(status_code=200)
+        ok.get_json.return_value={"symbol":"SPY","expiry":"2026-12-31",
+            "call_open_interest":14,"put_open_interest":8,"call_volume":2,"put_volume":0}
+        client=Mock()
+        delays=[]
+        client.get.side_effect=[bad,ok]
+        self.assertIs(options_response(client,spec,delays.append),ok)
+        self.assertEqual(delays,[1])
+        client.get.side_effect=[bad]*3
+        self.assertIs(options_response(client,spec,delays.append),bad)
+        self.assertEqual(delays,[1,1,3])
+        ok.get_json.return_value={"symbol":"SPY","error":"no chain"}
+        client.get.side_effect=[ok]*3
+        with self.assertRaises(ValueError):
+            options_response(client,spec,delays.append)
+        client.get.side_effect=[Mock(status_code=429)]
+        self.assertEqual(options_response(client,spec,delays.append).status_code,429)
+
     def test_keys_are_unique(self):
         specs=route_specs()
         keys=[s.key for s in specs]

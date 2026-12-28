@@ -220,11 +220,35 @@ def positive_history(payload):
     return {"dates":[d for d,v in pairs], "closes":[v for d,v in pairs]}
 
 
+def options_response(client, spec, sleep):
+    # Idempotent reads only. A missing chain must not become a successful snapshot.
+    for delay in (0, 1, 3):
+        if delay:
+            sleep(delay)
+        response = client.get(spec.path, query_string=spec.query_dict)
+        if response.status_code == 200:
+            body = response.get_json(silent=True)
+            if (isinstance(body,dict) and not body.get("error")
+                    and body.get("symbol")==spec.query_dict["symbol"] and body.get("expiry")
+                    and all(isinstance(body.get(k),(int,float)) and body[k]>=0
+                            for k in ("call_open_interest","put_open_interest","call_volume","put_volume"))):
+                return response
+        elif response.status_code not in (408,500,502,503,504):
+            return response
+    if response.status_code == 200:
+        raise ValueError("Options unavailable, retaining last verified snapshot")
+    return response
+
+
 def collect_flask_route(spec: RouteSpec):
     _warm_for(spec)
     app = _app()
     with app.test_client() as client:
-        response = client.get(spec.path, query_string=spec.query_dict)
+        if spec.path == "/api/flows/options":
+            from time import sleep
+            response = options_response(client, spec, sleep)
+        else:
+            response = client.get(spec.path, query_string=spec.query_dict)
 
     status = int(response.status_code)
     content_type = response.content_type or ""
