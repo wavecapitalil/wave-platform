@@ -1,6 +1,6 @@
 {
   "schema": "wave.uber-tracker.bundle.v1",
-  "generated_at": "2026-12-29T19:50:02+02:00",
+  "generated_at": "2026-12-29T23:53:34+02:00",
   "timezone": "Asia/Jerusalem",
   "utc_offset_standard": "+02:00",
   "baseline_pull": {
@@ -12,7 +12,7 @@
     "note_en": "Baseline pull is dated 5 November 2026, Asia/Jerusalem (UTC+2). The collection log has no clock time."
   },
   "last_attempt": {
-    "at": "2026-12-29T19:50:02+02:00",
+    "at": "2026-12-29T23:53:34+02:00",
     "timezone": "Asia/Jerusalem",
     "utc_offset": "+02:00",
     "clock_time_logged": true,
@@ -20,8 +20,8 @@
     "eats_basket_window": false,
     "quotes_collected": 0,
     "new_observations": 0,
-    "reachable": 15,
-    "checked": 16,
+    "reachable": 19,
+    "checked": 21,
     "skip_reason": "In-app Uber, Lyft, and Eats quotes need an authenticated session. This job does not log in and does not parse new trip or order figures from HTML or PDF.",
     "checks": [
       {
@@ -77,6 +77,51 @@
         "content_type": "application/pdf",
         "sample_bytes": 64,
         "error": null
+      },
+      {
+        "id": "lawa-2026-10",
+        "url": "https://www.lawa.org/sites/lawa/files/2026-11/10%20Oct%202026.pdf",
+        "expects": "pdf",
+        "status": 200,
+        "content_type": "application/pdf",
+        "sample_bytes": 64,
+        "error": null
+      },
+      {
+        "id": "lawa-2026-11",
+        "url": "https://www.lawa.org/sites/lawa/files/2026-12/11%20Nov%202026.pdf",
+        "expects": "pdf",
+        "status": 200,
+        "content_type": "application/pdf",
+        "sample_bytes": 64,
+        "error": null
+      },
+      {
+        "id": "chicago-tnp",
+        "url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+        "expects": "page",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "sample_bytes": 64,
+        "error": null
+      },
+      {
+        "id": "sfo-tnc",
+        "url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+        "expects": "page",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "sample_bytes": 64,
+        "error": null
+      },
+      {
+        "id": "illinois-press",
+        "url": "https://www.thetimesweekly.com/news/illinois-rideshare-union-law-uber-lyft-report-9-million-rides-in-first-month-728205e3",
+        "expects": "page",
+        "status": 403,
+        "content_type": "",
+        "sample_bytes": 0,
+        "error": "HTTP Error 403: Forbidden"
       },
       {
         "id": "driver-ad-New York City",
