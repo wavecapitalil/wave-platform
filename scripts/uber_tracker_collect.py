@@ -32,6 +32,9 @@ def public_urls() -> list[dict]:
     ]
     for row in build.read_csv("lax_tnc_monthly.csv"):
         urls.append({"id": f"lawa-{row['month']}", "url": row["source_url"], "expects": "pdf"})
+    urls.append({"id": "chicago-tnp", "url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh", "expects": "page"})
+    urls.append({"id": "sfo-tnc", "url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3", "expects": "page"})
+    urls.append({"id": "illinois-press", "url": "https://www.thetimesweekly.com/news/illinois-rideshare-union-law-uber-lyft-report-9-million-rides-in-first-month-728205e3", "expects": "page"})
     for row in build.read_csv("driver_signup_bonuses.csv"):
         urls.append({"id": f"driver-ad-{row['city']}", "url": row["source_url"], "expects": "page"})
     return urls

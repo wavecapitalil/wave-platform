@@ -110,44 +110,44 @@ def load_fetch_log() -> list[dict]:
     return rows
 
 
-def inference(nyc, lax):
-    first, last = nyc[0], nyc[-1]
-    may = next(row for row in nyc if row["month"] == "2026-05")
-    aug = next(row for row in lax if row["month"] == "2026-09")
-    jun = next(row for row in lax if row["month"] == "2026-06")
-    nyc_full = pct_change(last["uber_trips_per_day"], first["uber_trips_per_day"])
-    nyc_recent = pct_change(last["uber_trips_per_day"], may["uber_trips_per_day"])
+def inference(nyc, lax, chicago, sfo):
+    nyc_last = nyc[-1]
+    chicago_last = chicago[-1]
+    sfo_last = sfo[-1]
+    lax_last = next(row for row in lax if row["month"] == "2026-11")
     components = [
-        {"id": "nyc_uber_daily_full_window", "change_pct": round(nyc_full, 2), "read": direction(nyc_full),
-         "detail": f"{first['month']} to {last['month']}"},
-        {"id": "nyc_uber_daily_since_may", "change_pct": round(nyc_recent, 2), "read": direction(nyc_recent),
-         "detail": f"2026-05 to {last['month']}, not seasonally adjusted"},
-        {"id": "lax_tnc_latest_month_yoy", "change_pct": aug["yoy_pct"], "read": direction(aug["yoy_pct"]),
-         "detail": aug["month"]},
-        {"id": "lax_tnc_ytd_yoy", "change_pct": aug["ytd_yoy_pct"], "read": direction(aug["ytd_yoy_pct"]),
-         "detail": f"year to {aug['month']}"},
-        {"id": "lax_tnc_june_yoy", "change_pct": jun["yoy_pct"], "read": direction(jun["yoy_pct"]),
-         "detail": jun["month"]},
+        {"id": "nyc_uber_latest_month_yoy", "change_pct": nyc_last["uber_yoy_pct"], "read": direction(nyc_last["uber_yoy_pct"]),
+         "detail": nyc_last["month"]},
+        {"id": "chicago_tnc_latest_month_yoy", "change_pct": None if chicago_last["yoy_pct"] is None else round(chicago_last["yoy_pct"], 1),
+         "read": direction(chicago_last["yoy_pct"]), "detail": chicago_last["month"]},
+        {"id": "sfo_tnc_latest_month_yoy", "change_pct": None if sfo_last["yoy_pct"] is None else round(sfo_last["yoy_pct"], 1),
+         "read": direction(sfo_last["yoy_pct"]), "detail": sfo_last["month"]},
+        {"id": "lax_tnc_latest_month_yoy", "change_pct": lax_last["yoy_pct"], "read": direction(lax_last["yoy_pct"]),
+         "detail": lax_last["month"]},
+        {"id": "lax_tnc_ytd_yoy", "change_pct": lax_last["ytd_yoy_pct"], "read": direction(lax_last["ytd_yoy_pct"]),
+         "detail": f"year to {lax_last['month']}"},
     ]
     reads = {row["read"] for row in components}
-    # Disagreement across the public volume proxies, with the quote panel still empty, is a stable read.
-    # An empty quote is not scored as zero.
+    # Disagreement across the public volume proxies is a stable read.
+    # An empty quote is not scored as zero. Press-reported Illinois figures stay out of the score.
     label = "stable" if reads != {"improving"} and reads != {"deteriorating"} else next(iter(reads))
     if label == "improving" and "deteriorating" in reads:
         label = "stable"
-    share_first = first["uber_share_pct"]
-    share_last = last["uber_share_pct"]
+    nyc_yoy = nyc_last["uber_yoy_pct"]
+    share_last = nyc_last["uber_share_pct"]
+    chicago_yoy = chicago_last["yoy_pct"]
+    sfo_yoy = sfo_last["yoy_pct"]
     line_he = (
-        f"יציב — נפח יומי של Uber בניו יורק {nyc_full:+.1f}% מ{month_he(first['month'])} עד {month_he(last['month'])} "
-        f"(מ{month_he('2026-05')} עד {month_he(last['month'])} {nyc_recent:+.1f}%, בלי התאמה עונתית), "
-        f"נתח Uber מול Lyft {share_last}% אחרי {share_first}%. "
-        f"ב-LAX נפח TNC מתחילת השנה {aug['ytd_yoy_pct']:+.1f}% והחודש האחרון {aug['yoy_pct']:+.1f}%."
+        f"יציב — ניו יורק אוקטובר {nyc_yoy:+.1f}% מול שנה, נתח Uber ירד ל-{share_last}%. "
+        f"שיקגו אוקטובר {chicago_yoy:+.2f}% מול שנה. "
+        f"SFO אוקטובר {sfo_yoy:+.2f}% מול שנה. "
+        f"LAX נובמבר {lax_last['yoy_pct']:+.1f}% מול שנה, והמצטבר מתחילת השנה {lax_last['ytd_yoy_pct']:+.1f}%."
     )
     line_en = (
-        f"Stable — NYC Uber daily volume {nyc_full:+.1f}% from {first['month']} to {last['month']} "
-        f"(May 2026 to {last['month']} {nyc_recent:+.1f}%, not seasonally adjusted), "
-        f"Uber share versus Lyft {share_last}% after {share_first}%. "
-        f"LAX TNC year-to-date {aug['ytd_yoy_pct']:+.1f}% and the latest month {aug['yoy_pct']:+.1f}%. "
+        f"Stable — NYC October {nyc_yoy:+.1f}% year over year, Uber share eased to {share_last}%. "
+        f"Chicago October {chicago_yoy:+.2f}% year over year. "
+        f"SFO October {sfo_yoy:+.2f}% year over year. "
+        f"LAX November {lax_last['yoy_pct']:+.1f}% year over year versus year-to-date {lax_last['ytd_yoy_pct']:+.1f}%. "
         "The fare, wait, and surge basket is unobserved."
     )
     return {
@@ -162,6 +162,7 @@ def inference(nyc, lax):
         "excluded": [
             "SEC growth rates are facts about the company print, not inputs to this proxy read.",
             "Driver-guarantee ads are a single date, so they have no direction.",
+            "Illinois company-split figures are press-reported and cover a partial month, so they stay out of the score.",
             "Empty fare, ETA, surge, Eats, and consensus series are unobserved, not zero.",
         ],
         "not_a_recommendation": True,
@@ -169,11 +170,17 @@ def inference(nyc, lax):
 
 
 HE_MONTHS = ["", "ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+HE_MONTHS_SHORT = ["", "ינו׳", "פבר׳", "מרץ", "אפר׳", "מאי", "יוני", "יולי", "אוג׳", "ספט׳", "אוק׳", "נוב׳", "דצמ׳"]
 
 
 def month_he(iso: str) -> str:
     year, month = str(iso).split("-")[:2]
     return f"{HE_MONTHS[int(month)]} {year}"
+
+
+def month_he_short(iso: str) -> str:
+    year, month = str(iso).split("-")[:2]
+    return f"{HE_MONTHS_SHORT[int(month)]} {year}"
 
 
 def seg(text, ltr=False, url=None):
@@ -185,7 +192,7 @@ def seg(text, ltr=False, url=None):
     return item
 
 
-def methodology_notes(nyc, lax, bonuses, guide, routes, cadence, proxy):
+def methodology_notes(nyc, lax, chicago, sfo, illinois, bonuses, guide, routes, cadence, proxy):
     """User-facing method notes. Collection stamps and file names stay in the data README."""
     del cadence
     nyc_links = []
@@ -204,6 +211,9 @@ def methodology_notes(nyc, lax, bonuses, guide, routes, cadence, proxy):
     for row in bonuses:
         ad_links.append(seg(row["city"], url=row["source_url"]))
         ad_links.append(seg(" "))
+    chicago_url = chicago[0]["source_url"] if chicago else None
+    sfo_url = sfo[0]["source_url"] if sfo else None
+    illinois_url = illinois["source_url"] if illinois else None
     return [
         {
             "id": "sec-q3",
@@ -280,8 +290,76 @@ def methodology_notes(nyc, lax, bonuses, guide, routes, cadence, proxy):
                 seg("Monthly trips, the daily average, year-over-year and year-to-date are the columns in the LAWA report. These are ride-hail trips at LAX, not Uber alone and not all of Los Angeles."),
             ],
             "links": lax_links,
-            "freq_he": [seg("חודשי, עם פרסום הדוח.")],
-            "freq_en": [seg("Monthly, when the report is published.")],
+            "freq_he": [seg("חודשי, עם פרסום הדוח. חודשים חסרים אינם ממולאים.")],
+            "freq_en": [seg("Monthly, when the report is published. Missing months are not filled in.")],
+        },
+        {
+            "id": "chicago",
+            "title_he": "שיקגו, נסיעות TNP עירוניות",
+            "title_en": "Chicago citywide TNP trips",
+            "calc_he": [
+                seg("ספירת כל נסיעות ספקי רשת התחבורה בשיקגו לפי חודש. אין פיצול "),
+                seg("Uber", ltr=True),
+                seg(" מול "),
+                seg("Lyft", ltr=True),
+                seg(" בקובץ זה. השינוי השנתי משווה לאותו חודש בשנה הקודמת כשיש זוג."),
+            ],
+            "calc_en": [
+                seg("Count of all Chicago transportation-network trips by month. This file has no Uber versus Lyft split. Year-over-year compares with the same month a year earlier when that pair exists."),
+            ],
+            "links": [seg("Chicago Data Portal · 6dvr-xwnh", url=chicago_url)] if chicago_url else [],
+            "freq_he": [seg("חודשי. חודשי 2025 בלי זוג שנתי נשארים בלי שינוי שנתי.")],
+            "freq_en": [seg("Monthly. 2025 months without a prior-year pair keep an empty year-over-year cell.")],
+        },
+        {
+            "id": "sfo",
+            "title_he": "SFO, נסיעות TNC בשדה",
+            "title_en": "SFO airport TNC trips",
+            "calc_he": [
+                seg("סכום איסופים והורדות של "),
+                seg("TNC", ltr=True),
+                seg(" ב-"),
+                seg("SFO", ltr=True),
+                seg(". אלה נסיעות שדה, לא "),
+                seg("Uber", ltr=True),
+                seg(" בלבד ולא כל סן פרנסיסקו."),
+            ],
+            "calc_en": [
+                seg("Sum of TNC pickups and drop-offs at SFO. These are airport trips, not Uber alone and not all of San Francisco."),
+            ],
+            "links": [seg("DataSF · e3x5-4br3", url=sfo_url)] if sfo_url else [],
+            "freq_he": [seg("חודשי.")],
+            "freq_en": [seg("Monthly.")],
+        },
+        {
+            "id": "illinois",
+            "title_he": "אילינוי, פיצול Uber מול Lyft",
+            "title_en": "Illinois Uber versus Lyft split",
+            "calc_he": [
+                seg("המספרים ל-5–30 בנובמבר 2026 הם דיווח עיתונאי של "),
+                seg("The Times Weekly", ltr=True),
+                seg(" שמצטט את מזכיר המדינה של אילינוי. זה חודש חלקי, בלי השוואה לשנה קודמת, ולא אומת מול הורדה רשמית."),
+            ],
+            "calc_en": [
+                seg("The 5–30 November 2026 figures are a press report from The Times Weekly citing the Illinois Secretary of State. Partial month, no year-ago pair, and not independently verified against an official download."),
+            ],
+            "links": [seg("The Times Weekly", url=illinois_url)] if illinois_url else [],
+            "freq_he": [seg("דיווח ראשון לפי חוק איגוד ההסעות.")],
+            "freq_en": [seg("First report under the rideshare union law.")],
+        },
+        {
+            "id": "signal-feed",
+            "title_he": "פיד אותות בארבע שכבות",
+            "title_en": "Four-layer signal feed",
+            "calc_he": [
+                seg("בכירים, אנליסטים, פוסטים ב-X ושינויי רגולציה, עם קישור למקור. חלון של 7 ימים או 30 ימים לפי תאריך האירוע. תגיות: נפח, תמחור, היצע נהגים, Take Rate, AV ותחרות, ומשלוחים כשהמקור מתייחס לכך."),
+            ],
+            "calc_en": [
+                seg("Executives, analysts, X posts and regulatory changes, each with a source link. The 7-day or 30-day window follows the event date."),
+            ],
+            "links": [],
+            "freq_he": [seg("מתעדכן כשמתפרסם אות מאומת חדש.")],
+            "freq_en": [seg("Updates when a new verified signal is published.")],
         },
         {
             "id": "driver-ads",
@@ -354,6 +432,10 @@ def build() -> dict:
     routes = read_csv("route_basket.csv")
     nyc_raw = read_csv("nyc_hvfhv_monthly.csv")
     lax_raw = read_csv("lax_tnc_monthly.csv")
+    chicago_raw = read_csv("chicago_tnp_monthly.csv")
+    sfo_raw = read_csv("sfo_tnc_monthly.csv")
+    illinois_raw = read_csv("illinois_tnc.csv")
+    feed = json.loads((DATA / "signal_feed.json").read_text(encoding="utf-8"))
     bonuses_raw = read_csv("driver_signup_bonuses.csv")
     sec_raw = read_csv("sec_q3_2026.csv")
     guide = json.loads((DATA / "sec_q4_2026_guide.json").read_text(encoding="utf-8"))
@@ -376,7 +458,7 @@ def build() -> dict:
             "days": days,
             "uber_trips_per_day": None if uber_month is None else uber_month / days,
             "lyft_trips_per_day": None if lyft_month is None else lyft_month / days,
-            "uber_share_pct": None if not uber_month or lyft_month is None else round(100 * uber_month / (uber_month + lyft_month), 1),
+            "uber_share_pct": None if not uber_month or lyft_month is None else round(100 * uber_month / (uber_month + lyft_month), 2),
             "uber_month_est": uber_month,
             "lyft_month_est": lyft_month,
             "hv_total_per_day": None if uber_month is None or lyft_month is None else (uber_month + lyft_month) / days,
@@ -416,6 +498,54 @@ def build() -> dict:
             "proxy_for": None,
             "timezone": "America/Los_Angeles",
         })
+    chicago = []
+    for row in chicago_raw:
+        chicago.append({
+            "month": row["month"],
+            "trips_total": num(row["trips_total"]),
+            "trips_per_day": num(row["trips_per_day"]),
+            "prior_year_trips_total": num(row["prior_year_trips_total"]),
+            "yoy_pct": num(row["yoy_pct"]),
+            "source": row["source"],
+            "source_url": row["source_url"],
+            "kind": "fact",
+            "company_split": False,
+            "timezone": "America/Chicago",
+        })
+    sfo = []
+    for row in sfo_raw:
+        sfo.append({
+            "month": row["month"],
+            "pickups": num(row["pickups"]),
+            "dropoffs": num(row["dropoffs"]),
+            "trips_total": num(row["trips_total"]),
+            "yoy_pct": num(row["yoy_pct"]),
+            "pickups_yoy_pct": num(row["pickups_yoy_pct"]),
+            "dropoffs_yoy_pct": num(row["dropoffs_yoy_pct"]),
+            "source": row["source"],
+            "source_url": row["source_url"],
+            "kind": "fact",
+            "company_split": False,
+            "timezone": "America/Los_Angeles",
+        })
+    illinois_row = illinois_raw[0]
+    illinois = {
+        "period_start": illinois_row["period_start"],
+        "period_end": illinois_row["period_end"],
+        "period_he": "5–30 בנובמבר 2026",
+        "uber_total": num(illinois_row["uber_total"]),
+        "lyft_total": num(illinois_row["lyft_total"]),
+        "combined_total": num(illinois_row["combined_total"]),
+        "uber_share_pct": num(illinois_row["uber_share_pct"]),
+        "source": illinois_row["source"],
+        "source_type": illinois_row["source_type"],
+        "source_url": illinois_row["source_url"],
+        "kind": "press_reported",
+        "official_data_verified": False,
+        "partial_month": True,
+        "yoy_pct": None,
+        "timezone": "America/Chicago",
+    }
     bonuses = []
     for row in bonuses_raw:
         bonuses.append({
@@ -468,7 +598,7 @@ def build() -> dict:
 
     last_attempt = fetches[-1] if fetches else None
     generated_at = (last_attempt or {}).get("at")
-    proxy = inference(nyc, lax)
+    proxy = inference(nyc, lax, chicago, sfo)
     cadence = json.loads((DATA / "schema.json").read_text(encoding="utf-8"))["cadence"]
     bundle = {
         "schema": "wave.uber-tracker.bundle.v1",
@@ -486,7 +616,7 @@ def build() -> dict:
         "last_attempt": last_attempt,
         "cadence": cadence,
         "inference": proxy,
-        "methodology": methodology_notes(nyc, lax, bonuses, guide, routes, cadence, proxy),
+        "methodology": methodology_notes(nyc, lax, chicago, sfo, illinois, bonuses, guide, routes, cadence, proxy),
         "sec_print": sec,
         "q4_guide": guide,
         "consensus": {
@@ -511,12 +641,16 @@ def build() -> dict:
         "series": {
             "nyc_hvfhv": {"kind": "fact", "observations": nyc},
             "lax_tnc": {"kind": "fact", "observations": lax},
+            "chicago_tnp": {"kind": "fact", "observations": chicago, "company_split": False},
+            "sfo_tnc": {"kind": "fact", "observations": sfo, "company_split": False},
+            "illinois_tnc": {"kind": "press_reported", "observation": illinois},
             "driver_bonuses": {"kind": "fact", "observations": bonuses},
             "drive_quotes": {"kind": "unobserved", "observations": quotes},
             "eats_customer": {"kind": "unobserved", "observations": eats_customer},
             "eats_basket": {"kind": "unobserved", "observations": eats_basket},
             "eats_merchant": {"kind": "unobserved", "observations": eats_merchant},
         },
+        "signal_feed": feed,
         "charts": {
             "drive_price_index": empty_chart(
                 "drive_price_index", "מדד מחיר לפי עיר", "Price index by city",

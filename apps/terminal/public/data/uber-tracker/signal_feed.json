@@ -1,0 +1,595 @@
+{
+  "as_of": "2026-12-28",
+  "windows": {
+    "last_7_days": "2026-12-21 to 2026-12-28",
+    "last_30_days": "2026-11-28 to 2026-12-28"
+  },
+  "items": [
+    {
+      "id": "regulatory-2026-12-27-Chicago",
+      "layer": "regulatory",
+      "window": "7d",
+      "date": "2026-12-27",
+      "actor": "Chicago",
+      "outlet": "Proposed; budget not passed",
+      "url": "https://chicago.suntimes.com/city-hall/2026/12/27/mayor-johnson-alders-2027-city-budget-plan",
+      "tags": [
+        "pricing power",
+        "volume"
+      ],
+      "tags_he": [
+        "תמחור",
+        "נפח"
+      ],
+      "summary_he": "פשרת ראש העיר מעלה את מס הנסיעה מ-1.13 ל-1.55 דולר. תיקון מאוחר יותר דווח כמעלה ל-1.90 דולר ועוד תוספת שדה תעופה מ-5 ל-7 דולר. אין תקציב נכון לישיבת 27 בדצמבר; המועד האחרון 29 בדצמבר.",
+      "summary_en": "Mayor's compromise raises the per-ride rideshare tax from $1.13 to $1.55 (https://wearechicagoland.com/news/2026/12/14/johnson-compromise-budget-drops-head-tax). A later mayoral revision reportedly lifts it to $1.90 plus airport surcharge $5 -> $7 (https://thechicagolandjournal.com/chicago-council-leaves-2027-budget-unresolved-after-special-sunday-meeting/). No budget as of the Dec 27 Sunday meeting; deadline Dec 29.",
+      "action": null,
+      "title": null,
+      "status": "Proposed; budget not passed",
+      "kind": "fact"
+    },
+    {
+      "id": "x-2026-12-25-@TheRideshareGuy",
+      "layer": "x",
+      "window": "7d",
+      "date": "2026-12-25",
+      "actor": "@TheRideshareGuy",
+      "outlet": "@TheRideshareGuy",
+      "url": "https://x.com/TheRideshareGuy/status/2136284198055154071",
+      "tags": [
+        "pricing power",
+        "take rate"
+      ],
+      "tags_he": [
+        "תמחור",
+        "Take Rate"
+      ],
+      "summary_he": "טען ש-Uber מקבלת הזמנות Reserve אך משדכת אותן לפי דרישה, גובה מחירי Reserve ומשלמת תעריף נהג לפי דרישה. צבע אנקדוטלי מצד הנהג על Take Rate; לא אומת.",
+      "summary_en": "Claimed Uber accepts Reserve bookings but matches them on demand, charging Reserve prices while paying on-demand driver fares. Anecdotal driver-side color on take rate; unverified.",
+      "action": null,
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "x-2026-12-25-@Comm0nSense79",
+      "layer": "x",
+      "window": "7d",
+      "date": "2026-12-25",
+      "actor": "@Comm0nSense79",
+      "outlet": "@Comm0nSense79",
+      "url": "https://x.com/Comm0nSense79/status/2136588184142192955",
+      "tags": [
+        "pricing power"
+      ],
+      "tags_he": [
+        "תמחור"
+      ],
+      "summary_he": "חשבון דל-עוקבים: טוען שהצעת התקציב החלופית של חברי המועצה בשיקגו כוללת אגרת Uber של 7 דולר בשדה התעופה מול מס נסיעה של 1.55 דולר אצל ראש העיר. לא אומת; לעקוב אחרי התקציב הסופי.",
+      "summary_en": "Low-follower account: says aldermen's alternative Chicago budget includes a $7 airport Uber fee vs mayor's $1.55 rideshare tax. Unconfirmed; watch final budget.",
+      "action": null,
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "x-2026-12-23-@LosDeliveristas",
+      "layer": "x",
+      "window": "7d",
+      "date": "2026-12-23",
+      "actor": "@LosDeliveristas",
+      "outlet": "@LosDeliveristas",
+      "url": "https://x.com/LosDeliveristas/status/2135824923587227739",
+      "tags": [
+        "delivery",
+        "driver supply"
+      ],
+      "tags_he": [
+        "משלוחים",
+        "היצע נהגים"
+      ],
+      "summary_he": "כינו את חסימת בית המשפט לחוק השבתת שליחים בניו יורק מכה ל-80,000 עובדי משלוחים. הפלטפורמות שומרות גמישות השבתה.",
+      "summary_en": "Called the court block of NYC's courier deactivation law 'a setback for 80,000 delivery workers'. Platforms keep deactivation flexibility.",
+      "action": null,
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "regulatory-2026-12-23-Illinois-statewide",
+      "layer": "regulatory",
+      "window": "7d",
+      "date": "2026-12-23",
+      "actor": "Illinois (statewide)",
+      "outlet": "In effect; first data released",
+      "url": "https://www.thetimesweekly.com/news/illinois-rideshare-union-law-uber-lyft-report-9-million-rides-in-first-month-728205e3",
+      "tags": [
+        "volume",
+        "driver supply"
+      ],
+      "tags_he": [
+        "נפח",
+        "היצע נהגים"
+      ],
+      "summary_he": "סדרת נתונים חדשה: לפי חוק איגוד ההסעות, דיווחי החברות הראשונים (5–30 בנובמבר) מראים Uber 6,251,255 נסיעות שהושלמו באילינוי ו-Lyft 2,904,726 (נתח Uber כ-68.3%). אגרה 4 סנט לנסיעה, עולה ל-20 סנט עם הסמכת איגוד. המספרים מדיווח עיתונאי שמצטט את מזכיר המדינה.",
+      "summary_en": "NEW ALT-DATA SERIES: under the rideshare union law, first company reports (Nov 5–30) show Uber 6,251,255 completed Illinois rides and Lyft 2,904,726 (Uber share ~68.3%). Fee 4 cents/ride, rising to 20 cents once a union is certified (likely early 2027); companies barred from passing it to riders by origin. Official SOS release (Dec 17) returned access denied; figures from press citing it.",
+      "action": null,
+      "title": null,
+      "status": "In effect; first data released",
+      "kind": "fact"
+    },
+    {
+      "id": "executives-2026-12-23-Andrew-Macdonald",
+      "layer": "executives",
+      "window": "7d",
+      "date": "2026-12-23",
+      "actor": "Andrew Macdonald",
+      "outlet": "X post (@andrewgordonmac)",
+      "url": "https://x.com/andrewgordonmac/status/2135717075821920462",
+      "tags": [
+        "AV & competition"
+      ],
+      "tags_he": [
+        "AV ותחרות"
+      ],
+      "summary_he": "פוסט: ברלין היעד הבא. Verne ו-Pony.ai מתכוננות לבדיקות אוטונומיות בגרמניה, עם נסיעות מתוכננות דרך אפליקציית Uber ב-2027. הרחבת AV בערוץ החברה, בלי מדדים.",
+      "summary_en": "'Next stop: Berlin' — Verne and Pony.ai preparing autonomous road testing in Germany, rides planned through the Uber app in 2027. Company-channel AV expansion, no metrics.",
+      "action": null,
+      "title": "President & COO",
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "executives-2026-12-22-Uber-corporate",
+      "layer": "executives",
+      "window": "7d",
+      "date": "2026-12-22",
+      "actor": "Uber (corporate)",
+      "outlet": "X post",
+      "url": "https://x.com/Uber/status/2135314404426367111",
+      "tags": [
+        "AV & competition"
+      ],
+      "tags_he": [
+        "AV ותחרות"
+      ],
+      "summary_he": "רכבי WeRide GXR אוטונומיים מגיעים ללונדון, בהמשך לתוכניות מדריד וציריך. מיפוי ובדיקות בקרוב, מסגור מסחרי ל-2027.",
+      "summary_en": "WeRide GXR autonomous vehicles coming to London, building on Madrid and Zurich plans; mapping/testing shortly, commercial framing for 2027.",
+      "action": null,
+      "title": "@Uber",
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "x-2026-12-21-@NYTWA",
+      "layer": "x",
+      "window": "7d",
+      "date": "2026-12-21",
+      "actor": "@NYTWA",
+      "outlet": "@NYTWA",
+      "url": "https://x.com/NYTWA/status/2135137997603398052",
+      "tags": [
+        "driver supply"
+      ],
+      "tags_he": [
+        "היצע נהגים"
+      ],
+      "summary_he": "יותר מ-500 חברים השיקו קואופרטיב ביטוח והוצאות משותפות בבעלות נהגים (כנס ייסוד ב-20 בדצמבר). הנושא: לחץ עלות ביטוח לנהגים.",
+      "summary_en": "500+ members launched a driver-owned insurance and shared-expenses cooperative (founding conference Dec 20); driver insurance cost pressure is the theme.",
+      "action": null,
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "regulatory-2026-12-21-New-York-City",
+      "layer": "regulatory",
+      "window": "7d",
+      "date": "2026-12-21",
+      "actor": "New York City",
+      "outlet": "Blocked by court",
+      "url": "https://www.cnbc.com/2026/12/22/judge-blocks-nyc-delivery-driver-protection-law-amazon-uber.html",
+      "tags": [
+        "delivery",
+        "driver supply"
+      ],
+      "tags_he": [
+        "משלוחים",
+        "היצע נהגים"
+      ],
+      "summary_he": "שופט פדרלי חסם את חוק השבתת שליחים בניו יורק, שנועד ל-17 בינואר, בהמתנה לתביעת Amazon/Uber/Instacart. חוק השבתה דומה להסעות נפסל ביולי; העיר ערערה.",
+      "summary_en": "Federal judge (order issued Monday Dec 21) blocked NYC's courier just-cause deactivation law, set for Jan 17, pending Amazon/Uber/Instacart suit. A similar ride-hail deactivation law was ruled invalid in July; city appealed.",
+      "action": null,
+      "title": null,
+      "status": "Blocked by court",
+      "kind": "fact"
+    },
+    {
+      "id": "executives-2026-12-21-Dara-Khosrowshahi",
+      "layer": "executives",
+      "window": "7d",
+      "date": "2026-12-21",
+      "actor": "Dara Khosrowshahi",
+      "outlet": "Trump Accounts roundtable, Mar-a-Lago (press pool; Benzinga)",
+      "url": "https://www.benzinga.com/news/politics/26/12/64366633/trump-says-hell-ditch-secret-service-for-uber-ceo-dara-khosrowshahi-offers-to-build-uber-secret-service",
+      "tags": [
+        "driver supply"
+      ],
+      "tags_he": [
+        "היצע נהגים"
+      ],
+      "summary_he": "הודיע ש-Uber תשווה את תרומת חשבון Trump הפדרלית של 1,000 דולר לילדי הנהגים והשליחים הפעילים ביותר. הטבת שימור למרוויחים המובילים, לא שינוי תעריף. אין תוכן על נפח, תמחור או תחזית.",
+      "summary_en": "Announced Uber will match the $1,000 federal Trump Account contribution for children of its 'most active drivers and couriers'. A retention perk aimed at top earners, not a pay-rate change; no volume, pricing or guidance content. No investor-facing interview by Dara, the CFO or the COO found in Dec 21–28.",
+      "action": null,
+      "title": "CEO",
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "analysts-2026-12-21-Truist-Securities",
+      "layer": "analysts",
+      "window": "7d",
+      "date": "2026-12-21",
+      "actor": "Truist Securities",
+      "outlet": "Youssef Squali",
+      "url": "https://www.tipranks.com/news/the-fly/uber-price-target-lowered-to-94-from-112-at-truist-thefly-news",
+      "tags": [
+        "AV & competition"
+      ],
+      "tags_he": [
+        "AV ותחרות"
+      ],
+      "summary_he": "קנייה נשמרה; מחיר יעד 112 ל-94 דולר. בתחזית האינטרנט ל-2027: חשש מערך טרמינלי של Uber נוכח האצת פריסת AV של Waymo ו-Tesla.",
+      "summary_en": "2027 internet outlook: concerned about Uber's terminal value given accelerating AV rollout by Waymo and Tesla.",
+      "action": "Buy maintained; PT $112 -> $94",
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "analysts-2026-12-21-Rosenblatt-Securities",
+      "layer": "analysts",
+      "window": "7d",
+      "date": "2026-12-21",
+      "actor": "Rosenblatt Securities",
+      "outlet": "Scott Devitt",
+      "url": "https://www.tikr.com/blog/uber-keeps-sliding-why-rosenblatt-still-sees-57-upside",
+      "tags": [
+        "AV & competition",
+        "pricing power"
+      ],
+      "tags_he": [
+        "AV ותחרות",
+        "תמחור"
+      ],
+      "summary_he": "קנייה נשמרה; מחיר יעד 95 דולר למרות הירידה. TIKR מציין ש-Wells Fargo מצא תעריפי Tesla באוסטין זולים ביותר מ-20% מ-UberX — נקודת תמחור לאימות מול פאנל מחירים.",
+      "summary_en": "Held target despite the selloff. TIKR notes Wells Fargo found Tesla fares in Austin more than 20% cheaper than UberX — a pricing-power data point to verify against fare panels.",
+      "action": "Buy maintained; PT $95",
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "executives-2026-12-18-Dara-Khosrowshahi",
+      "layer": "executives",
+      "window": "30d",
+      "date": "2026-12-18",
+      "actor": "Dara Khosrowshahi",
+      "outlet": "X post (@dkhos)",
+      "url": "https://x.com/dkhos/status/2133925186462212436",
+      "tags": [
+        "delivery"
+      ],
+      "tags_he": [
+        "משלוחים"
+      ],
+      "summary_he": "Olive Garden ב-Uber Eats, לראשונה באפליקציית משלוחים כלשהי. ניצחון מבחר להזמנות ברוטו של Delivery, בלי מספרים.",
+      "summary_en": "Olive Garden on Uber Eats, 'first time Olive Garden has been on any delivery app'. Selection win for Delivery gross bookings; no figures.",
+      "action": null,
+      "title": "CEO",
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "analysts-2026-12-17-Wells-Fargo",
+      "layer": "analysts",
+      "window": "30d",
+      "date": "2026-12-17",
+      "actor": "Wells Fargo",
+      "outlet": "Ken Gawrelski",
+      "url": "https://www.cnbc.com/2026/12/16/uber-stock-robotaxi-pressures.html",
+      "tags": [
+        "AV & competition",
+        "volume"
+      ],
+      "tags_he": [
+        "AV ותחרות",
+        "נפח"
+      ],
+      "summary_he": "הורדה ל-Equal Weight; מחיר יעד 64 דולר (מ-87 לפי טבלת הדירוגים). צופה סוף הדואפול בארה״ב; Waymo ו-Tesla יגיעו ל-13% מנפח הנסיעות בארה״ב עד 2028 לעומת כ-2% ב-2026; Waymo כ-16% מנפח הנסיעות בסן פרנסיסקו.",
+      "summary_en": "Predicts the 'end of the US rideshare duopoly'; Waymo + Tesla reach 13% of US rides by volume by 2028 vs ~2% in 2026; Waymo ~16% ride-volume share in San Francisco. Note dated Friday Dec 11 by CNBC; ratings table lists Dec 17.",
+      "action": "Downgrade to Equal Weight (Hold); PT to $64 (from $87 per ratings table)",
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "regulatory-2026-12-15-Washington,-DC",
+      "layer": "regulatory",
+      "window": "30d",
+      "date": "2026-12-15",
+      "actor": "Washington, DC",
+      "outlet": "Passed Council 9-3; to mayor, then congressional review",
+      "url": "https://www.usatoday.com/story/news/state/washington-dc/2026/12/17/are-uber-and-lyft-rides-about-to-get-more-expensive-in-dc/93278930007/",
+      "tags": [
+        "pricing power",
+        "volume"
+      ],
+      "tags_he": [
+        "תמחור",
+        "נפח"
+      ],
+      "summary_he": "חוק רפורמת שירות נוסעים להשכרה מחליף מסים באגרת נוסע לקילומטר, מוסיף 25 סנט לנסיעה שאינה נגישה ושינויי ביטוח. Uber מעריכה שהתעריפים עלולים לעלות כמעט 10% והנסיעות לרדת לפחות 10% בוושינגטון תוך שנתיים; נותן החסות חולק.",
+      "summary_en": "For-Hire Passenger Service Reform Act replaces taxes/fees with a per-mile passenger fee, adds 25-cent non-WAV charge and insurance changes. Uber estimates fares could rise nearly 10% and trips fall at least 10% across DC within two years; sponsor disputes. Implementation could take up to two years.",
+      "action": null,
+      "title": null,
+      "status": "Passed Council 9-3; to mayor, then congressional review",
+      "kind": "fact"
+    },
+    {
+      "id": "analysts-2026-12-14-Jefferies",
+      "layer": "analysts",
+      "window": "30d",
+      "date": "2026-12-14",
+      "actor": "Jefferies",
+      "outlet": "John Colantuoni",
+      "url": "https://stockanalysis.com/stocks/uber/ratings/",
+      "tags": [],
+      "tags_he": [],
+      "summary_he": "קנייה נשמרה; מחיר יעד 110 ל-90 דולר. נימוק החיתוך לא אומת במעבר זה.",
+      "summary_en": "PT cut; rationale not verified in this pass.",
+      "action": "Buy maintained; PT $110 -> $90",
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "regulatory-2026-12-11-California-federal-court,-SF",
+      "layer": "regulatory",
+      "window": "30d",
+      "date": "2026-12-11",
+      "actor": "California (federal court, SF)",
+      "outlet": "Lawsuit filed",
+      "url": "https://calmatters.org/economy/2026/12/uber-drivers-insurance-lawsuit",
+      "tags": [
+        "driver supply",
+        "take rate"
+      ],
+      "tags_he": [
+        "היצע נהגים",
+        "Take Rate"
+      ],
+      "summary_he": "ארבעה נהגים תבעו את Uber בטענה שהיא גובה מהם ביתר על ביטוח ששולם לחברת Aleka שבבעלותה; מצוטט נהג שנשאר עם 50% מהתעריף אחרי 28% ביטוח מסחרי. Uber: הטענות שקריות. סיכון לבחינת Take Rate.",
+      "summary_en": "Four drivers sued Uber alleging it overcharges drivers for insurance paid to its captive Aleka; cites a driver keeping 50% of fare after 28% 'commercial insurance'. Uber: claims false. Take-rate scrutiny risk.",
+      "action": null,
+      "title": null,
+      "status": "Lawsuit filed",
+      "kind": "fact"
+    },
+    {
+      "id": "analysts-2026-12-11-Guggenheim",
+      "layer": "analysts",
+      "window": "30d",
+      "date": "2026-12-11",
+      "actor": "Guggenheim",
+      "outlet": "Taylor Manley",
+      "url": "https://www.tipranks.com/news/the-fly/uber-price-target-lowered-to-110-from-125-at-guggenheim-thefly-news",
+      "tags": [
+        "volume"
+      ],
+      "tags_he": [
+        "נפח"
+      ],
+      "summary_he": "קנייה נשמרה; מחיר יעד 125 ל-110 דולר. החיתוך משקף כיווץ מכפיל שוק; עדיין רואה את הערכת הצמיחה בקונצנזוס להזמנות ברוטו 2027 כשמרנית.",
+      "summary_en": "Cut reflects market multiple contraction; still views consensus 2027 GB estimates (implying ~530 bp growth deceleration) as 'likely to prove conservative'.",
+      "action": "Buy maintained; PT $125 -> $110",
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "x-2026-12-09-@dkhos",
+      "layer": "x",
+      "window": "30d",
+      "date": "2026-12-09",
+      "actor": "@dkhos",
+      "outlet": "@dkhos",
+      "url": "https://x.com/dkhos/status/2130769997052223552",
+      "tags": [
+        "AV & competition"
+      ],
+      "tags_he": [
+        "AV ותחרות"
+      ],
+      "summary_he": "פרק חדש להסעות. שמח לשתף פעולה עם Rivian כדי להביא את D2 לרשת Uber.",
+      "summary_en": "'A new chapter for rideshare. Excited to partner with Rivian to bring D2 to the Uber network.'",
+      "action": null,
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "executives-2026-12-09-Dara-Khosrowshahi",
+      "layer": "executives",
+      "window": "30d",
+      "date": "2026-12-09",
+      "actor": "Dara Khosrowshahi",
+      "outlet": "CNBC (Phil LeBeau) at Rivian Autonomy/AI Day",
+      "url": "https://www.cnbc.com/video/2026/12/09/uber-ceo-dara-khosrowshahi-details-new-robotaxi-in-partnership-with-rivian.html",
+      "tags": [
+        "AV & competition",
+        "volume"
+      ],
+      "tags_he": [
+        "AV ותחרות",
+        "נפח"
+      ],
+      "summary_he": "תיאר AV כהיצע שמאפשר לשוק הסעות מוגבל-היצע לצמוח, לא כמאבק סכום אפס. רובוטקסי Rivian D2: 10,000 רכבים ראשונים בסן פרנסיסקו ובמיאמי ב-2028. הסיכום מבוסס על סיקור CNBC.",
+      "summary_en": "Framed AV as supply that lets a supply-constrained rideshare market grow rather than a zero-sum fight (per CNBC Dec 16 recap). Rivian D2 robotaxi: first 10,000 AVs starting San Francisco and Miami in 2028 (The Verge https://www.theverge.com/transportation/1052513/rivian-d2-robotaxi-uber-r2-autonomous-suv). Video transcript not reviewed; summary from CNBC coverage.",
+      "action": null,
+      "title": "CEO",
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "executives-2026-12-09-Dara-Khosrowshahi",
+      "layer": "executives",
+      "window": "30d",
+      "date": "2026-12-09",
+      "actor": "Dara Khosrowshahi",
+      "outlet": "TBPN live interview with Rivian's RJ Scaringe",
+      "url": "https://share.transistor.fm/s/001b291a/transcription",
+      "tags": [
+        "AV & competition",
+        "driver supply"
+      ],
+      "tags_he": [
+        "AV ותחרות",
+        "היצע נהגים"
+      ],
+      "summary_he": "אמר שכללי רובוטקסי צריכים להיכנס בהדרגה, כי מהלך מהיר מדי מסכן עקירת עובדים ופגיעה בהכנסת נהגי Uber. היעד הוא מקסום רובוטקסי בעוד 10–15 שנה, לא בעוד שנתיים.",
+      "summary_en": "Said robotaxi rules should be introduced 'in a gradual way' because moving too fast risks job displacement and Uber drivers 'making less money'; goal is maximizing robotaxis '10, 15 years from now', not two years out. Signals a deliberately paced AV rollout and sensitivity to driver backlash.",
+      "action": null,
+      "title": "CEO",
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "analysts-2026-12-09-Arete-Research",
+      "layer": "analysts",
+      "window": "30d",
+      "date": "2026-12-09",
+      "actor": "Arete Research",
+      "outlet": "Oliver Lester",
+      "url": "https://price-target.com/2026/12/09/180622/",
+      "tags": [
+        "AV & competition",
+        "volume"
+      ],
+      "tags_he": [
+        "AV ותחרות",
+        "נפח"
+      ],
+      "summary_he": "הורדה מניטרלי למכירה; מחיר יעד 74 ל-46 דולר. מחיר היעד הנמוך ברחוב; הזהיר שצמיחת הזמנות Mobility עלולה להאט מ-2027 בשל שיבוש AV.",
+      "summary_en": "Lowest PT on the Street; warned Uber mobility bookings growth could slow starting 2027 on AV disruption (TipRanks).",
+      "action": "Downgrade Neutral -> Sell; PT $74 -> $46",
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "executives-2026-12-08-Andrew-Macdonald",
+      "layer": "executives",
+      "window": "30d",
+      "date": "2026-12-08",
+      "actor": "Andrew Macdonald",
+      "outlet": "Inside Blackstone podcast",
+      "url": "https://www.blackstone.com/insights/article/uber-president-and-coo-andrew-macdonald-on-the-future-of-driverless-cars/",
+      "tags": [
+        "AV & competition"
+      ],
+      "tags_he": [
+        "AV ותחרות"
+      ],
+      "summary_he": "אמר שאוטונומיה דורשת בניית נדל״ן משמעותית (מחסנים, טעינה, תחזוקה) ומעט אתרים במנהטן יכולים לטעון 500 מכוניות בלילה. יעדים: כ-700 רכבים בלי נהג ב-Uber עד סוף 2026, 2,000 עד סוף 2027, ועשרות אלפים ב-2028. ניצולת AV ב-Uber גבוהה בכ-30% מפלטפורמות עצמאיות.",
+      "summary_en": "Said autonomy needs 'a major real estate build-out' (depots, charging, maintenance) and few Manhattan sites could charge 500 cars overnight. Restated targets: ~700 fully driverless vehicles on Uber by end-2026, 2,000 by end-2027, tens of thousands in 2028; AVs on Uber utilized ~30% more than standalone platforms (Benzinga pickup Dec 26: https://www.benzinga.com/markets/equities/26/12/64441817/robotaxis-will-need-a-major-real-estate-build-out-ubers-president-says-few-manhattan-sites-could-ch).",
+      "action": null,
+      "title": "President & COO",
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "analysts-2026-12-08-MoffettNathanson",
+      "layer": "analysts",
+      "window": "30d",
+      "date": "2026-12-08",
+      "actor": "MoffettNathanson",
+      "outlet": "Michael Morton",
+      "url": "https://www.tipranks.com/news/article/uber-and-lyft-hit-by-analyst-downgrades-on-slower-growth-and-robotaxis",
+      "tags": [
+        "volume",
+        "AV & competition"
+      ],
+      "tags_he": [
+        "נפח",
+        "AV ותחרות"
+      ],
+      "summary_he": "הורדה מקנייה לניטרלי; מחיר יעד 97 ל-82 דולר. הערכת ערוץ: נסיעות Uber+Lyft בארה״ב בלי AV צמחו כ-9% ברבעון 3 2026; צמיחת נסיעות מסורתיות יוצאת מ-FY27 ב-7% ומ-FY28 ב-4%. כ-50% מנסיעות Waymo/Tesla ב-FY28 נתפסות כקניבליזציה.",
+      "summary_en": "Channel estimate: combined Uber+Lyft US trips ex-AV grew ~9% in Q3 2026; traditional US rideshare trip growth exits FY27 at 7%, 4% by FY28. ~50% of Waymo/Tesla rides in FY28 seen as cannibalistic. Waymo fleet 19,300 (FY27) / 33,300 (FY28); Tesla 6,000–14,000. Analyst rode Cybercabs in Austin for two days: 'flawless'.",
+      "action": "Downgrade Buy -> Neutral (Hold); PT $97 -> $82",
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "analysts-2026-12-08-Lucid-Capital-Markets",
+      "layer": "analysts",
+      "window": "30d",
+      "date": "2026-12-08",
+      "actor": "Lucid Capital Markets",
+      "outlet": "Alexander Nowak",
+      "url": "https://stockanalysis.com/stocks/uber/ratings/",
+      "tags": [],
+      "tags_he": [],
+      "summary_he": "הורדה להחזקה. הנימוק לא אומת.",
+      "summary_en": "Downgrade listed; rationale not verified.",
+      "action": "Downgrade to Hold",
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "x-2026-12-02-@andrewgordonmac",
+      "layer": "x",
+      "window": "30d",
+      "date": "2026-12-02",
+      "actor": "@andrewgordonmac",
+      "outlet": "@andrewgordonmac",
+      "url": "https://x.com/andrewgordonmac/status/2130740194978459997",
+      "tags": [
+        "AV & competition"
+      ],
+      "tags_he": [
+        "AV ותחרות"
+      ],
+      "summary_he": "רובוטקסי Motional נוסעים בלי נהג ב-Uber בלאס וגאס (2 בדצמבר).",
+      "summary_en": "Motional robotaxis now fully driverless on Uber in Las Vegas (Dec 2).",
+      "action": null,
+      "title": null,
+      "status": null,
+      "kind": "fact"
+    },
+    {
+      "id": "regulatory-2026-12-02-European-Union",
+      "layer": "regulatory",
+      "window": "30d",
+      "date": "2026-12-02",
+      "actor": "European Union",
+      "outlet": "Platform Work Directive applies",
+      "url": "https://commission.europa.eu/news-and-media/news/gig-economy-rights-platform-workers-reinforced-2026-12-02_en",
+      "tags": [
+        "driver supply"
+      ],
+      "tags_he": [
+        "היצע נהגים"
+      ],
+      "summary_he": "חזקת העסקה כשהפלטפורמה שולטת בעבודה; סקירה אנושית של השעיות וסגירות חשבון; הגבלות על ניטור אלגוריתמי. סיכון עלות וסיווג ל-Mobility ול-Delivery באיחוד.",
+      "summary_en": "Presumption of employment where platform controls work; human review of account suspensions/terminations; limits on algorithmic monitoring. Cost/classification risk for EU mobility and delivery.",
+      "action": null,
+      "title": null,
+      "status": "Platform Work Directive applies",
+      "kind": "fact"
+    }
+  ],
+  "note": "Verified 4-layer first-hand signal feed. Dates are publication or event dates. Summaries translate the verified English signals; they do not add figures."
+}
