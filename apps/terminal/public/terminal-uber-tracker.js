@@ -4,6 +4,10 @@
   var SVG = 'http://www.w3.org/2000/svg';
   var bundle = null;
   var host = null;
+  var feedLayer = 'all';
+  var feedWindow = '30d';
+  var HE_MONTHS = ['', 'ינו׳', 'פבר׳', 'מרץ', 'אפר׳', 'מאי', 'יוני', 'יולי', 'אוג׳', 'ספט׳', 'אוק׳', 'נוב׳', 'דצמ׳'];
+  var HE_DAYS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
 
   function he(){return true;}
   function L(h, e){return he() ? h : e;}
@@ -28,7 +32,7 @@
     return node;
   }
   function fillHebrew(node, text){
-    var re = /(https?:\/\/\S+|\$[\d,.]+(?:[–-][\d,.]+)?%?|(?<![A-Za-z])\d{1,2}:\d{2}(?!\d)|(?<![A-Za-z])\d{4}-\d{2}(?:-\d{2})?(?!\d)|(?<![A-Za-z])[+-]?\d[\d,]*(?:\.\d+)?%?(?![A-Za-z]))/g;
+    var re = /(https?:\/\/\S+|\$[\d,.]+(?:[–-][\d,.]+)?%?|(?<![A-Za-z@])\d{1,2}:\d{2}(?!\d)|(?<![A-Za-z])\d{4}-\d{2}(?:-\d{2})?(?!\d)|@[A-Za-z0-9_]+|(?<![A-Za-z])[+-]?\d[\d,]*(?:\.\d+)?%?(?![A-Za-z]))/g;
     var last = 0, match;
     while((match = re.exec(text))){
       if(match.index > last) node.appendChild(document.createTextNode(text.slice(last, match.index)));
@@ -48,6 +52,14 @@
     var n = Number(value);
     return (n > 0 ? '+' : '') + fmt(n, digits);
   }
+  function monthLabel(iso){
+    var parts = String(iso).split('-');
+    return HE_MONTHS[Number(parts[1])] + ' ' + parts[0];
+  }
+  function dateHe(iso){
+    var parts = String(iso).split('-');
+    return Number(parts[2]) + ' ב' + HE_MONTHS[Number(parts[1])] + ' ' + parts[0];
+  }
   function asset(file){
     return (location.pathname.indexOf('/research/') >= 0 ? '../' : '') + 'data/uber-tracker/' + file;
   }
@@ -64,15 +76,9 @@
   }
   function svgText(attrs, text){
     var node = svg('text', attrs);
-    if(text && /[\u0590-\u05FF]/.test(text)){
-      node.setAttribute('direction', 'rtl');
-      node.setAttribute('unicode-bidi', 'plaintext');
-    }
     node.textContent = text;
     return node;
   }
-  function titleOf(chart){return L(chart.title_he, chart.title_en);}
-
   function card(parent, wide){
     var node = el('article', 'ut-card' + (wide ? ' ut-wide' : ''));
     parent.appendChild(node);
@@ -85,6 +91,12 @@
   }
   function badge(parent, cls, text){
     parent.appendChild(el('span', 'ut-badge ' + cls, text));
+  }
+  function yoyClass(value){
+    if(value == null) return '';
+    if(value > 0) return ' ut-up';
+    if(value < 0) return ' ut-down';
+    return '';
   }
   function table(headers, rows){
     var wrap = el('div', 'ut-scroll');
@@ -117,83 +129,179 @@
     return wrap;
   }
 
-  function emptyPlot(label){
-    var plot = svg('svg', {viewBox:'0 0 640 220', role:'img'});
-    var title = svg('title');
-    title.textContent = label;
-    plot.appendChild(title);
-    plot.appendChild(svg('rect', {x:48, y:18, width:560, height:160, class:'ut-empty', fill:'none', stroke:'#64748b', 'stroke-dasharray':'5 5', rx:8}));
-    [40, 80, 120, 160].forEach(function(y){
-      plot.appendChild(svg('line', {x1:48, y1:y, x2:608, y2:y, stroke:'#334155', 'stroke-width':1}));
+  function chartHost(){
+    var wrap = el('div', 'ut-chart');
+    wrap.dir = 'ltr';
+    return wrap;
+  }
+  function attachHover(wrap, plot, labels, readout){
+    var tip = el('div', 'ut-tip');
+    tip.hidden = true;
+    wrap.appendChild(plot);
+    wrap.appendChild(tip);
+    plot.addEventListener('mousemove', function(event){
+      var box = plot.getBoundingClientRect();
+      var ratio = (event.clientX - box.left) / box.width;
+      var index = Math.max(0, Math.min(labels.length - 1, Math.round(ratio * (labels.length - 1))));
+      tip.hidden = false;
+      tip.replaceChildren();
+      tip.appendChild(bdi(readout(index)));
+      tip.style.left = Math.max(8, Math.min(box.width - 160, event.clientX - box.left)) + 'px';
     });
-    plot.appendChild(svgText({x:328, y:110, 'text-anchor':'middle', fill:'#cbd5e1', 'font-size':16}, L('אין עדיין נתונים', 'No figures yet')));
-    return plot;
+    plot.addEventListener('mouseleave', function(){tip.hidden = true;});
   }
 
-  function linePlot(series, labels){
-    var plot = svg('svg', {viewBox:'0 0 680 250', role:'img'});
-    var values = [];
-    series.forEach(function(s){s.points.forEach(function(p){if(p != null) values.push(p);});});
-    var min = Math.min.apply(null, values);
-    var max = Math.max.apply(null, values);
-    var pad = (max - min) * 0.12 || 1;
-    min -= pad; max += pad;
-    var left = 62, right = 16, top = 16, bottom = 36, width = 680 - left - right, height = 250 - top - bottom;
-    function y(value){return top + (max - value) / (max - min) * height;}
-    function x(index){return left + (labels.length === 1 ? width / 2 : index * width / (labels.length - 1));}
+  function nycPlot(rows){
+    var wrap = chartHost();
+    var plot = svg('svg', {viewBox:'0 0 720 280', role:'img'});
+    var title = svg('title');
+    title.textContent = 'NYC Uber vs Lyft monthly trips and Uber share';
+    plot.appendChild(title);
+    var left = 58, right = 48, top = 18, bottom = 42, width = 720 - left - right, height = 280 - top - bottom;
+    var tripMax = Math.max.apply(null, rows.map(function(row){return Math.max(row.uber_month_est, row.lyft_month_est);})) * 1.08;
+    var shareMin = 68, shareMax = 76;
+    function x(index){return left + (rows.length === 1 ? width / 2 : index * width / (rows.length - 1));}
+    function yTrip(value){return top + (tripMax - value) / tripMax * height;}
+    function yShare(value){return top + (shareMax - value) / (shareMax - shareMin) * height;}
     for(var tick = 0; tick < 4; tick++){
-      var value = min + (max - min) * tick / 3;
-      var yy = y(value);
-      plot.appendChild(svg('line', {x1:left, y1:yy, x2:680 - right, y2:yy, stroke:'#243044'}));
-      var label = svg('text', {x:left - 8, y:yy + 4, 'text-anchor':'end', fill:'#94a3b8', 'font-size':11});
-      label.textContent = fmt(value / 1000, 0);
-      plot.appendChild(label);
+      var value = tripMax * tick / 3;
+      var yy = yTrip(value);
+      plot.appendChild(svg('line', {x1:left, y1:yy, x2:720 - right, y2:yy, stroke:'#243044'}));
+      plot.appendChild(svgText({x:left - 8, y:yy + 4, 'text-anchor':'end', fill:'#94a3b8', 'font-size':11}, fmt(value / 1000000, 1)));
+      var shareVal = shareMin + (shareMax - shareMin) * tick / 3;
+      plot.appendChild(svgText({x:720 - right + 8, y:yShare(shareVal) + 4, fill:'#94a3b8', 'font-size':11}, fmt(shareVal, 0) + '%'));
     }
-    series.forEach(function(s){
+    function pathFor(key, yFn){
       var d = '';
-      var started = false;
-      s.points.forEach(function(point, index){
-        if(point == null){started = false; return;}
-        d += (started ? 'L' : 'M') + x(index) + ' ' + y(point) + ' ';
-        started = true;
+      rows.forEach(function(row, index){
+        d += (index ? 'L' : 'M') + x(index) + ' ' + yFn(row[key]) + ' ';
       });
-      plot.appendChild(svg('path', {d:d, fill:'none', stroke:s.color, 'stroke-width':2.4}));
-      s.points.forEach(function(point, index){
-        if(point == null) return;
-        plot.appendChild(svg('circle', {cx:x(index), cy:y(point), r:3, fill:s.color}));
-      });
+      return d;
+    }
+    plot.appendChild(svg('path', {d:pathFor('uber_month_est', yTrip), fill:'none', stroke:'#4a9eff', 'stroke-width':2.4}));
+    plot.appendChild(svg('path', {d:pathFor('lyft_month_est', yTrip), fill:'none', stroke:'#fb923c', 'stroke-width':2.4}));
+    plot.appendChild(svg('path', {d:pathFor('uber_share_pct', yShare), fill:'none', stroke:'#86efac', 'stroke-width':2, 'stroke-dasharray':'4 3'}));
+    rows.forEach(function(row, index){
+      plot.appendChild(svg('circle', {cx:x(index), cy:yTrip(row.uber_month_est), r:3, fill:'#4a9eff'}));
+      plot.appendChild(svg('circle', {cx:x(index), cy:yTrip(row.lyft_month_est), r:3, fill:'#fb923c'}));
+      if(index % 2 === 0 || index === rows.length - 1){
+        plot.appendChild(svgText({x:x(index), y:268, 'text-anchor':'middle', fill:'#94a3b8', 'font-size':10}, row.month.slice(2)));
+      }
     });
-    labels.forEach(function(label, index){
-      if(index % 2 && index !== labels.length - 1) return;
-      var text = svg('text', {x:x(index), y:232, 'text-anchor':'middle', fill:'#94a3b8', 'font-size':11});
-      text.textContent = label.slice(2);
-      plot.appendChild(text);
+    attachHover(wrap, plot, rows, function(index){
+      var row = rows[index];
+      return monthLabel(row.month) + ' · Uber ' + fmt(row.uber_month_est, 0) + ' · Lyft ' + fmt(row.lyft_month_est, 0) + ' · share ' + fmt(row.uber_share_pct, 2) + '%';
     });
-    var title = svg('title');
-    title.textContent = series.map(function(s){return s.name;}).join(', ');
-    plot.appendChild(title);
-    return plot;
+    return wrap;
   }
 
-  function barPlot(rows){
-    var plot = svg('svg', {viewBox:'0 0 680 230', role:'img'});
-    var max = Math.max.apply(null, rows.map(function(row){return row.value;}));
-    var left = 24, base = 190, width = 90, gap = 150;
+  function comboPlot(rows, valueKey, yoyKey, color){
+    var wrap = chartHost();
+    var plot = svg('svg', {viewBox:'0 0 720 270', role:'img'});
+    var left = 58, right = 46, top = 16, bottom = 40, width = 720 - left - right, height = 270 - top - bottom;
+    var max = Math.max.apply(null, rows.map(function(row){return row[valueKey];})) * 1.12;
+    var yoys = rows.map(function(row){return row[yoyKey];}).filter(function(value){return value != null;});
+    var yoyMin = yoys.length ? Math.min.apply(null, yoys.concat([0])) - 2 : -10;
+    var yoyMax = yoys.length ? Math.max.apply(null, yoys.concat([0])) + 2 : 10;
+    function x(index){return left + (index + 0.5) * width / rows.length;}
+    function yVal(value){return top + (max - value) / max * height;}
+    function yYoy(value){return top + (yoyMax - value) / (yoyMax - yoyMin) * height;}
+    var barW = Math.max(6, width / rows.length * 0.62);
+    for(var tick = 0; tick < 4; tick++){
+      var value = max * tick / 3;
+      var yy = yVal(value);
+      plot.appendChild(svg('line', {x1:left, y1:yy, x2:720 - right, y2:yy, stroke:'#243044'}));
+      plot.appendChild(svgText({x:left - 8, y:yy + 4, 'text-anchor':'end', fill:'#94a3b8', 'font-size':11}, fmt(value / 1000000, 1)));
+      var yoyTick = yoyMin + (yoyMax - yoyMin) * tick / 3;
+      plot.appendChild(svgText({x:720 - right + 8, y:yYoy(yoyTick) + 4, fill:'#fbbf24', 'font-size':11}, signed(yoyTick, 0) + '%'));
+    }
+    if(yoyMin < 0 && yoyMax > 0){
+      plot.appendChild(svg('line', {x1:left, y1:yYoy(0), x2:720 - right, y2:yYoy(0), stroke:'#475569', 'stroke-dasharray':'3 3'}));
+    }
     rows.forEach(function(row, index){
-      var h = row.value / max * 150;
-      var x = left + index * gap;
-      plot.appendChild(svg('rect', {x:x, y:base - h, width:width, height:h, rx:6, fill:'#4a9eff'}));
-      var value = svg('text', {x:x + width / 2, y:base - h - 8, 'text-anchor':'middle', fill:'#e2e8f0', 'font-size':12});
-      value.textContent = fmt(row.value, 0);
-      plot.appendChild(value);
-      var label = svg('text', {x:x + width / 2, y:210, 'text-anchor':'middle', fill:'#94a3b8', 'font-size':12});
-      label.textContent = row.label;
-      plot.appendChild(label);
+      var h = row[valueKey] / max * height;
+      plot.appendChild(svg('rect', {x:x(index) - barW / 2, y:yVal(row[valueKey]), width:barW, height:h, rx:3, fill:color}));
+      if(index % 2 === 0 || index === rows.length - 1){
+        plot.appendChild(svgText({x:x(index), y:258, 'text-anchor':'middle', fill:'#94a3b8', 'font-size':10}, row.month.slice(2)));
+      }
     });
-    var title = svg('title');
-    title.textContent = rows.map(function(row){return row.label + ' ' + fmt(row.value, 0);}).join(', ');
-    plot.appendChild(title);
-    return plot;
+    var d = '', started = false;
+    rows.forEach(function(row, index){
+      if(row[yoyKey] == null){started = false; return;}
+      d += (started ? 'L' : 'M') + x(index) + ' ' + yYoy(row[yoyKey]) + ' ';
+      started = true;
+      plot.appendChild(svg('circle', {cx:x(index), cy:yYoy(row[yoyKey]), r:2.6, fill:'#fbbf24'}));
+    });
+    if(d) plot.appendChild(svg('path', {d:d, fill:'none', stroke:'#fbbf24', 'stroke-width':2}));
+    attachHover(wrap, plot, rows, function(index){
+      var row = rows[index];
+      return monthLabel(row.month) + ' · ' + fmt(row[valueKey], 0) + (row[yoyKey] == null ? '' : ' · YoY ' + signed(row[yoyKey], 1) + '%');
+    });
+    return wrap;
+  }
+
+  function sfoPlot(rows){
+    var wrap = chartHost();
+    var plot = svg('svg', {viewBox:'0 0 720 270', role:'img'});
+    var left = 58, right = 46, top = 16, bottom = 40, width = 720 - left - right, height = 270 - top - bottom;
+    var max = Math.max.apply(null, rows.map(function(row){return row.trips_total;})) * 1.12;
+    var yoys = rows.map(function(row){return row.yoy_pct;}).filter(function(value){return value != null;});
+    var yoyMin = Math.min.apply(null, yoys.concat([0])) - 2;
+    var yoyMax = Math.max.apply(null, yoys.concat([0])) + 2;
+    function x(index){return left + (index + 0.5) * width / rows.length;}
+    function yVal(value){return top + (max - value) / max * height;}
+    function yYoy(value){return top + (yoyMax - value) / (yoyMax - yoyMin) * height;}
+    var barW = Math.max(6, width / rows.length * 0.62);
+    for(var tick = 0; tick < 4; tick++){
+      var value = max * tick / 3;
+      var yy = yVal(value);
+      plot.appendChild(svg('line', {x1:left, y1:yy, x2:720 - right, y2:yy, stroke:'#243044'}));
+      plot.appendChild(svgText({x:left - 8, y:yy + 4, 'text-anchor':'end', fill:'#94a3b8', 'font-size':11}, fmt(value / 1000, 0)));
+      var yoyTick = yoyMin + (yoyMax - yoyMin) * tick / 3;
+      plot.appendChild(svgText({x:720 - right + 8, y:yYoy(yoyTick) + 4, fill:'#fbbf24', 'font-size':11}, signed(yoyTick, 0) + '%'));
+    }
+    rows.forEach(function(row, index){
+      var pickH = row.pickups / max * height;
+      var dropH = row.dropoffs / max * height;
+      plot.appendChild(svg('rect', {x:x(index) - barW / 2, y:yVal(row.pickups), width:barW, height:pickH, fill:'#4a9eff'}));
+      plot.appendChild(svg('rect', {x:x(index) - barW / 2, y:yVal(row.trips_total), width:barW, height:dropH, fill:'#38bdf8'}));
+      if(index % 3 === 0 || index === rows.length - 1){
+        plot.appendChild(svgText({x:x(index), y:258, 'text-anchor':'middle', fill:'#94a3b8', 'font-size':10}, row.month.slice(2)));
+      }
+    });
+    var d = '', started = false;
+    rows.forEach(function(row, index){
+      if(row.yoy_pct == null){started = false; return;}
+      d += (started ? 'L' : 'M') + x(index) + ' ' + yYoy(row.yoy_pct) + ' ';
+      started = true;
+      plot.appendChild(svg('circle', {cx:x(index), cy:yYoy(row.yoy_pct), r:2.6, fill:'#fbbf24'}));
+    });
+    if(d) plot.appendChild(svg('path', {d:d, fill:'none', stroke:'#fbbf24', 'stroke-width':2}));
+    attachHover(wrap, plot, rows, function(index){
+      var row = rows[index];
+      return monthLabel(row.month) + ' · ' + fmt(row.trips_total, 0) + ' · PU ' + fmt(row.pickups, 0) + ' · DO ' + fmt(row.dropoffs, 0) + (row.yoy_pct == null ? '' : ' · YoY ' + signed(row.yoy_pct, 1) + '%');
+    });
+    return wrap;
+  }
+
+  function laxPlot(rows){
+    var wrap = chartHost();
+    var plot = svg('svg', {viewBox:'0 0 720 250', role:'img'});
+    var left = 58, right = 20, top = 18, bottom = 42, width = 720 - left - right, height = 250 - top - bottom;
+    var max = Math.max.apply(null, rows.map(function(row){return row.tnc_monthly;})) * 1.15;
+    function x(index){return left + (index + 0.5) * width / rows.length;}
+    var barW = Math.min(72, width / rows.length * 0.45);
+    rows.forEach(function(row, index){
+      var h = row.tnc_monthly / max * height;
+      plot.appendChild(svg('rect', {x:x(index) - barW / 2, y:top + height - h, width:barW, height:h, rx:6, fill:'#4a9eff'}));
+      plot.appendChild(svgText({x:x(index), y:top + height - h - 8, 'text-anchor':'middle', fill:'#e2e8f0', 'font-size':11}, fmt(row.tnc_monthly, 0)));
+      plot.appendChild(svgText({x:x(index), y:236, 'text-anchor':'middle', fill:'#94a3b8', 'font-size':11}, row.month));
+    });
+    attachHover(wrap, plot, rows, function(index){
+      var row = rows[index];
+      return monthLabel(row.month) + ' · ' + fmt(row.tnc_monthly, 0) + (row.yoy_pct == null ? '' : ' · YoY ' + signed(row.yoy_pct, 1) + '%');
+    });
+    return wrap;
   }
 
   function bonusPlot(rows){
@@ -202,25 +310,11 @@
     rows.forEach(function(row, index){
       var y = 16 + index * 26;
       var width = row.guarantee_usd / max * 430;
-      plot.appendChild(svg('text', {x:168, y:y + 12, 'text-anchor':'end', fill:'#cbd5e1', 'font-size':12}));
-      plot.lastChild.textContent = row.city;
+      plot.appendChild(svgText({x:168, y:y + 12, 'text-anchor':'end', fill:'#cbd5e1', 'font-size':12}, row.city));
       plot.appendChild(svg('rect', {x:178, y:y, width:width, height:16, rx:4, fill:'#4a9eff'}));
-      var value = svg('text', {x:186 + width, y:y + 12, fill:'#e2e8f0', 'font-size':12});
-      value.textContent = '$' + fmt(row.guarantee_usd, 0);
-      plot.appendChild(value);
+      plot.appendChild(svgText({x:186 + width, y:y + 12, fill:'#e2e8f0', 'font-size':12}, '$' + fmt(row.guarantee_usd, 0)));
     });
-    var title = svg('title');
-    title.textContent = L('בונוס מובטח לנהג לפי עיר', 'Driver guarantee by city');
-    plot.appendChild(title);
     return plot;
-  }
-
-  function chartArticle(parent, chart, plot, wide){
-    var node = card(parent, wide);
-    badge(node, 'ut-un', L('לא נצפה', 'Unobserved'));
-    heading(node, titleOf(chart), null);
-    node.appendChild(plot || emptyPlot(titleOf(chart)));
-    return node;
   }
 
   function registerSources(data){
@@ -235,6 +329,9 @@
         if(part.url && /^https?:/i.test(part.url)) links.push({title: part.text || part.url, url: part.url});
       });
     });
+    (data.signal_feed && data.signal_feed.items || []).forEach(function(item){
+      if(item.url && /^https?:/i.test(item.url)) links.push({title: item.actor + ' · ' + item.date, url: item.url});
+    });
     if(root.WaveSources) root.WaveSources.record('uber-tracker', L('UBER TRACKER · מקורות ומתודולוגיה', 'UBER TRACKER · sources and methodology'), text, links);
     if(root.WaveDataLog){
       (data.methodology || []).forEach(function(item){
@@ -247,6 +344,95 @@
     }
   }
 
+  function kpi(parent, label, value, delta, note){
+    var node = el('div', 'ut-kpi');
+    node.appendChild(el('div', 'ut-gloss', label));
+    var strong = el('b');
+    strong.appendChild(bdi(value));
+    node.appendChild(strong);
+    if(delta != null){
+      var change = el('div', 'ut-delta' + yoyClass(typeof delta === 'number' ? delta : null));
+      var digits = typeof delta === 'number' && Math.abs(delta) < 10 && Math.abs(delta * 10 - Math.round(delta * 10)) > 1e-9 ? 2 : 1;
+      change.appendChild(bdi(typeof delta === 'number' ? signed(delta, digits) + '%' : delta));
+      node.appendChild(change);
+    }
+    if(note) node.appendChild(el('div', 'ut-gloss', note));
+    parent.appendChild(node);
+  }
+
+  function sourceLink(){
+    var link = el('a', null, L('מקורות ומתודולוגיה', 'Sources and methodology'));
+    if(document.getElementById('navPanel') && typeof root.navigate === 'function'){
+      link.href = '#page=sources';
+      link.addEventListener('click', function(event){event.preventDefault(); root.navigate('sources');});
+    }else{
+      link.href = '?view=sources';
+    }
+    return link;
+  }
+
+  function renderFeed(parent, data){
+    var section = el('section', 'ut-feed');
+    heading(section, L('פיד אותות · 4 שכבות', 'Four-layer signal feed'), L('בכירים, אנליסטים, X ורגולציה. הסינון לפי שכבה וחלון זמן.', 'Executives, analysts, X and regulation. Filter by layer and time window.'));
+    var layers = el('div', 'ut-pills');
+    [['all', 'הכל'], ['executives', 'בכירים'], ['analysts', 'אנליסטים'], ['x', 'X'], ['regulatory', 'רגולציה']].forEach(function(pair){
+      var btn = el('button', 'ut-pill' + (feedLayer === pair[0] ? ' is-on' : ''), pair[1]);
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', feedLayer === pair[0] ? 'true' : 'false');
+      btn.addEventListener('click', function(){feedLayer = pair[0]; render(bundle);});
+      layers.appendChild(btn);
+    });
+    var windows = el('div', 'ut-pills');
+    [['7d', '7 ימים'], ['30d', '30 ימים']].forEach(function(pair){
+      var btn = el('button', 'ut-pill' + (feedWindow === pair[0] ? ' is-on' : ''), pair[1]);
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', feedWindow === pair[0] ? 'true' : 'false');
+      btn.addEventListener('click', function(){feedWindow = pair[0]; render(bundle);});
+      windows.appendChild(btn);
+    });
+    section.appendChild(layers);
+    section.appendChild(windows);
+    var items = ((data.signal_feed && data.signal_feed.items) || []).filter(function(item){
+      if(feedLayer !== 'all' && item.layer !== feedLayer) return false;
+      if(feedWindow === '7d') return item.window === '7d';
+      return item.window === '7d' || item.window === '30d';
+    });
+    if(!items.length){
+      section.appendChild(el('p', 'ut-gloss', L('אין אותות בחלון הזה.', 'No signals in this window.')));
+    }
+    items.forEach(function(item){
+      var row = el('article', 'ut-signal');
+      var meta = el('div', 'ut-signal-meta');
+      meta.appendChild(bdi(dateHe(item.date)));
+      meta.appendChild(document.createTextNode(' · '));
+      var actor = el('strong');
+      actor.appendChild(bdi(item.actor));
+      meta.appendChild(actor);
+      if(item.action){
+        meta.appendChild(document.createTextNode(' · '));
+        meta.appendChild(bdi(item.action));
+      }
+      row.appendChild(meta);
+      var summary = el('p');
+      fillHebrew(summary, item.summary_he);
+      row.appendChild(summary);
+      var tags = el('div', 'ut-tags');
+      (item.tags_he || []).forEach(function(tag){
+        tags.appendChild(el('span', 'ut-tag', tag));
+      });
+      var link = document.createElement('a');
+      link.href = item.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.dir = 'ltr';
+      link.appendChild(bdi(item.outlet || item.url));
+      tags.appendChild(link);
+      row.appendChild(tags);
+      section.appendChild(row);
+    });
+    parent.appendChild(section);
+  }
+
   function render(data){
     host.replaceChildren();
     host.className = 'ut';
@@ -254,20 +440,40 @@
     host.lang = he() ? 'he' : 'en';
     registerSources(data);
 
-    var head = el('header');
-    head.appendChild(el('div', 'ut-kicker', L('מחקרים', 'Research')));
+    var nyc = data.series.nyc_hvfhv.observations;
+    var chicago = data.series.chicago_tnp.observations;
+    var sfo = data.series.sfo_tnc.observations;
+    var lax = data.series.lax_tnc.observations;
+    var illinois = data.series.illinois_tnc.observation;
+    var nycLast = nyc[nyc.length - 1];
+    var chicagoLast = chicago[chicago.length - 1];
+    var sfoLast = sfo[sfo.length - 1];
+    var laxLast = lax[lax.length - 1];
+
+    var head = el('header', 'ut-head');
+    head.appendChild(el('div', 'ut-kicker', L('מחקר חברות', 'Company research')));
     var h1 = el('h1');
     h1.appendChild(bdi('UBER TRACKER'));
     head.appendChild(h1);
-    head.appendChild(el('p', 'ut-gloss', L('מבט אחד על Uber Drive ועל Uber Eats.', 'One view of Uber Drive and Uber Eats.')));
+    head.appendChild(el('p', 'ut-gloss', L('נפח TNC מאומת בערים אמריקאיות, הדפסת החברה, ופיד אותות ממקור ראשון.', 'Verified US city TNC volume, the company print, and a first-hand signal feed.')));
     host.appendChild(head);
+
+    var kpis = el('section', 'ut-kpis');
+    kpi(kpis, L('NYC Uber · אוק׳ 2026', 'NYC Uber · Oct 2026'), fmt(nycLast.uber_month_est, 0), nycLast.uber_yoy_pct, L('נתח ' + fmt(nycLast.uber_share_pct, 2) + '%', 'Share ' + fmt(nycLast.uber_share_pct, 2) + '%'));
+    kpi(kpis, L('שיקגו TNP · אוק׳ 2026', 'Chicago TNP · Oct 2026'), fmt(chicagoLast.trips_total, 0), Number(chicagoLast.yoy_pct.toFixed(2)), L('כל הספקים', 'All providers'));
+    kpi(kpis, L('SFO TNC · אוק׳ 2026', 'SFO TNC · Oct 2026'), fmt(sfoLast.trips_total, 0), Number(sfoLast.yoy_pct.toFixed(2)), L('איסוף + הורדה', 'Pickups + drop-offs'));
+    kpi(kpis, L('LAX TNC · נוב׳ 2026', 'LAX TNC · Nov 2026'), fmt(laxLast.tnc_monthly, 0), laxLast.yoy_pct, L('מצטבר ' + signed(laxLast.ytd_yoy_pct, 1) + '%', 'YTD ' + signed(laxLast.ytd_yoy_pct, 1) + '%'));
+    kpi(kpis, L('אילינוי · נתח Uber', 'Illinois · Uber share'), fmt(illinois.uber_share_pct, 2) + '%', null, L('דיווח עיתונאי · 5–30 בנוב׳', 'Press-reported · 5–30 Nov'));
+    host.appendChild(kpis);
 
     var read = el('section', 'ut-read');
     badge(read, 'ut-inf', L('הסקה מהפרוקסי', 'Inference from proxies'));
     var strong = el('strong');
     strong.appendChild(document.createTextNode(L(data.inference.label_he, data.inference.label_en)));
     read.appendChild(strong);
-    read.appendChild(el('p', null, L(data.inference.line_he, data.inference.line_en)));
+    var line = el('p');
+    fillHebrew(line, L(data.inference.line_he, data.inference.line_en));
+    read.appendChild(line);
     host.appendChild(read);
 
     var facts = card(host, true);
@@ -301,36 +507,73 @@
     guide.appendChild(bdi(data.q4_guide.cc_yoy_low_pct + '–' + data.q4_guide.cc_yoy_high_pct + '%'));
     guide.appendChild(document.createTextNode('.'));
     facts.appendChild(guide);
-    host.appendChild(facts);
 
-    host.appendChild(el('h2', null, 'נסיעות · Uber Drive'));
+    host.appendChild(el('h2', null, L('נפח עירוני מאומת', 'Verified city volume')));
+    var charts = el('div', 'ut-grid');
 
-    var observed = el('div', 'ut-grid');
-    var nycCard = card(observed, true);
+    var nycCard = card(charts, true);
     badge(nycCard, 'ut-fact', L('עובדה', 'Fact'));
-    var nyc = data.series.nyc_hvfhv.observations;
-    heading(nycCard, L('נסיעות HVFHV ביום, ניו יורק', 'NYC HVFHV trips per day'), 'Uber מול Lyft · ' + nyc[0].month + '–' + nyc[nyc.length-1].month);
-    nycCard.appendChild(linePlot([
-      {name:'Uber', color:'#4a9eff', points:nyc.map(function(row){return row.uber_trips_per_day;})},
-      {name:'Lyft', color:'#fb923c', points:nyc.map(function(row){return row.lyft_trips_per_day;})}
-    ], nyc.map(function(row){return row.month;})));
-    nycCard.appendChild(el('p', 'ut-gloss', L('כחול: Uber. כתום: Lyft. הציר ביחידות של אלף נסיעות ביום.', 'Blue: Uber. Orange: Lyft. The axis is in thousands of trips per day.')));
+    heading(nycCard, L('ניו יורק · Uber מול Lyft ונתח Uber', 'New York · Uber vs Lyft and Uber share'), L('נסיעות חודשיות HVFHV עד אוק׳ 2026. ציר שמאל במיליוני נסיעות. כחול Uber, כתום Lyft, ירוק מקווקו נתח.', 'Monthly HVFHV trips through Oct 2026. Left axis is millions of trips. Blue Uber, orange Lyft, dashed green share.'));
+    nycCard.appendChild(nycPlot(nyc));
     nycCard.appendChild(table(
       [[L('חודש', 'Month'), true], ['Uber', true], ['Lyft', true], [L('נתח Uber', 'Uber share'), true], [L('מול שנה', 'YoY'), true]],
-      nyc.map(function(row){return [row.month, fmt(row.uber_trips_per_day, 1), fmt(row.lyft_trips_per_day, 1), fmt(row.uber_share_pct, 1) + '%', row.uber_yoy_pct == null ? '—' : signed(row.uber_yoy_pct, 1) + '%'];})
+      nyc.map(function(row){return [monthLabel(row.month), fmt(row.uber_month_est, 0), fmt(row.lyft_month_est, 0), fmt(row.uber_share_pct, 2) + '%', row.uber_yoy_pct == null ? '—' : signed(row.uber_yoy_pct, 1) + '%'];})
     ));
 
-    var laxCard = card(observed);
+    var chicagoCard = card(charts, true);
+    badge(chicagoCard, 'ut-fact', L('עובדה', 'Fact'));
+    heading(chicagoCard, L('שיקגו · נסיעות TNP עירוניות', 'Chicago · citywide TNP trips'), L('22 חודשים עד אוק׳ 2026. עמודות: מיליוני נסיעות. קו צהוב וציר ימין: שינוי שנתי. אין פיצול חברות.', '22 months through Oct 2026. Bars: millions of trips. Yellow line and right axis: year-over-year. No company split.'));
+    chicagoCard.appendChild(comboPlot(chicago, 'trips_total', 'yoy_pct', '#4a9eff'));
+    chicagoCard.appendChild(table(
+      [[L('חודש', 'Month'), true], [L('נסיעות', 'Trips'), true], [L('מול שנה', 'YoY'), true]],
+      chicago.map(function(row){return [monthLabel(row.month), fmt(row.trips_total, 0), row.yoy_pct == null ? '—' : signed(row.yoy_pct, 1) + '%'];})
+    ));
+
+    var sfoCard = card(charts, true);
+    badge(sfoCard, 'ut-fact', L('עובדה', 'Fact'));
+    heading(sfoCard, L('SFO · נסיעות TNC בשדה', 'SFO · airport TNC trips'), L('25 חודשים עד אוק׳ 2026. ציר שמאל באלפי נסיעות. כחול איסוף, תכלת הורדה, קו צהוב וציר ימין: שינוי שנתי.', '25 months through Oct 2026. Left axis is thousands of trips. Blue pickups, cyan drop-offs, yellow line and right axis: year-over-year.'));
+    sfoCard.appendChild(sfoPlot(sfo));
+    sfoCard.appendChild(table(
+      [[L('חודש', 'Month'), true], [L('איסוף', 'Pickups'), true], [L('הורדה', 'Drop-offs'), true], [L('סה״כ', 'Total'), true], [L('מול שנה', 'YoY'), true]],
+      sfo.map(function(row){return [monthLabel(row.month), fmt(row.pickups, 0), fmt(row.dropoffs, 0), fmt(row.trips_total, 0), row.yoy_pct == null ? '—' : signed(row.yoy_pct, 1) + '%'];})
+    ));
+
+    var laxCard = card(charts);
     badge(laxCard, 'ut-fact', L('עובדה', 'Fact'));
-    var lax = data.series.lax_tnc.observations;
-    heading(laxCard, L('נסיעות TNC ב-LAX', 'LAX TNC trips'), 'LAWA · ' + lax.map(function(row){return row.month;}).join(' · '));
-    laxCard.appendChild(barPlot(lax.map(function(row){return {label:row.month, value:row.tnc_monthly};})));
+    heading(laxCard, L('LAX · נסיעות TNC', 'LAX · TNC trips'), L('רק החודשים שפורסמו בדוח LAWA. חודשים חסרים אינם ממולאים.', 'Only months published in the LAWA report. Missing months are not filled in.'));
+    laxCard.appendChild(laxPlot(lax));
     laxCard.appendChild(table(
       [[L('חודש', 'Month'), true], [L('נסיעות', 'Trips'), true], [L('מול שנה', 'YoY'), true], [L('מצטבר מול שנה', 'YTD YoY'), true]],
-      lax.map(function(row){return [row.month, fmt(row.tnc_monthly, 0), row.yoy_pct == null ? '—' : signed(row.yoy_pct, 1) + '%', row.ytd_yoy_pct == null ? '—' : signed(row.ytd_yoy_pct, 1) + '%'];})
+      lax.map(function(row){return [monthLabel(row.month), fmt(row.tnc_monthly, 0), row.yoy_pct == null ? '—' : signed(row.yoy_pct, 1) + '%', row.ytd_yoy_pct == null ? '—' : signed(row.ytd_yoy_pct, 1) + '%'];})
     ));
 
-    var bonusCard = card(observed);
+    var ilCard = card(charts);
+    badge(ilCard, 'ut-press', L('דיווח עיתונאי', 'Press-reported'));
+    heading(ilCard, L('אילינוי · Uber מול Lyft', 'Illinois · Uber vs Lyft'), illinois.period_he);
+    var ilGrid = el('div', 'ut-il');
+    [['Uber', illinois.uber_total], ['Lyft', illinois.lyft_total], [L('נתח Uber', 'Uber share'), fmt(illinois.uber_share_pct, 2) + '%']].forEach(function(pair){
+      var metric = el('div', 'ut-metric');
+      metric.appendChild(el('div', 'ut-gloss', pair[0]));
+      var value = el('b');
+      value.appendChild(bdi(typeof pair[1] === 'number' ? fmt(pair[1], 0) : pair[1]));
+      metric.appendChild(value);
+      ilGrid.appendChild(metric);
+    });
+    ilCard.appendChild(ilGrid);
+    var ilNote = el('p', 'ut-gloss');
+    fillHebrew(ilNote, L('המספרים מדווחים ב-The Times Weekly ומצטטים את מזכיר המדינה. חודש חלקי, בלי השוואה לשנה קודמת, ולא אומתו מול הורדה רשמית.', 'Figures are reported by The Times Weekly citing the Secretary of State. Partial month, no year-ago pair, and not verified against an official download.'));
+    ilCard.appendChild(ilNote);
+    var ilLink = document.createElement('a');
+    ilLink.href = illinois.source_url;
+    ilLink.target = '_blank';
+    ilLink.rel = 'noopener noreferrer';
+    ilLink.appendChild(bdi('The Times Weekly'));
+    ilCard.appendChild(ilLink);
+    host.appendChild(charts);
+
+    renderFeed(host, data);
+
+    var bonusCard = card(host, true);
     badge(bonusCard, 'ut-fact', L('עובדה', 'Fact'));
     heading(bonusCard, L('מודעות בונוס לנהגים', 'Driver guarantee ads'), L('5 בנובמבר 2026', '5 November 2026'));
     var bonuses = data.series.driver_bonuses.observations;
@@ -339,110 +582,15 @@
       [[L('עיר', 'City'), false], [L('ערובה $', 'Guarantee $'), true], [L('נסיעות נדרשות', 'Trips required'), true], [L('חלון, ימים', 'Window, days'), true]],
       bonuses.map(function(row){return [row.city, fmt(row.guarantee_usd, 0), fmt(row.trips_required, 0), fmt(row.window_days, 0)];})
     ));
-    host.appendChild(observed);
 
-    var quoteGrid = el('div', 'ut-grid');
-    ['drive_price_index', 'drive_eta', 'drive_surge', 'drive_tightness'].forEach(function(id){
-      chartArticle(quoteGrid, data.charts[id], emptyPlot(titleOf(data.charts[id])), false);
-    });
-    var mobility = card(quoteGrid, true);
-    badge(mobility, 'ut-un', L('לא דורג', 'Unscored'));
-    heading(mobility, L('פאנל מול קונצנזוס Mobility', 'Panel versus Mobility consensus'), 'חם / בקו / קר');
-    var slots = el('div', 'ut-facts');
-    [['פאנל', '—'], ['קונצנזוס', '—'], ['הדפסה', signed(data.sec_print.filter(function(row){return row.metric === 'Mobility_GB_USD_m';})[0].yoy_pct, 0) + '% / ' + signed(data.sec_print.filter(function(row){return row.metric === 'Mobility_GB_USD_m';})[0].cc_yoy_pct, 0) + '% מט"ק']].forEach(function(pair){
-      var slot = el('div', 'ut-metric');
-      slot.appendChild(el('div', 'ut-gloss', pair[0]));
-      var value = el('b');
-      value.appendChild(bdi(pair[1]));
-      slot.appendChild(value);
-      slots.appendChild(slot);
-    });
-    mobility.appendChild(slots);
-    host.appendChild(quoteGrid);
-
-    host.appendChild(el('h2', null, 'Uber Eats · משלוחים'));
-    var eatsIntro = el('div', 'ut-split');
-    var customer = card(eatsIntro);
-    heading(customer, L('לקוח', 'Customer'), L('אותה כתובת בית ומשרד בכל עיר', 'The same home and office address in each city'));
-    var merchant = card(eatsIntro);
-    heading(merchant, L('סוחר והיצע', 'Merchant and supply'), L('אותן ערים ואותם חלונות', 'The same cities and time windows'));
-    host.appendChild(eatsIntro);
-
-    var eatsGrid = el('div', 'ut-grid');
-    ['eats_coverage', 'eats_eta', 'eats_cost', 'eats_promo', 'eats_expansion'].forEach(function(id){
-      chartArticle(eatsGrid, data.charts[id], emptyPlot(titleOf(data.charts[id])), false);
-    });
-    chartArticle(eatsGrid, data.charts.eats_coverage_vs_eta, emptyPlot(titleOf(data.charts.eats_coverage_vs_eta)), true);
-    var delivery = card(eatsGrid, true);
-    badge(delivery, 'ut-un', L('לא דורג', 'Unscored'));
-    heading(delivery, L('פאנל מול קונצנזוס Delivery', 'Panel versus Delivery consensus'), 'חם / בקו / קר');
-    var deliverySlots = el('div', 'ut-facts');
-    var deliveryPrint = data.sec_print.filter(function(row){return row.metric === 'Delivery_GB_USD_m';})[0];
-    [['פאנל', '—'], ['קונצנזוס', '—'], ['הדפסה', signed(deliveryPrint.yoy_pct, 0) + '% / ' + signed(deliveryPrint.cc_yoy_pct, 0) + '% מט"ק']].forEach(function(pair){
-      var slot = el('div', 'ut-metric');
-      slot.appendChild(el('div', 'ut-gloss', pair[0]));
-      var value = el('b');
-      value.appendChild(bdi(pair[1]));
-      slot.appendChild(value);
-      deliverySlots.appendChild(slot);
-    });
-    delivery.appendChild(deliverySlots);
-    host.appendChild(eatsGrid);
-    renderMethodology(host, data);
+    var note = el('p', 'ut-note');
+    fillHebrew(note, L('מחיר נסיעה, זמן המתנה, סא\'רג\' ונתוני Eats עדיין לא נצפו. תא ריק אינו אפס.', 'Fare, wait, surge and Eats figures are still unobserved. An empty cell is not zero.'));
+    host.appendChild(note);
 
     var foot = el('p', 'ut-sources');
-    var sourceLink = el('a', null, L('מקורות ומתודולוגיה', 'Sources and methodology'));
-    if(document.getElementById('navPanel') && typeof root.navigate === 'function'){
-      sourceLink.href = '#page=sources';
-      sourceLink.addEventListener('click', function(event){event.preventDefault(); root.navigate('sources');});
-    }else{
-      sourceLink.href = '?view=sources';
-    }
-    foot.appendChild(sourceLink);
+    foot.appendChild(sourceLink());
     foot.appendChild(document.createTextNode(L(' · קלט מחקר, לא המלצת מסחר.', ' · Research input, not a trade recommendation.')));
     host.appendChild(foot);
-  }
-
-  function partNode(part){
-    if(part.url){
-      var href = /^https?:/i.test(part.url) ? part.url : asset(part.url);
-      var link = document.createElement('a');
-      link.href = href;
-      link.dir = 'ltr';
-      if(/^https?:/i.test(href)){link.target = '_blank'; link.rel = 'noopener noreferrer';}
-      link.appendChild(bdi(part.text || part.url));
-      return link;
-    }
-    if(part.ltr) return bdi(part.text);
-    var span = document.createElement('span');
-    if(part.text && /[\u0590-\u05FF]/.test(part.text)) fillHebrew(span, part.text);
-    else span.textContent = part.text || '';
-    return span;
-  }
-  function fillParts(node, parts){
-    (parts || []).forEach(function(part){node.appendChild(partNode(part));});
-  }
-  function renderMethodology(parent, data){
-    var section = el('section', 'ut-method');
-    section.dir = he() ? 'rtl' : 'ltr';
-    section.appendChild(el('h2', null, L('איך זה מחושב', 'How this is calculated')));
-    (data.methodology || []).forEach(function(item){
-      var block = el('article');
-      block.appendChild(el('h3', null, L(item.title_he, item.title_en)));
-      var calc = el('p');
-      fillParts(calc, he() ? item.calc_he : item.calc_en);
-      block.appendChild(calc);
-      if(item.links && item.links.length){
-        var links = el('p', 'ut-links');
-        fillParts(links, item.links);
-        block.appendChild(links);
-      }
-      var freq = el('p', 'ut-note');
-      fillParts(freq, he() ? item.freq_he : item.freq_en);
-      block.appendChild(freq);
-      section.appendChild(block);
-    });
-    parent.appendChild(section);
   }
 
   function mount(node){

@@ -189,43 +189,44 @@
     "label_en": "stable",
     "kind": "inference",
     "flat_band_pct": 3.0,
-    "line_he": "יציב — נפח יומי של Uber בניו יורק +9.7% מספטמבר 2025 עד ספטמבר 2026 (ממאי 2026 עד ספטמבר 2026 +3.7%, בלי התאמה עונתית), נתח Uber מול Lyft 73.4% אחרי 72.3%. ב-LAX נפח TNC מתחילת השנה -5.7% והחודש האחרון +2.5%.",
-    "line_en": "Stable — NYC Uber daily volume +9.7% from 2025-09 to 2026-09 (May 2026 to 2026-09 +3.7%, not seasonally adjusted), Uber share versus Lyft 73.4% after 72.3%. LAX TNC year-to-date -5.7% and the latest month +2.5%. The fare, wait, and surge basket is unobserved.",
+    "line_he": "יציב — ניו יורק אוקטובר +5.2% מול שנה, נתח Uber ירד ל-71.65%. שיקגו אוקטובר -2.28% מול שנה. SFO אוקטובר +4.15% מול שנה. LAX נובמבר +10.8% מול שנה, והמצטבר מתחילת השנה -3.5%.",
+    "line_en": "Stable — NYC October +5.2% year over year, Uber share eased to 71.65%. Chicago October -2.28% year over year. SFO October +4.15% year over year. LAX November +10.8% year over year versus year-to-date -3.5%. The fare, wait, and surge basket is unobserved.",
     "components": [
       {
-        "id": "nyc_uber_daily_full_window",
-        "change_pct": 9.72,
+        "id": "nyc_uber_latest_month_yoy",
+        "change_pct": 5.2,
         "read": "improving",
-        "detail": "2025-09 to 2026-09"
+        "detail": "2026-10"
       },
       {
-        "id": "nyc_uber_daily_since_may",
-        "change_pct": 3.72,
+        "id": "chicago_tnc_latest_month_yoy",
+        "change_pct": -2.3,
+        "read": "stable",
+        "detail": "2026-10"
+      },
+      {
+        "id": "sfo_tnc_latest_month_yoy",
+        "change_pct": 4.1,
         "read": "improving",
-        "detail": "2026-05 to 2026-09, not seasonally adjusted"
+        "detail": "2026-10"
       },
       {
         "id": "lax_tnc_latest_month_yoy",
-        "change_pct": 2.5,
-        "read": "stable",
-        "detail": "2026-09"
+        "change_pct": 10.8,
+        "read": "improving",
+        "detail": "2026-11"
       },
       {
         "id": "lax_tnc_ytd_yoy",
-        "change_pct": -5.7,
+        "change_pct": -3.5,
         "read": "deteriorating",
-        "detail": "year to 2026-09"
-      },
-      {
-        "id": "lax_tnc_june_yoy",
-        "change_pct": -4.9,
-        "read": "deteriorating",
-        "detail": "2026-06"
+        "detail": "year to 2026-11"
       }
     ],
     "excluded": [
       "SEC growth rates are facts about the company print, not inputs to this proxy read.",
       "Driver-guarantee ads are a single date, so they have no direction.",
+      "Illinois company-split figures are press-reported and cover a partial month, so they stay out of the score.",
       "Empty fare, ETA, surge, Eats, and consensus series are unobserved, not zero."
     ],
     "not_a_recommendation": true
@@ -462,6 +463,14 @@
         },
         {
           "text": " "
+        },
+        {
+          "text": "NYC TLC · אוקטובר 2026",
+          "ltr": true,
+          "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-10.parquet"
+        },
+        {
+          "text": " "
         }
       ],
       "freq_he": [
@@ -541,16 +550,196 @@
         },
         {
           "text": " "
+        },
+        {
+          "text": "LAWA · אוקטובר 2026",
+          "ltr": true,
+          "url": "https://www.lawa.org/sites/lawa/files/2026-11/10%20Oct%202026.pdf"
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "LAWA · נובמבר 2026",
+          "ltr": true,
+          "url": "https://www.lawa.org/sites/lawa/files/2026-12/11%20Nov%202026.pdf"
+        },
+        {
+          "text": " "
         }
       ],
       "freq_he": [
         {
-          "text": "חודשי, עם פרסום הדוח."
+          "text": "חודשי, עם פרסום הדוח. חודשים חסרים אינם ממולאים."
         }
       ],
       "freq_en": [
         {
-          "text": "Monthly, when the report is published."
+          "text": "Monthly, when the report is published. Missing months are not filled in."
+        }
+      ]
+    },
+    {
+      "id": "chicago",
+      "title_he": "שיקגו, נסיעות TNP עירוניות",
+      "title_en": "Chicago citywide TNP trips",
+      "calc_he": [
+        {
+          "text": "ספירת כל נסיעות ספקי רשת התחבורה בשיקגו לפי חודש. אין פיצול "
+        },
+        {
+          "text": "Uber",
+          "ltr": true
+        },
+        {
+          "text": " מול "
+        },
+        {
+          "text": "Lyft",
+          "ltr": true
+        },
+        {
+          "text": " בקובץ זה. השינוי השנתי משווה לאותו חודש בשנה הקודמת כשיש זוג."
+        }
+      ],
+      "calc_en": [
+        {
+          "text": "Count of all Chicago transportation-network trips by month. This file has no Uber versus Lyft split. Year-over-year compares with the same month a year earlier when that pair exists."
+        }
+      ],
+      "links": [
+        {
+          "text": "Chicago Data Portal · 6dvr-xwnh",
+          "ltr": true,
+          "url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh"
+        }
+      ],
+      "freq_he": [
+        {
+          "text": "חודשי. חודשי 2025 בלי זוג שנתי נשארים בלי שינוי שנתי."
+        }
+      ],
+      "freq_en": [
+        {
+          "text": "Monthly. 2025 months without a prior-year pair keep an empty year-over-year cell."
+        }
+      ]
+    },
+    {
+      "id": "sfo",
+      "title_he": "SFO, נסיעות TNC בשדה",
+      "title_en": "SFO airport TNC trips",
+      "calc_he": [
+        {
+          "text": "סכום איסופים והורדות של "
+        },
+        {
+          "text": "TNC",
+          "ltr": true
+        },
+        {
+          "text": " ב-"
+        },
+        {
+          "text": "SFO",
+          "ltr": true
+        },
+        {
+          "text": ". אלה נסיעות שדה, לא "
+        },
+        {
+          "text": "Uber",
+          "ltr": true
+        },
+        {
+          "text": " בלבד ולא כל סן פרנסיסקו."
+        }
+      ],
+      "calc_en": [
+        {
+          "text": "Sum of TNC pickups and drop-offs at SFO. These are airport trips, not Uber alone and not all of San Francisco."
+        }
+      ],
+      "links": [
+        {
+          "text": "DataSF · e3x5-4br3",
+          "ltr": true,
+          "url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3"
+        }
+      ],
+      "freq_he": [
+        {
+          "text": "חודשי."
+        }
+      ],
+      "freq_en": [
+        {
+          "text": "Monthly."
+        }
+      ]
+    },
+    {
+      "id": "illinois",
+      "title_he": "אילינוי, פיצול Uber מול Lyft",
+      "title_en": "Illinois Uber versus Lyft split",
+      "calc_he": [
+        {
+          "text": "המספרים ל-5–30 בנובמבר 2026 הם דיווח עיתונאי של "
+        },
+        {
+          "text": "The Times Weekly",
+          "ltr": true
+        },
+        {
+          "text": " שמצטט את מזכיר המדינה של אילינוי. זה חודש חלקי, בלי השוואה לשנה קודמת, ולא אומת מול הורדה רשמית."
+        }
+      ],
+      "calc_en": [
+        {
+          "text": "The 5–30 November 2026 figures are a press report from The Times Weekly citing the Illinois Secretary of State. Partial month, no year-ago pair, and not independently verified against an official download."
+        }
+      ],
+      "links": [
+        {
+          "text": "The Times Weekly",
+          "ltr": true,
+          "url": "https://www.thetimesweekly.com/news/illinois-rideshare-union-law-uber-lyft-report-9-million-rides-in-first-month-728205e3"
+        }
+      ],
+      "freq_he": [
+        {
+          "text": "דיווח ראשון לפי חוק איגוד ההסעות."
+        }
+      ],
+      "freq_en": [
+        {
+          "text": "First report under the rideshare union law."
+        }
+      ]
+    },
+    {
+      "id": "signal-feed",
+      "title_he": "פיד אותות בארבע שכבות",
+      "title_en": "Four-layer signal feed",
+      "calc_he": [
+        {
+          "text": "בכירים, אנליסטים, פוסטים ב-X ושינויי רגולציה, עם קישור למקור. חלון של 7 ימים או 30 ימים לפי תאריך האירוע. תגיות: נפח, תמחור, היצע נהגים, Take Rate, AV ותחרות, ומשלוחים כשהמקור מתייחס לכך."
+        }
+      ],
+      "calc_en": [
+        {
+          "text": "Executives, analysts, X posts and regulatory changes, each with a source link. The 7-day or 30-day window follows the event date."
+        }
+      ],
+      "links": [],
+      "freq_he": [
+        {
+          "text": "מתעדכן כשמתפרסם אות מאומת חדש."
+        }
+      ],
+      "freq_en": [
+        {
+          "text": "Updates when a new verified signal is published."
         }
       ]
     },
@@ -1526,7 +1715,7 @@
           "days": 30,
           "uber_trips_per_day": 468234.6666666667,
           "lyft_trips_per_day": 179586.7,
-          "uber_share_pct": 72.3,
+          "uber_share_pct": 72.28,
           "uber_month_est": 14047040,
           "lyft_month_est": 5387601,
           "hv_total_per_day": 647821.3666666667,
@@ -1568,7 +1757,7 @@
           "days": 30,
           "uber_trips_per_day": 496948.5333333333,
           "lyft_trips_per_day": 196992.8,
-          "uber_share_pct": 71.6,
+          "uber_share_pct": 71.61,
           "uber_month_est": 14908456,
           "lyft_month_est": 5909784,
           "hv_total_per_day": 693941.3333333334,
@@ -1589,7 +1778,7 @@
           "days": 31,
           "uber_trips_per_day": 515281.5483870968,
           "lyft_trips_per_day": 197893.87096774194,
-          "uber_share_pct": 72.3,
+          "uber_share_pct": 72.25,
           "uber_month_est": 15973728,
           "lyft_month_est": 6134710,
           "hv_total_per_day": 713175.4193548387,
@@ -1631,7 +1820,7 @@
           "days": 28,
           "uber_trips_per_day": 505962.89285714284,
           "lyft_trips_per_day": 203883.0357142857,
-          "uber_share_pct": 71.3,
+          "uber_share_pct": 71.28,
           "uber_month_est": 14166961,
           "lyft_month_est": 5708725,
           "hv_total_per_day": 709845.9285714285,
@@ -1652,7 +1841,7 @@
           "days": 31,
           "uber_trips_per_day": 514715.32258064515,
           "lyft_trips_per_day": 196844.61290322582,
-          "uber_share_pct": 72.3,
+          "uber_share_pct": 72.34,
           "uber_month_est": 15956175,
           "lyft_month_est": 6102183,
           "hv_total_per_day": 711559.9354838709,
@@ -1673,7 +1862,7 @@
           "days": 30,
           "uber_trips_per_day": 512628.6,
           "lyft_trips_per_day": 187236.5,
-          "uber_share_pct": 73.2,
+          "uber_share_pct": 73.25,
           "uber_month_est": 15378858,
           "lyft_month_est": 5617095,
           "hv_total_per_day": 699865.1,
@@ -1715,7 +1904,7 @@
           "days": 30,
           "uber_trips_per_day": 508591.3333333333,
           "lyft_trips_per_day": 183937.6,
-          "uber_share_pct": 73.4,
+          "uber_share_pct": 73.44,
           "uber_month_est": 15257740,
           "lyft_month_est": 5518128,
           "hv_total_per_day": 692528.9333333333,
@@ -1736,7 +1925,7 @@
           "days": 31,
           "uber_trips_per_day": 490818.51612903224,
           "lyft_trips_per_day": 184060.48387096773,
-          "uber_share_pct": 72.7,
+          "uber_share_pct": 72.73,
           "uber_month_est": 15215374,
           "lyft_month_est": 5705875,
           "hv_total_per_day": 674879.0,
@@ -1757,7 +1946,7 @@
           "days": 31,
           "uber_trips_per_day": 477421.22580645164,
           "lyft_trips_per_day": 183658.7741935484,
-          "uber_share_pct": 72.2,
+          "uber_share_pct": 72.22,
           "uber_month_est": 14800058,
           "lyft_month_est": 5693422,
           "hv_total_per_day": 661080.0,
@@ -1778,7 +1967,7 @@
           "days": 30,
           "uber_trips_per_day": 513751.8333333333,
           "lyft_trips_per_day": 185837.53333333333,
-          "uber_share_pct": 73.4,
+          "uber_share_pct": 73.44,
           "uber_month_est": 15412555,
           "lyft_month_est": 5575126,
           "hv_total_per_day": 699589.3666666667,
@@ -1792,6 +1981,27 @@
           "timezone": "America/New_York",
           "collected_at": "2026-11-06T10:57:46+02:00",
           "uber_yoy_pct": 9.7,
+          "collected_timezone": "Asia/Jerusalem"
+        },
+        {
+          "month": "2026-10",
+          "days": 31,
+          "uber_trips_per_day": 524941.5161290322,
+          "lyft_trips_per_day": 207689.7741935484,
+          "uber_share_pct": 71.65,
+          "uber_month_est": 16273187,
+          "lyft_month_est": 6438383,
+          "hv_total_per_day": 732631.2903225806,
+          "kind": "fact",
+          "proxy_for": null,
+          "source": "NYC TLC High Volume For-Hire Vehicle trip records counted from the monthly parquet (hvfhs_license_num HV0003/HV0005)",
+          "source_pulled": "2026-12-29",
+          "source_urls": [
+            "https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2026-10.parquet"
+          ],
+          "timezone": "America/New_York",
+          "collected_at": "2026-12-29T22:46:08+02:00",
+          "uber_yoy_pct": 5.2,
           "collected_timezone": "Asia/Jerusalem"
         }
       ]
@@ -1837,8 +2047,680 @@
           "kind": "fact",
           "proxy_for": null,
           "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-10",
+          "tnc_monthly": 634455,
+          "tnc_daily_avg": 20466,
+          "yoy_pct": 2.4,
+          "ytd_tnc": 5448363,
+          "ytd_yoy_pct": -4.8,
+          "source_url": "https://www.lawa.org/sites/lawa/files/2026-11/10%20Oct%202026.pdf",
+          "collected": "2026-12-29",
+          "kind": "fact",
+          "proxy_for": null,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-11",
+          "tnc_monthly": 584328,
+          "tnc_daily_avg": 19478,
+          "yoy_pct": 10.8,
+          "ytd_tnc": 6032691,
+          "ytd_yoy_pct": -3.5,
+          "source_url": "https://www.lawa.org/sites/lawa/files/2026-12/11%20Nov%202026.pdf",
+          "collected": "2026-12-29",
+          "kind": "fact",
+          "proxy_for": null,
+          "timezone": "America/Los_Angeles"
         }
       ]
+    },
+    "chicago_tnp": {
+      "kind": "fact",
+      "observations": [
+        {
+          "month": "2025-01",
+          "trips_total": 7607290,
+          "trips_per_day": 245396.4516129032,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-02",
+          "trips_total": 7288575,
+          "trips_per_day": 260306.25,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-03",
+          "trips_total": 8037030,
+          "trips_per_day": 259259.03225806452,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-04",
+          "trips_total": 7535395,
+          "trips_per_day": 251179.83333333334,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-05",
+          "trips_total": 8087664,
+          "trips_per_day": 260892.38709677418,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-06",
+          "trips_total": 7690883,
+          "trips_per_day": 256362.76666666666,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-07",
+          "trips_total": 8039804,
+          "trips_per_day": 259348.51612903227,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-08",
+          "trips_total": 8219082,
+          "trips_per_day": 265131.67741935485,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-09",
+          "trips_total": 7496069,
+          "trips_per_day": 249868.96666666667,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-10",
+          "trips_total": 8157275,
+          "trips_per_day": 263137.9032258064,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-11",
+          "trips_total": 7627660,
+          "trips_per_day": 254255.33333333334,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2025-12",
+          "trips_total": 7727689,
+          "trips_per_day": 249280.29032258064,
+          "prior_year_trips_total": null,
+          "yoy_pct": null,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-01",
+          "trips_total": 7537072,
+          "trips_per_day": 243131.35483870967,
+          "prior_year_trips_total": 7607290,
+          "yoy_pct": -0.9230356671035334,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-02",
+          "trips_total": 7198485,
+          "trips_per_day": 257088.75,
+          "prior_year_trips_total": 7288575,
+          "yoy_pct": -1.2360440826910568,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-03",
+          "trips_total": 8123324,
+          "trips_per_day": 262042.70967741936,
+          "prior_year_trips_total": 8037030,
+          "yoy_pct": 1.0737050875758936,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-04",
+          "trips_total": 7633117,
+          "trips_per_day": 254437.23333333334,
+          "prior_year_trips_total": 7535395,
+          "yoy_pct": 1.296839780794512,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-05",
+          "trips_total": 7775375,
+          "trips_per_day": 250818.5483870968,
+          "prior_year_trips_total": 8087664,
+          "yoy_pct": -3.861300370539622,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-06",
+          "trips_total": 7259398,
+          "trips_per_day": 241979.93333333332,
+          "prior_year_trips_total": 7690883,
+          "yoy_pct": -5.610344091829244,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-07",
+          "trips_total": 7599473,
+          "trips_per_day": 245144.29032258064,
+          "prior_year_trips_total": 8039804,
+          "yoy_pct": -5.476887247500062,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-08",
+          "trips_total": 7577342,
+          "trips_per_day": 244430.38709677418,
+          "prior_year_trips_total": 8219082,
+          "yoy_pct": -7.807927941344306,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-09",
+          "trips_total": 7360836,
+          "trips_per_day": 245361.2,
+          "prior_year_trips_total": 7496069,
+          "yoy_pct": -1.8040522305757811,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        },
+        {
+          "month": "2026-10",
+          "trips_total": 7971408,
+          "trips_per_day": 257142.1935483871,
+          "prior_year_trips_total": 8157275,
+          "yoy_pct": -2.2785427731687347,
+          "source": "City of Chicago Transportation Network Providers - Trips (2025-)",
+          "source_url": "https://data.cityofchicago.org/Transportation/Transportation-Network-Providers-Trips-2025-/6dvr-xwnh",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Chicago"
+        }
+      ],
+      "company_split": false
+    },
+    "sfo_tnc": {
+      "kind": "fact",
+      "observations": [
+        {
+          "month": "2024-10",
+          "pickups": 426318,
+          "dropoffs": 484168,
+          "trips_total": 910486,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2024-11",
+          "pickups": 354678,
+          "dropoffs": 444869,
+          "trips_total": 799547,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2024-12",
+          "pickups": 384046,
+          "dropoffs": 458758,
+          "trips_total": 842804,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-01",
+          "pickups": 394776,
+          "dropoffs": 362317,
+          "trips_total": 757093,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-02",
+          "pickups": 338121,
+          "dropoffs": 384243,
+          "trips_total": 722364,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-03",
+          "pickups": 402853,
+          "dropoffs": 456557,
+          "trips_total": 859410,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-04",
+          "pickups": 404431,
+          "dropoffs": 439796,
+          "trips_total": 844227,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-05",
+          "pickups": 442175,
+          "dropoffs": 524441,
+          "trips_total": 966616,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-06",
+          "pickups": 417172,
+          "dropoffs": 491174,
+          "trips_total": 908346,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-07",
+          "pickups": 411645,
+          "dropoffs": 452711,
+          "trips_total": 864356,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-08",
+          "pickups": 401000,
+          "dropoffs": 461517,
+          "trips_total": 862517,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-09",
+          "pickups": 444668,
+          "dropoffs": 478186,
+          "trips_total": 922854,
+          "yoy_pct": null,
+          "pickups_yoy_pct": null,
+          "dropoffs_yoy_pct": null,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-10",
+          "pickups": 467900,
+          "dropoffs": 534872,
+          "trips_total": 1002772,
+          "yoy_pct": 10.135905439512527,
+          "pickups_yoy_pct": 9.753751894125973,
+          "dropoffs_yoy_pct": 10.472398010607886,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-11",
+          "pickups": 401679,
+          "dropoffs": 475515,
+          "trips_total": 877194,
+          "yoy_pct": 9.711374065564616,
+          "pickups_yoy_pct": 13.251738196335827,
+          "dropoffs_yoy_pct": 6.888769502932335,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2025-12",
+          "pickups": 388386,
+          "dropoffs": 473625,
+          "trips_total": 862011,
+          "yoy_pct": 2.278940299286658,
+          "pickups_yoy_pct": 1.130072960009998,
+          "dropoffs_yoy_pct": 3.240706429097684,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-01",
+          "pickups": 417600,
+          "dropoffs": 382805,
+          "trips_total": 800405,
+          "yoy_pct": 5.720829541416972,
+          "pickups_yoy_pct": 5.781506474557729,
+          "dropoffs_yoy_pct": 5.654716725960962,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-02",
+          "pickups": 373869,
+          "dropoffs": 413170,
+          "trips_total": 787039,
+          "yoy_pct": 8.953242409643902,
+          "pickups_yoy_pct": 10.572546514413483,
+          "dropoffs_yoy_pct": 7.528308908685388,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-03",
+          "pickups": 447822,
+          "dropoffs": 485032,
+          "trips_total": 932854,
+          "yoy_pct": 8.545862859403552,
+          "pickups_yoy_pct": 11.16263252352596,
+          "dropoffs_yoy_pct": 6.236899226164527,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-04",
+          "pickups": 434589,
+          "dropoffs": 459673,
+          "trips_total": 894262,
+          "yoy_pct": 5.926723499722231,
+          "pickups_yoy_pct": 7.456896231990129,
+          "dropoffs_yoy_pct": 4.519595448798985,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-05",
+          "pickups": 477460,
+          "dropoffs": 511332,
+          "trips_total": 988792,
+          "yoy_pct": 2.2941892126759678,
+          "pickups_yoy_pct": 7.979872222536333,
+          "dropoffs_yoy_pct": -2.4996138745826513,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-06",
+          "pickups": 467232,
+          "dropoffs": 511120,
+          "trips_total": 978352,
+          "yoy_pct": 7.706975095393176,
+          "pickups_yoy_pct": 11.999846586060436,
+          "dropoffs_yoy_pct": 4.060882701445934,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-07",
+          "pickups": 452165,
+          "dropoffs": 464448,
+          "trips_total": 916613,
+          "yoy_pct": 6.045772806575078,
+          "pickups_yoy_pct": 9.84343305518105,
+          "dropoffs_yoy_pct": 2.5926032281079925,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-08",
+          "pickups": 449753,
+          "dropoffs": 455434,
+          "trips_total": 905187,
+          "yoy_pct": 4.947148867790441,
+          "pickups_yoy_pct": 12.157855361596015,
+          "dropoffs_yoy_pct": -1.3180446224082765,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-09",
+          "pickups": 472314,
+          "dropoffs": 501308,
+          "trips_total": 973622,
+          "yoy_pct": 5.50119520530874,
+          "pickups_yoy_pct": 6.2172227369633015,
+          "dropoffs_yoy_pct": 4.835356953152115,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "month": "2026-10",
+          "pickups": 500572,
+          "dropoffs": 543773,
+          "trips_total": 1044345,
+          "yoy_pct": 4.145807820720959,
+          "pickups_yoy_pct": 6.982688608677057,
+          "dropoffs_yoy_pct": 1.66413646629473,
+          "source": "DataSF SFO Ground Transport Trip Counts By Month and Permit Type",
+          "source_url": "https://data.sfgov.org/Transportation/SFO-Ground-Transport-Trip-Counts-By-Month-and-Perm/e3x5-4br3",
+          "kind": "fact",
+          "company_split": false,
+          "timezone": "America/Los_Angeles"
+        }
+      ],
+      "company_split": false
+    },
+    "illinois_tnc": {
+      "kind": "press_reported",
+      "observation": {
+        "period_start": "2026-11-05",
+        "period_end": "2026-11-30",
+        "period_he": "5–30 בנובמבר 2026",
+        "uber_total": 6251255,
+        "lyft_total": 2904726,
+        "combined_total": 9155981,
+        "uber_share_pct": 68.28,
+        "source": "The Times Weekly",
+        "source_type": "press_reported",
+        "source_url": "https://www.thetimesweekly.com/news/illinois-rideshare-union-law-uber-lyft-report-9-million-rides-in-first-month-728205e3",
+        "kind": "press_reported",
+        "official_data_verified": false,
+        "partial_month": true,
+        "yoy_pct": null,
+        "timezone": "America/Chicago"
+      }
     },
     "driver_bonuses": {
       "kind": "fact",
@@ -1981,6 +2863,601 @@
       "kind": "unobserved",
       "observations": []
     }
+  },
+  "signal_feed": {
+    "as_of": "2026-12-28",
+    "windows": {
+      "last_7_days": "2026-12-21 to 2026-12-28",
+      "last_30_days": "2026-11-28 to 2026-12-28"
+    },
+    "items": [
+      {
+        "id": "regulatory-2026-12-27-Chicago",
+        "layer": "regulatory",
+        "window": "7d",
+        "date": "2026-12-27",
+        "actor": "Chicago",
+        "outlet": "Proposed; budget not passed",
+        "url": "https://chicago.suntimes.com/city-hall/2026/12/27/mayor-johnson-alders-2027-city-budget-plan",
+        "tags": [
+          "pricing power",
+          "volume"
+        ],
+        "tags_he": [
+          "תמחור",
+          "נפח"
+        ],
+        "summary_he": "פשרת ראש העיר מעלה את מס הנסיעה מ-1.13 ל-1.55 דולר. תיקון מאוחר יותר דווח כמעלה ל-1.90 דולר ועוד תוספת שדה תעופה מ-5 ל-7 דולר. אין תקציב נכון לישיבת 27 בדצמבר; המועד האחרון 29 בדצמבר.",
+        "summary_en": "Mayor's compromise raises the per-ride rideshare tax from $1.13 to $1.55 (https://wearechicagoland.com/news/2026/12/14/johnson-compromise-budget-drops-head-tax). A later mayoral revision reportedly lifts it to $1.90 plus airport surcharge $5 -> $7 (https://thechicagolandjournal.com/chicago-council-leaves-2027-budget-unresolved-after-special-sunday-meeting/). No budget as of the Dec 27 Sunday meeting; deadline Dec 29.",
+        "action": null,
+        "title": null,
+        "status": "Proposed; budget not passed",
+        "kind": "fact"
+      },
+      {
+        "id": "x-2026-12-25-@TheRideshareGuy",
+        "layer": "x",
+        "window": "7d",
+        "date": "2026-12-25",
+        "actor": "@TheRideshareGuy",
+        "outlet": "@TheRideshareGuy",
+        "url": "https://x.com/TheRideshareGuy/status/2136284198055154071",
+        "tags": [
+          "pricing power",
+          "take rate"
+        ],
+        "tags_he": [
+          "תמחור",
+          "Take Rate"
+        ],
+        "summary_he": "טען ש-Uber מקבלת הזמנות Reserve אך משדכת אותן לפי דרישה, גובה מחירי Reserve ומשלמת תעריף נהג לפי דרישה. צבע אנקדוטלי מצד הנהג על Take Rate; לא אומת.",
+        "summary_en": "Claimed Uber accepts Reserve bookings but matches them on demand, charging Reserve prices while paying on-demand driver fares. Anecdotal driver-side color on take rate; unverified.",
+        "action": null,
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "x-2026-12-25-@Comm0nSense79",
+        "layer": "x",
+        "window": "7d",
+        "date": "2026-12-25",
+        "actor": "@Comm0nSense79",
+        "outlet": "@Comm0nSense79",
+        "url": "https://x.com/Comm0nSense79/status/2136588184142192955",
+        "tags": [
+          "pricing power"
+        ],
+        "tags_he": [
+          "תמחור"
+        ],
+        "summary_he": "חשבון דל-עוקבים: טוען שהצעת התקציב החלופית של חברי המועצה בשיקגו כוללת אגרת Uber של 7 דולר בשדה התעופה מול מס נסיעה של 1.55 דולר אצל ראש העיר. לא אומת; לעקוב אחרי התקציב הסופי.",
+        "summary_en": "Low-follower account: says aldermen's alternative Chicago budget includes a $7 airport Uber fee vs mayor's $1.55 rideshare tax. Unconfirmed; watch final budget.",
+        "action": null,
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "x-2026-12-23-@LosDeliveristas",
+        "layer": "x",
+        "window": "7d",
+        "date": "2026-12-23",
+        "actor": "@LosDeliveristas",
+        "outlet": "@LosDeliveristas",
+        "url": "https://x.com/LosDeliveristas/status/2135824923587227739",
+        "tags": [
+          "delivery",
+          "driver supply"
+        ],
+        "tags_he": [
+          "משלוחים",
+          "היצע נהגים"
+        ],
+        "summary_he": "כינו את חסימת בית המשפט לחוק השבתת שליחים בניו יורק מכה ל-80,000 עובדי משלוחים. הפלטפורמות שומרות גמישות השבתה.",
+        "summary_en": "Called the court block of NYC's courier deactivation law 'a setback for 80,000 delivery workers'. Platforms keep deactivation flexibility.",
+        "action": null,
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "regulatory-2026-12-23-Illinois-statewide",
+        "layer": "regulatory",
+        "window": "7d",
+        "date": "2026-12-23",
+        "actor": "Illinois (statewide)",
+        "outlet": "In effect; first data released",
+        "url": "https://www.thetimesweekly.com/news/illinois-rideshare-union-law-uber-lyft-report-9-million-rides-in-first-month-728205e3",
+        "tags": [
+          "volume",
+          "driver supply"
+        ],
+        "tags_he": [
+          "נפח",
+          "היצע נהגים"
+        ],
+        "summary_he": "סדרת נתונים חדשה: לפי חוק איגוד ההסעות, דיווחי החברות הראשונים (5–30 בנובמבר) מראים Uber 6,251,255 נסיעות שהושלמו באילינוי ו-Lyft 2,904,726 (נתח Uber כ-68.3%). אגרה 4 סנט לנסיעה, עולה ל-20 סנט עם הסמכת איגוד. המספרים מדיווח עיתונאי שמצטט את מזכיר המדינה.",
+        "summary_en": "NEW ALT-DATA SERIES: under the rideshare union law, first company reports (Nov 5–30) show Uber 6,251,255 completed Illinois rides and Lyft 2,904,726 (Uber share ~68.3%). Fee 4 cents/ride, rising to 20 cents once a union is certified (likely early 2027); companies barred from passing it to riders by origin. Official SOS release (Dec 17) returned access denied; figures from press citing it.",
+        "action": null,
+        "title": null,
+        "status": "In effect; first data released",
+        "kind": "fact"
+      },
+      {
+        "id": "executives-2026-12-23-Andrew-Macdonald",
+        "layer": "executives",
+        "window": "7d",
+        "date": "2026-12-23",
+        "actor": "Andrew Macdonald",
+        "outlet": "X post (@andrewgordonmac)",
+        "url": "https://x.com/andrewgordonmac/status/2135717075821920462",
+        "tags": [
+          "AV & competition"
+        ],
+        "tags_he": [
+          "AV ותחרות"
+        ],
+        "summary_he": "פוסט: ברלין היעד הבא. Verne ו-Pony.ai מתכוננות לבדיקות אוטונומיות בגרמניה, עם נסיעות מתוכננות דרך אפליקציית Uber ב-2027. הרחבת AV בערוץ החברה, בלי מדדים.",
+        "summary_en": "'Next stop: Berlin' — Verne and Pony.ai preparing autonomous road testing in Germany, rides planned through the Uber app in 2027. Company-channel AV expansion, no metrics.",
+        "action": null,
+        "title": "President & COO",
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "executives-2026-12-22-Uber-corporate",
+        "layer": "executives",
+        "window": "7d",
+        "date": "2026-12-22",
+        "actor": "Uber (corporate)",
+        "outlet": "X post",
+        "url": "https://x.com/Uber/status/2135314404426367111",
+        "tags": [
+          "AV & competition"
+        ],
+        "tags_he": [
+          "AV ותחרות"
+        ],
+        "summary_he": "רכבי WeRide GXR אוטונומיים מגיעים ללונדון, בהמשך לתוכניות מדריד וציריך. מיפוי ובדיקות בקרוב, מסגור מסחרי ל-2027.",
+        "summary_en": "WeRide GXR autonomous vehicles coming to London, building on Madrid and Zurich plans; mapping/testing shortly, commercial framing for 2027.",
+        "action": null,
+        "title": "@Uber",
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "x-2026-12-21-@NYTWA",
+        "layer": "x",
+        "window": "7d",
+        "date": "2026-12-21",
+        "actor": "@NYTWA",
+        "outlet": "@NYTWA",
+        "url": "https://x.com/NYTWA/status/2135137997603398052",
+        "tags": [
+          "driver supply"
+        ],
+        "tags_he": [
+          "היצע נהגים"
+        ],
+        "summary_he": "יותר מ-500 חברים השיקו קואופרטיב ביטוח והוצאות משותפות בבעלות נהגים (כנס ייסוד ב-20 בדצמבר). הנושא: לחץ עלות ביטוח לנהגים.",
+        "summary_en": "500+ members launched a driver-owned insurance and shared-expenses cooperative (founding conference Dec 20); driver insurance cost pressure is the theme.",
+        "action": null,
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "regulatory-2026-12-21-New-York-City",
+        "layer": "regulatory",
+        "window": "7d",
+        "date": "2026-12-21",
+        "actor": "New York City",
+        "outlet": "Blocked by court",
+        "url": "https://www.cnbc.com/2026/12/22/judge-blocks-nyc-delivery-driver-protection-law-amazon-uber.html",
+        "tags": [
+          "delivery",
+          "driver supply"
+        ],
+        "tags_he": [
+          "משלוחים",
+          "היצע נהגים"
+        ],
+        "summary_he": "שופט פדרלי חסם את חוק השבתת שליחים בניו יורק, שנועד ל-17 בינואר, בהמתנה לתביעת Amazon/Uber/Instacart. חוק השבתה דומה להסעות נפסל ביולי; העיר ערערה.",
+        "summary_en": "Federal judge (order issued Monday Dec 21) blocked NYC's courier just-cause deactivation law, set for Jan 17, pending Amazon/Uber/Instacart suit. A similar ride-hail deactivation law was ruled invalid in July; city appealed.",
+        "action": null,
+        "title": null,
+        "status": "Blocked by court",
+        "kind": "fact"
+      },
+      {
+        "id": "executives-2026-12-21-Dara-Khosrowshahi",
+        "layer": "executives",
+        "window": "7d",
+        "date": "2026-12-21",
+        "actor": "Dara Khosrowshahi",
+        "outlet": "Trump Accounts roundtable, Mar-a-Lago (press pool; Benzinga)",
+        "url": "https://www.benzinga.com/news/politics/26/12/64366633/trump-says-hell-ditch-secret-service-for-uber-ceo-dara-khosrowshahi-offers-to-build-uber-secret-service",
+        "tags": [
+          "driver supply"
+        ],
+        "tags_he": [
+          "היצע נהגים"
+        ],
+        "summary_he": "הודיע ש-Uber תשווה את תרומת חשבון Trump הפדרלית של 1,000 דולר לילדי הנהגים והשליחים הפעילים ביותר. הטבת שימור למרוויחים המובילים, לא שינוי תעריף. אין תוכן על נפח, תמחור או תחזית.",
+        "summary_en": "Announced Uber will match the $1,000 federal Trump Account contribution for children of its 'most active drivers and couriers'. A retention perk aimed at top earners, not a pay-rate change; no volume, pricing or guidance content. No investor-facing interview by Dara, the CFO or the COO found in Dec 21–28.",
+        "action": null,
+        "title": "CEO",
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "analysts-2026-12-21-Truist-Securities",
+        "layer": "analysts",
+        "window": "7d",
+        "date": "2026-12-21",
+        "actor": "Truist Securities",
+        "outlet": "Youssef Squali",
+        "url": "https://www.tipranks.com/news/the-fly/uber-price-target-lowered-to-94-from-112-at-truist-thefly-news",
+        "tags": [
+          "AV & competition"
+        ],
+        "tags_he": [
+          "AV ותחרות"
+        ],
+        "summary_he": "קנייה נשמרה; מחיר יעד 112 ל-94 דולר. בתחזית האינטרנט ל-2027: חשש מערך טרמינלי של Uber נוכח האצת פריסת AV של Waymo ו-Tesla.",
+        "summary_en": "2027 internet outlook: concerned about Uber's terminal value given accelerating AV rollout by Waymo and Tesla.",
+        "action": "Buy maintained; PT $112 -> $94",
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "analysts-2026-12-21-Rosenblatt-Securities",
+        "layer": "analysts",
+        "window": "7d",
+        "date": "2026-12-21",
+        "actor": "Rosenblatt Securities",
+        "outlet": "Scott Devitt",
+        "url": "https://www.tikr.com/blog/uber-keeps-sliding-why-rosenblatt-still-sees-57-upside",
+        "tags": [
+          "AV & competition",
+          "pricing power"
+        ],
+        "tags_he": [
+          "AV ותחרות",
+          "תמחור"
+        ],
+        "summary_he": "קנייה נשמרה; מחיר יעד 95 דולר למרות הירידה. TIKR מציין ש-Wells Fargo מצא תעריפי Tesla באוסטין זולים ביותר מ-20% מ-UberX — נקודת תמחור לאימות מול פאנל מחירים.",
+        "summary_en": "Held target despite the selloff. TIKR notes Wells Fargo found Tesla fares in Austin more than 20% cheaper than UberX — a pricing-power data point to verify against fare panels.",
+        "action": "Buy maintained; PT $95",
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "executives-2026-12-18-Dara-Khosrowshahi",
+        "layer": "executives",
+        "window": "30d",
+        "date": "2026-12-18",
+        "actor": "Dara Khosrowshahi",
+        "outlet": "X post (@dkhos)",
+        "url": "https://x.com/dkhos/status/2133925186462212436",
+        "tags": [
+          "delivery"
+        ],
+        "tags_he": [
+          "משלוחים"
+        ],
+        "summary_he": "Olive Garden ב-Uber Eats, לראשונה באפליקציית משלוחים כלשהי. ניצחון מבחר להזמנות ברוטו של Delivery, בלי מספרים.",
+        "summary_en": "Olive Garden on Uber Eats, 'first time Olive Garden has been on any delivery app'. Selection win for Delivery gross bookings; no figures.",
+        "action": null,
+        "title": "CEO",
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "analysts-2026-12-17-Wells-Fargo",
+        "layer": "analysts",
+        "window": "30d",
+        "date": "2026-12-17",
+        "actor": "Wells Fargo",
+        "outlet": "Ken Gawrelski",
+        "url": "https://www.cnbc.com/2026/12/16/uber-stock-robotaxi-pressures.html",
+        "tags": [
+          "AV & competition",
+          "volume"
+        ],
+        "tags_he": [
+          "AV ותחרות",
+          "נפח"
+        ],
+        "summary_he": "הורדה ל-Equal Weight; מחיר יעד 64 דולר (מ-87 לפי טבלת הדירוגים). צופה סוף הדואפול בארה״ב; Waymo ו-Tesla יגיעו ל-13% מנפח הנסיעות בארה״ב עד 2028 לעומת כ-2% ב-2026; Waymo כ-16% מנפח הנסיעות בסן פרנסיסקו.",
+        "summary_en": "Predicts the 'end of the US rideshare duopoly'; Waymo + Tesla reach 13% of US rides by volume by 2028 vs ~2% in 2026; Waymo ~16% ride-volume share in San Francisco. Note dated Friday Dec 11 by CNBC; ratings table lists Dec 17.",
+        "action": "Downgrade to Equal Weight (Hold); PT to $64 (from $87 per ratings table)",
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "regulatory-2026-12-15-Washington,-DC",
+        "layer": "regulatory",
+        "window": "30d",
+        "date": "2026-12-15",
+        "actor": "Washington, DC",
+        "outlet": "Passed Council 9-3; to mayor, then congressional review",
+        "url": "https://www.usatoday.com/story/news/state/washington-dc/2026/12/17/are-uber-and-lyft-rides-about-to-get-more-expensive-in-dc/93278930007/",
+        "tags": [
+          "pricing power",
+          "volume"
+        ],
+        "tags_he": [
+          "תמחור",
+          "נפח"
+        ],
+        "summary_he": "חוק רפורמת שירות נוסעים להשכרה מחליף מסים באגרת נוסע לקילומטר, מוסיף 25 סנט לנסיעה שאינה נגישה ושינויי ביטוח. Uber מעריכה שהתעריפים עלולים לעלות כמעט 10% והנסיעות לרדת לפחות 10% בוושינגטון תוך שנתיים; נותן החסות חולק.",
+        "summary_en": "For-Hire Passenger Service Reform Act replaces taxes/fees with a per-mile passenger fee, adds 25-cent non-WAV charge and insurance changes. Uber estimates fares could rise nearly 10% and trips fall at least 10% across DC within two years; sponsor disputes. Implementation could take up to two years.",
+        "action": null,
+        "title": null,
+        "status": "Passed Council 9-3; to mayor, then congressional review",
+        "kind": "fact"
+      },
+      {
+        "id": "analysts-2026-12-14-Jefferies",
+        "layer": "analysts",
+        "window": "30d",
+        "date": "2026-12-14",
+        "actor": "Jefferies",
+        "outlet": "John Colantuoni",
+        "url": "https://stockanalysis.com/stocks/uber/ratings/",
+        "tags": [],
+        "tags_he": [],
+        "summary_he": "קנייה נשמרה; מחיר יעד 110 ל-90 דולר. נימוק החיתוך לא אומת במעבר זה.",
+        "summary_en": "PT cut; rationale not verified in this pass.",
+        "action": "Buy maintained; PT $110 -> $90",
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "regulatory-2026-12-11-California-federal-court,-SF",
+        "layer": "regulatory",
+        "window": "30d",
+        "date": "2026-12-11",
+        "actor": "California (federal court, SF)",
+        "outlet": "Lawsuit filed",
+        "url": "https://calmatters.org/economy/2026/12/uber-drivers-insurance-lawsuit",
+        "tags": [
+          "driver supply",
+          "take rate"
+        ],
+        "tags_he": [
+          "היצע נהגים",
+          "Take Rate"
+        ],
+        "summary_he": "ארבעה נהגים תבעו את Uber בטענה שהיא גובה מהם ביתר על ביטוח ששולם לחברת Aleka שבבעלותה; מצוטט נהג שנשאר עם 50% מהתעריף אחרי 28% ביטוח מסחרי. Uber: הטענות שקריות. סיכון לבחינת Take Rate.",
+        "summary_en": "Four drivers sued Uber alleging it overcharges drivers for insurance paid to its captive Aleka; cites a driver keeping 50% of fare after 28% 'commercial insurance'. Uber: claims false. Take-rate scrutiny risk.",
+        "action": null,
+        "title": null,
+        "status": "Lawsuit filed",
+        "kind": "fact"
+      },
+      {
+        "id": "analysts-2026-12-11-Guggenheim",
+        "layer": "analysts",
+        "window": "30d",
+        "date": "2026-12-11",
+        "actor": "Guggenheim",
+        "outlet": "Taylor Manley",
+        "url": "https://www.tipranks.com/news/the-fly/uber-price-target-lowered-to-110-from-125-at-guggenheim-thefly-news",
+        "tags": [
+          "volume"
+        ],
+        "tags_he": [
+          "נפח"
+        ],
+        "summary_he": "קנייה נשמרה; מחיר יעד 125 ל-110 דולר. החיתוך משקף כיווץ מכפיל שוק; עדיין רואה את הערכת הצמיחה בקונצנזוס להזמנות ברוטו 2027 כשמרנית.",
+        "summary_en": "Cut reflects market multiple contraction; still views consensus 2027 GB estimates (implying ~530 bp growth deceleration) as 'likely to prove conservative'.",
+        "action": "Buy maintained; PT $125 -> $110",
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "x-2026-12-09-@dkhos",
+        "layer": "x",
+        "window": "30d",
+        "date": "2026-12-09",
+        "actor": "@dkhos",
+        "outlet": "@dkhos",
+        "url": "https://x.com/dkhos/status/2130769997052223552",
+        "tags": [
+          "AV & competition"
+        ],
+        "tags_he": [
+          "AV ותחרות"
+        ],
+        "summary_he": "פרק חדש להסעות. שמח לשתף פעולה עם Rivian כדי להביא את D2 לרשת Uber.",
+        "summary_en": "'A new chapter for rideshare. Excited to partner with Rivian to bring D2 to the Uber network.'",
+        "action": null,
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "executives-2026-12-09-Dara-Khosrowshahi",
+        "layer": "executives",
+        "window": "30d",
+        "date": "2026-12-09",
+        "actor": "Dara Khosrowshahi",
+        "outlet": "CNBC (Phil LeBeau) at Rivian Autonomy/AI Day",
+        "url": "https://www.cnbc.com/video/2026/12/09/uber-ceo-dara-khosrowshahi-details-new-robotaxi-in-partnership-with-rivian.html",
+        "tags": [
+          "AV & competition",
+          "volume"
+        ],
+        "tags_he": [
+          "AV ותחרות",
+          "נפח"
+        ],
+        "summary_he": "תיאר AV כהיצע שמאפשר לשוק הסעות מוגבל-היצע לצמוח, לא כמאבק סכום אפס. רובוטקסי Rivian D2: 10,000 רכבים ראשונים בסן פרנסיסקו ובמיאמי ב-2028. הסיכום מבוסס על סיקור CNBC.",
+        "summary_en": "Framed AV as supply that lets a supply-constrained rideshare market grow rather than a zero-sum fight (per CNBC Dec 16 recap). Rivian D2 robotaxi: first 10,000 AVs starting San Francisco and Miami in 2028 (The Verge https://www.theverge.com/transportation/1052513/rivian-d2-robotaxi-uber-r2-autonomous-suv). Video transcript not reviewed; summary from CNBC coverage.",
+        "action": null,
+        "title": "CEO",
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "executives-2026-12-09-Dara-Khosrowshahi",
+        "layer": "executives",
+        "window": "30d",
+        "date": "2026-12-09",
+        "actor": "Dara Khosrowshahi",
+        "outlet": "TBPN live interview with Rivian's RJ Scaringe",
+        "url": "https://share.transistor.fm/s/001b291a/transcription",
+        "tags": [
+          "AV & competition",
+          "driver supply"
+        ],
+        "tags_he": [
+          "AV ותחרות",
+          "היצע נהגים"
+        ],
+        "summary_he": "אמר שכללי רובוטקסי צריכים להיכנס בהדרגה, כי מהלך מהיר מדי מסכן עקירת עובדים ופגיעה בהכנסת נהגי Uber. היעד הוא מקסום רובוטקסי בעוד 10–15 שנה, לא בעוד שנתיים.",
+        "summary_en": "Said robotaxi rules should be introduced 'in a gradual way' because moving too fast risks job displacement and Uber drivers 'making less money'; goal is maximizing robotaxis '10, 15 years from now', not two years out. Signals a deliberately paced AV rollout and sensitivity to driver backlash.",
+        "action": null,
+        "title": "CEO",
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "analysts-2026-12-09-Arete-Research",
+        "layer": "analysts",
+        "window": "30d",
+        "date": "2026-12-09",
+        "actor": "Arete Research",
+        "outlet": "Oliver Lester",
+        "url": "https://price-target.com/2026/12/09/180622/",
+        "tags": [
+          "AV & competition",
+          "volume"
+        ],
+        "tags_he": [
+          "AV ותחרות",
+          "נפח"
+        ],
+        "summary_he": "הורדה מניטרלי למכירה; מחיר יעד 74 ל-46 דולר. מחיר היעד הנמוך ברחוב; הזהיר שצמיחת הזמנות Mobility עלולה להאט מ-2027 בשל שיבוש AV.",
+        "summary_en": "Lowest PT on the Street; warned Uber mobility bookings growth could slow starting 2027 on AV disruption (TipRanks).",
+        "action": "Downgrade Neutral -> Sell; PT $74 -> $46",
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "executives-2026-12-08-Andrew-Macdonald",
+        "layer": "executives",
+        "window": "30d",
+        "date": "2026-12-08",
+        "actor": "Andrew Macdonald",
+        "outlet": "Inside Blackstone podcast",
+        "url": "https://www.blackstone.com/insights/article/uber-president-and-coo-andrew-macdonald-on-the-future-of-driverless-cars/",
+        "tags": [
+          "AV & competition"
+        ],
+        "tags_he": [
+          "AV ותחרות"
+        ],
+        "summary_he": "אמר שאוטונומיה דורשת בניית נדל״ן משמעותית (מחסנים, טעינה, תחזוקה) ומעט אתרים במנהטן יכולים לטעון 500 מכוניות בלילה. יעדים: כ-700 רכבים בלי נהג ב-Uber עד סוף 2026, 2,000 עד סוף 2027, ועשרות אלפים ב-2028. ניצולת AV ב-Uber גבוהה בכ-30% מפלטפורמות עצמאיות.",
+        "summary_en": "Said autonomy needs 'a major real estate build-out' (depots, charging, maintenance) and few Manhattan sites could charge 500 cars overnight. Restated targets: ~700 fully driverless vehicles on Uber by end-2026, 2,000 by end-2027, tens of thousands in 2028; AVs on Uber utilized ~30% more than standalone platforms (Benzinga pickup Dec 26: https://www.benzinga.com/markets/equities/26/12/64441817/robotaxis-will-need-a-major-real-estate-build-out-ubers-president-says-few-manhattan-sites-could-ch).",
+        "action": null,
+        "title": "President & COO",
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "analysts-2026-12-08-MoffettNathanson",
+        "layer": "analysts",
+        "window": "30d",
+        "date": "2026-12-08",
+        "actor": "MoffettNathanson",
+        "outlet": "Michael Morton",
+        "url": "https://www.tipranks.com/news/article/uber-and-lyft-hit-by-analyst-downgrades-on-slower-growth-and-robotaxis",
+        "tags": [
+          "volume",
+          "AV & competition"
+        ],
+        "tags_he": [
+          "נפח",
+          "AV ותחרות"
+        ],
+        "summary_he": "הורדה מקנייה לניטרלי; מחיר יעד 97 ל-82 דולר. הערכת ערוץ: נסיעות Uber+Lyft בארה״ב בלי AV צמחו כ-9% ברבעון 3 2026; צמיחת נסיעות מסורתיות יוצאת מ-FY27 ב-7% ומ-FY28 ב-4%. כ-50% מנסיעות Waymo/Tesla ב-FY28 נתפסות כקניבליזציה.",
+        "summary_en": "Channel estimate: combined Uber+Lyft US trips ex-AV grew ~9% in Q3 2026; traditional US rideshare trip growth exits FY27 at 7%, 4% by FY28. ~50% of Waymo/Tesla rides in FY28 seen as cannibalistic. Waymo fleet 19,300 (FY27) / 33,300 (FY28); Tesla 6,000–14,000. Analyst rode Cybercabs in Austin for two days: 'flawless'.",
+        "action": "Downgrade Buy -> Neutral (Hold); PT $97 -> $82",
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "analysts-2026-12-08-Lucid-Capital-Markets",
+        "layer": "analysts",
+        "window": "30d",
+        "date": "2026-12-08",
+        "actor": "Lucid Capital Markets",
+        "outlet": "Alexander Nowak",
+        "url": "https://stockanalysis.com/stocks/uber/ratings/",
+        "tags": [],
+        "tags_he": [],
+        "summary_he": "הורדה להחזקה. הנימוק לא אומת.",
+        "summary_en": "Downgrade listed; rationale not verified.",
+        "action": "Downgrade to Hold",
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "x-2026-12-02-@andrewgordonmac",
+        "layer": "x",
+        "window": "30d",
+        "date": "2026-12-02",
+        "actor": "@andrewgordonmac",
+        "outlet": "@andrewgordonmac",
+        "url": "https://x.com/andrewgordonmac/status/2130740194978459997",
+        "tags": [
+          "AV & competition"
+        ],
+        "tags_he": [
+          "AV ותחרות"
+        ],
+        "summary_he": "רובוטקסי Motional נוסעים בלי נהג ב-Uber בלאס וגאס (2 בדצמבר).",
+        "summary_en": "Motional robotaxis now fully driverless on Uber in Las Vegas (Dec 2).",
+        "action": null,
+        "title": null,
+        "status": null,
+        "kind": "fact"
+      },
+      {
+        "id": "regulatory-2026-12-02-European-Union",
+        "layer": "regulatory",
+        "window": "30d",
+        "date": "2026-12-02",
+        "actor": "European Union",
+        "outlet": "Platform Work Directive applies",
+        "url": "https://commission.europa.eu/news-and-media/news/gig-economy-rights-platform-workers-reinforced-2026-12-02_en",
+        "tags": [
+          "driver supply"
+        ],
+        "tags_he": [
+          "היצע נהגים"
+        ],
+        "summary_he": "חזקת העסקה כשהפלטפורמה שולטת בעבודה; סקירה אנושית של השעיות וסגירות חשבון; הגבלות על ניטור אלגוריתמי. סיכון עלות וסיווג ל-Mobility ול-Delivery באיחוד.",
+        "summary_en": "Presumption of employment where platform controls work; human review of account suspensions/terminations; limits on algorithmic monitoring. Cost/classification risk for EU mobility and delivery.",
+        "action": null,
+        "title": null,
+        "status": "Platform Work Directive applies",
+        "kind": "fact"
+      }
+    ],
+    "note": "Verified 4-layer first-hand signal feed. Dates are publication or event dates. Summaries translate the verified English signals; they do not add figures."
   },
   "charts": {
     "drive_price_index": {

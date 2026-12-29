@@ -21,7 +21,11 @@
   "series_files": {
     "route_basket.csv": "Definition of fixed Drive routes. Not a price reading.",
     "nyc_hvfhv_monthly.csv": "Fact. NYC TLC high-volume FHV daily averages by month, Uber (HV0003) and Lyft (HV0005), via the TLC Help aggregation cited in the file.",
-    "lax_tnc_monthly.csv": "Fact. LAWA monthly TNC trips at LAX. Not Uber-only and not citywide trips.",
+    "lax_tnc_monthly.csv": "Fact. LAWA monthly TNC trips at LAX. Not Uber-only and not citywide trips. Missing months are not interpolated.",
+    "chicago_tnp_monthly.csv": "Fact. Chicago citywide TNP trips. No company split.",
+    "sfo_tnc_monthly.csv": "Fact. SFO airport TNC pickups, drop-offs and totals. Not Uber-only.",
+    "illinois_tnc.csv": "Press-reported. Illinois Uber versus Lyft completed rides for 5-30 November 2026, via The Times Weekly. Not independently verified against an official download.",
+    "signal_feed.json": "Verified 4-layer first-hand signal feed: executives, sell-side, X posts, and regulatory changes.",
     "driver_signup_bonuses.csv": "Fact. Public US driver-guarantee ads. Not driver counts and not trip counts.",
     "sec_q3_2026.csv": "Fact. Exhibit 99.1 metrics for Q3 2025 and Q3 2026.",
     "sec_q4_2026_guide.json": "Fact. Company Q4 2026 Gross Bookings outlook from the same exhibit. Not consensus.",
