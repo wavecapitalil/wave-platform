@@ -48,6 +48,14 @@
     }));
     const log=panel.querySelector('.nav-data-log');
     if(log)items.push({el:log,id:'data-log',name:log.textContent.trim()});
+    const sourceItem=items.find(a=>a.id==='sources');
+    if(sourceItem){
+      sourceItem.name=tr('מקורות ומתודולוגיה','Sources & Methodology');
+      items.push(items.splice(items.indexOf(sourceItem),1)[0]);
+      for(const label of [sourceItem.el.querySelector('span:last-child'),document.querySelector('#page-sources .page-header-title')]){
+        if(label&&label.textContent!==sourceItem.name)label.textContent=sourceItem.name;
+      }
+    }
     if(!groups.length||!items.length)return;
     root.replaceChildren();
     rail=node(root,'wmRail');
