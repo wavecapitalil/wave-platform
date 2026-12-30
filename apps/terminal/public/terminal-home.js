@@ -48,7 +48,7 @@
   "use strict";
   const page = document.getElementById("page-welcome"),
     pane = document.getElementById("mainContent");
-  if (!page || !pane || !window.WaveTime || getLang() !== "he") return;
+  if (!page || !pane || !window.WaveTime) return;
   const host = document.createElement("div");
   host.id = "waveOverview";
   host.hidden = true;
@@ -63,7 +63,7 @@
               <section class="v3Hero"><div class="wintro">
                 <svg class="wfil" preserveAspectRatio="none" viewBox="0 0 680 100" aria-hidden="true"></svg>
                 <div class="wgreet"><h2>תמונת השוק</h2><button data-go="tz" class="wtime"><span id="wdate"></span><em></em><span id="wclock"></span><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
-  <h3 class="marketLead" hidden></h3><div class="wactions"><a class="localEnter" href="local-profile.html">התיקים שלי</a><button class="ghost wtheme" data-go="theme" aria-label="מצב תאורה"></button><button class="ghost smalltool" data-go="search" aria-label="חיפוש בשווקים"></button><button class="ghost" data-go="profile" aria-label="בחירת תצוגה"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span id="profileName">תצוגה</span><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <h3 class="marketLead" hidden></h3><div class="wactions"><a class="localEnter" href="local-profile.html">התיקים שלי</a><button class="ghost smalltool" data-go="search" aria-label="חיפוש בשווקים"></button>
 <button class="ghost" id="edit" data-go="edit" aria-label="התאמה אישית"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg><span>התאמה אישית</span></button>
 <button class="wbrief" data-go="brief"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>לבריף המלא</button></div></div>
 <div class="v3Risk" hidden><span>מד הסיכון של Wave</span></div></section>
@@ -91,12 +91,7 @@
 <div id="box-cal" data-box="cal" class="module"><div class="edittools" hidden></div><div class="piece"><section class="wpane generic"><div class="wtitle"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>אירועי היום</h3><button data-go="calendar" aria-label="פרטים על אירועי היום"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div id="eventsToday"></div></section></div></div>
 <div id="box-change" data-box="change" class="module"><div class="edittools" hidden></div><div class="piece wi-module">    <section class="wi-change">
       <div class="wi-flex">
-        <h2><span class="wi-sign"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg></span>מה השתנה?</h2>
-        <div class="wi-periods" role="group" aria-label="תקופת הסיכום">
-          <button data-window="0" aria-pressed="true">מאז הביקור האחרון</button>
-          <button data-window="1" aria-pressed="false">יום מסחר</button>
-          <button data-window="2" aria-pressed="false">שבוע</button>
-        </div>
+        <h2><span class="wi-sign"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg></span>תנועה בתיק שלך</h2>
       </div>
       <div class="wi-intro">
         <div class="wi-text" aria-live="polite"><strong id="wi-lead"></strong><p id="wi-copy"></p></div>
@@ -121,7 +116,7 @@
 </div></div>
 <div id="box-movers" data-box="movers" class="module"><div class="edittools" hidden></div><div class="piece"><section class="wpane generic"><div class="wtitle"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>תנועות חריגות</h3><div class="minitabs"><button data-option="movers:0">מניות</button><button data-option="movers:1">קריפטו</button></div><button data-go="movers" aria-label="פרטים על תנועות חריגות"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div id="movers"></div></section></div></div>
 <div id="box-smart" data-box="smart" class="module"><div class="edittools" hidden></div><div class="piece"><section class="wpane generic"><div class="wtitle"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>כסף חכם</h3><button data-go="smart" aria-label="פרטים על כסף חכם"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div id="smart"></div></section></div></div>
-<div id="box-flows" data-box="flows" class="module"><div class="edittools" hidden></div><div class="piece"><section class="wpane generic"><div class="wtitle"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>זרימות ופוזיציות</h3><div class="minitabs"><button data-option="flows:0">BTC</button><button data-option="flows:1">ETH</button></div><button data-go="flows" aria-label="פרטים על זרימות ופוזיציות"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div id="flows"></div></section></div></div>
+<div id="box-flows" data-box="flows" class="module"><div class="edittools" hidden></div><div class="piece"><section class="wpane generic"><div class="wtitle"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>פוזיציית ריטייל</h3><div class="minitabs"><button data-option="flows:0">BTC</button><button data-option="flows:1">ETH</button></div><button data-go="flows" aria-label="פרטים על פוזיציית ריטייל"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div id="flows"></div></section></div></div>
 <div id="box-history" data-box="history" class="module"><div class="edittools" hidden></div><div class="piece"><section class="wpane generic"><div class="wtitle"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>מה קרה בעבר?</h3><div class="minitabs"><button data-option="history:0">5 ימים</button><button data-option="history:1">10 ימים</button><button data-option="history:2">20 ימים</button></div><button data-go="history" aria-label="פרטים על מה קרה בעבר?"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div id="history"></div></section></div></div>
 <div id="box-season" data-box="season" class="module"><div class="edittools" hidden></div><div class="piece"><section class="wpane generic"><div class="wtitle"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M17 14h-6"/><path d="M13 18H7"/><path d="M7 14h.01"/><path d="M17 18h.01"/></svg>עונתיות</h3><div class="minitabs"><button data-option="season:0">SPY</button><button data-option="season:1">GLD</button><button data-option="season:2">BTC</button></div><button data-go="season" aria-label="פרטים על עונתיות"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div id="season"></div></section></div></div>
 <div id="box-research" data-box="research" class="module"><div class="edittools" hidden></div><div class="piece"><section class="wpane generic"><div class="wtitle"><h3><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>מחקרי Wave</h3><button data-go="research" aria-label="פרטים על מחקרי Wave"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div id="studies"></div></section></div></div>
@@ -349,12 +344,12 @@
     story: ["בכותרות", 4],
     risk: ["מד הסיכון", 4],
     cal: ["אירועי היום", 4],
-    change: ["מה השתנה", 12],
+    change: ["תנועה בתיק שלך", 12],
     map: ["מפת הסקטורים ורוחב השוק", 7],
     radar: ["תיק המסחר שלי", 5],
     movers: ["תנועות חריגות", 4],
     smart: ["כסף חכם", 4],
-    flows: ["זרימות הון", 4],
+    flows: ["פוזיציית ריטייל", 4],
     history: ["מה קרה בעבר", 7],
     season: ["עונתיות", 5],
     research: ["מחקרי Wave", 12],
@@ -466,16 +461,17 @@
         canStore = false;
       }
   }
+  const retired=k=>["history","clocks"].includes(k);
   function toolsFor(k) {
-    const idx = profile.order.filter((x) => !profile.hidden.includes(x)).indexOf(k);
+    const idx = profile.order.filter((x) => !retired(x) && !profile.hidden.includes(x)).indexOf(k);
     return (
       '<span class="draggrip" title="גרירה">' +
       I("grip-vertical") +
       "</span><strong>" +
       modules[k][0] +
       '</strong><div class="wspace"></div>' +
-      (idx > 0 ? tool("prev:" + k, "הקדמה בסדר", "chevron-up") : "") +
-      (idx < ids.length - profile.hidden.length - 1 ? tool("next:" + k, "העברה קדימה", "chevron-down") : "") +
+      (idx > 0 ? tool("prev:" + k, "הזזה למעלה", "chevron-up") : "") +
+      (idx < profile.order.filter(x=>!retired(x)&&!profile.hidden.includes(x)).length - 1 ? tool("next:" + k, "הזזה למטה", "chevron-down") : "") +
       tool("size:" + k, "שינוי גודל", "expand") +
       tool("show:" + k, "הסתרה", "eye-off")
     );
@@ -487,7 +483,6 @@
     one("#edit").setAttribute("aria-pressed", editing);
     one("#edit").setAttribute("aria-label", editing ? "שמירת התצוגה" : "התאמה אישית");
     one("#edit span").textContent = editing ? "שמירה" : "התאמה אישית";
-    one("#profileName").textContent = styles[session.p];
 
     const w = board.clientWidth,
       cols = w < 705 ? 1 : w < 945 ? 2 : 3;
@@ -520,7 +515,7 @@
     one(".closeChart").hidden = !compact;
     for (let k of displayOrder) {
       const el = boxes[k],
-        hidden = profile.hidden.includes(k) || (pinRisk && k === "risk") || (k === "chart" && compact && !chartOpen);
+        hidden = retired(k) || profile.hidden.includes(k) || (pinRisk && k === "risk") || (k === "chart" && compact && !chartOpen);
       el.hidden = hidden;
       el.draggable = false;
       el.querySelector(".piece").inert = editing;
@@ -542,7 +537,7 @@
     one(".wfull").setAttribute("aria-label", big ? "הקטנת גרף" : "הרחבת גרף");
     boxes.chart.classList.toggle("maxchart", big);
     one(".smalltool").innerHTML = I("search");
-    one(".wtheme").innerHTML = I(light ? "moon" : "sun");
+
     one("#board").classList.toggle("single", cols === 1);
   }
   let lastWidth = -1;
@@ -575,7 +570,7 @@
     popup(
       "רכיבי דף הבית",
       '<div class="choices">' +
-        profile.order
+        profile.order.filter(k=>!retired(k))
           .map((k) =>
             button(
               "show:" + k,
@@ -721,7 +716,7 @@
   function clocks() {
     const now = new Date();
     if (host.hidden || !page.classList.contains("active")) return;
-    stamp(now);
+    stamp(now);manager.greet();
     all(".clock").forEach((el, j) => {
       let [city, t, f, start, finish] = clockList[j],
         p = Object.fromEntries(clockFormat[j].formatToParts(now).map((k) => [k.type, k.value])),
@@ -780,7 +775,7 @@
     const zone = WaveTime.zone(),
       i = Array.from(document.getElementById("homeTimezone").options).find((x) => x.value === zone);
     const opt = { timeZone: zone };
-    one("#wdate").textContent = new Intl.DateTimeFormat("he-IL", {
+    one("#wdate").textContent = new Intl.DateTimeFormat(getLang()==="en"?"en-US":"he-IL", {
       ...opt,
       month: "long",
       day: "numeric",
@@ -1196,63 +1191,7 @@
     schedule();
   }
   window.WaveHome = { receive };
-  function extras() {
-    movers[profile.opt.movers].forEach((i) => getPrices(i));
-    [0, 1, 6].forEach((i) => getPrices(i));
-    const pair = profile.opt.flows ? "ETHUSD" : "BTCUSD";
-    read(pair, "flows/crypto?pair=" + pair + "&period=1h", (d) => {
-      if (!d.series) throw Error();
-      values[pair] = d;
-      sources(
-        pair,
-        "פוזיציות · " + pair,
-        "יחס לונג ושורט בחוזים לפי " +
-          (d.meta?.source || "Wave") +
-          ". שיעור הפוזיציות אינו מדד לגיוסים ולפדיונות.",
-      );
-    });
-    const ticker = ["SPY", "GLD", "BTC-USD"][profile.opt.season],
-      sk = "season" + ticker;
-    read(
-      sk,
-      "research-seasonality?symbol=" + encodeURIComponent(ticker),
-      (d) => {
-        if (d.symbol !== ticker || !Array.isArray(d.historical_average) || !d.years_used?.length)
-          throw Error();
-        values[sk] = d;
-        sources(
-          sk,
-          "עונתיות · " + ticker,
-          "תשואה מצטברת ממוצעת מתחילת השנה עד סוף כל חודש בשנים " +
-            d.years_used.join(", ") +
-            ". " +
-            (d.meta?.source || ""),
-        );
-      },
-      false,
-      3600000,
-    );
-    const firm = profile.follow.find((i) => i >= 9 && i <= 13) ?? 9;
-    const skey = "forms" + firm;
-    read(
-      skey,
-      "research-insider-filings?symbol=" + symbols[firm],
-      (d) => {
-        if (!Array.isArray(d.filings)) throw Error();
-        values[skey] = d.filings
-          .filter((x) => validDate(x.filed) && /^https:\/\/www\.sec\.gov\/Archives\//.test(x.source_url))
-          .slice(0, 3);
-        sources(
-          skey,
-          "דיווחי בעלי עניין · " + symbols[firm],
-          "דיווח בטופס 4 אינו בהכרח קנייה או מכירה. תאריך ההגשה עשוי להיות מאוחר מתאריך הפעולה.",
-          values[skey].map((x) => ({ title: dateLabel(x.filed), url: x.source_url })),
-        );
-      },
-      false,
-      3600000,
-    );
-  }
+  function extras(){manager.refresh()}
   function ensureData() {
     if (host.hidden || !page.classList.contains("active")) return;
     refreshQuotes(true);
@@ -1316,44 +1255,7 @@
     );
   }
 
-  function marketLead() {
-    const lead = one(".marketLead");
-    const ids = [0, 1].filter((i) =>
-      num(assets[i][3]) && !interrupted.has(i) && validDate(tape.get(i)?.date)
-    );
-    const date = ids.map((i) => tape.get(i).date).sort().at(-1);
-    const parts = ids.filter((i) => tape.get(i).date === date).map((i) => {
-      const pct = assets[i][3];
-      const direction = Math.abs(pct) < 0.005 ? "ללא שינוי" :
-        (pct > 0 ? "בעלייה של " : "בירידה של ") + fmt(Math.abs(pct)) + "%";
-      return assets[i][0] + " " + direction;
-    });
-    lead.hidden = !parts.length;
-    const summary = parts.join("  ·  ") + (date && date !== new Date().toISOString().slice(0, 10) ? " (" + dateLabel(date) + ")" : "");
-    if (lead.dataset.summary !== summary || lead.dataset.date !== date) {
-      lead.dataset.summary = summary;
-      lead.dataset.date = date || "";
-      lead.replaceChildren();
-      for (const i of ids.filter(i => tape.get(i).date === date)) {
-        const pct = assets[i][3];
-        const row = document.createElement("span");
-        const ticker = document.createElement("bdi");
-        ticker.textContent = assets[i][0];
-        const amount = document.createElement("bdi");
-        const flat = Math.abs(pct) < 0.005;
-        amount.className = flat ? "" : shade(pct);
-        amount.textContent = flat ? "" : fmt(Math.abs(pct)) + "%";
-        row.append(ticker, flat ? " ללא שינוי" : pct > 0 ? " בעלייה של " : " בירידה של ", amount);
-        lead.append(row);
-      }
-      if (date && parts.length) {
-        const period = document.createElement("small");
-        period.textContent = "שינוי מול הסגירה הקודמת · " + dateLabel(date);
-        lead.append(period);
-      }
-      sources("headline", "תמונת השוק", summary ? dateLabel(date) + " · שינוי ביחס לסגירה הקודמת · " + summary : "אין נתונים");
-    }
-  }
+  function marketLead(){manager.greet()}
   const historySource = new Map();
   function quoteStamp(i) {
     const t = tape.get(i);
@@ -1807,7 +1709,6 @@
           ([a], [b]) =>
             ["High", "Medium", "Low"].indexOf(a.impact) - ["High", "Medium", "Low"].indexOf(b.impact),
         )
-        .slice(0, 4)
         .sort((a, b) => a[1] - b[1])
         .map(([e, i]) =>
           button(
@@ -1845,66 +1746,7 @@
       empty("leadStory", "news");
       return;
     }
-    // Only the current lead may use an editorial. Revisions require fresh approval.
-    const featured = lead.link === featuredURL &&
-      Object.entries(approvedStory).every(([key, value]) => lead[key] === value);
-    const identity = JSON.stringify([featured, lead.source, lead.link, lead.published_at,
-      lead.pub, lead.title, lead.desc, lead.image_url, lead.category, lead.catalyst]);
-    if (slot.dataset.story === identity) return;
-    slot.replaceChildren();
-    slot.dataset.story = identity;
-    if (featured) {
-      slot.innerHTML = `<a class="v3Art" target="_blank" rel="noopener noreferrer" href="${featuredURL}">
-        <img alt="" src="assets/news-cuba-illustration.png">
-        <span>איור שנוצר ב־AI</span>
-        <strong>ספינת הצי האמריקאי נצפתה מול קובה. מה השוק מחפש עכשיו?</strong>
-        </a>
-        <div class="v3Editorial">
-          <p><b>הדיווח</b> לפי CNBC, נוסעים בספינת תענוגות תיעדו ב־24 בדצמבר כלי שיט של הצי האמריקאי סמוך לחופי קובה.</p>
-          <p><b>הפרשנות שלנו</b> התיעוד לבדו לא מעיד שהתקבלה החלטה לתקוף. מבחינת חברות הספנות, הסימן שכדאי לחפש הוא שינוי בתעריפי הביטוח או בנתיבי ההפלגה. שם אפשר יהיה לראות אם המתיחות כבר עולה כסף.</p>
-          <div><span>CNBC · 26.12.2026 · 19:02 שעון ישראל</span><a target="_blank" rel="noopener noreferrer" href="${featuredURL}">לכתבה המקורית ↗</a></div>
-        </div>`;
-      const img = slot.querySelector("img");
-      img.onerror = () => { img.nextElementSibling.hidden = true; img.remove(); };
-      return;
-    }
-    // An unreviewed lead uses its own source text only.
-    const card = document.createElement("button");
-    card.className = "cover";
-    card.dataset.go = "headline:0";
-    const source = document.createElement("small");
-    source.textContent = lead.source || "חדשות";
-    const headline = document.createElement("strong");
-    headline.dir = "auto";
-    headline.textContent = lead.title;
-    card.append(source, headline);
-    const line = document.createElement("div");
-    line.className = "v3Editorial";
-    if (lead.desc) {
-      const desc = document.createElement("p");
-      desc.dir = "auto";
-      desc.textContent = lead.desc;
-      line.append(desc);
-    }
-    const meta = document.createElement("div");
-    const time = document.createElement("bdi");
-    const stamp = Date.parse(lead.published_at || lead.pub || "");
-    if (Number.isFinite(stamp)) {
-      time.textContent = new Intl.DateTimeFormat("he-IL", {
-        timeZone:"Asia/Jerusalem", dateStyle:"short", timeStyle:"short"
-      }).format(stamp) + " · שעון ישראל";
-      meta.append(time);
-    }
-    if (/^https:\/\//i.test(lead.link || "")) {
-      const original = document.createElement("a");
-      original.href = lead.link;
-      original.rel = "noopener noreferrer";
-      original.target = "_blank";
-      original.textContent = "לכתבה המקורית ↗";
-      meta.append(original);
-    }
-    line.append(meta);
-    slot.append(card, line);
+    manager.news(lead,slot)
   }
   function explain(text) {
     const match = profile.follow.filter((i) =>
@@ -1926,47 +1768,7 @@
     if(f&&e.origin===location.origin&&e.source===f.contentWindow&&Number.isFinite(e.data?.waveCardHeight))radar()
   })
   window.addEventListener('pageshow',e=>{if(e.persisted){const f=one('#localCard');if(f)f.src='local-profile.html?card'}})
-  function updatePeriod() {
-    all("[data-window]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.window === state.period));
-    const moves = profile.watch
-      .map((i) => {
-        const last = data[i].at(-1),
-          a = assets[i],
-          prev = previous[symbols[i]],
-          week = data[i].find((p) => Date.parse(p.date) >= Date.parse(last?.date) - 7 * 864e5);
-        const pct =
-          state.period === 0
-            ? prev?.price > 0 && num(a[2]) && prev.date <= (tape.get(i)?.date ?? last?.date)
-              ? (a[2] / prev.price - 1) * 100
-              : null
-            : state.period === 1
-              ? a[3]
-              : week && week !== last
-                ? (last.close / week.close - 1) * 100
-                : null;
-        return { i, pct };
-      })
-      .filter((m) => num(m.pct))
-      .sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
-    const first = moves[0];
-    one("#wi-lead").textContent = first
-      ? first.pct === 0
-        ? "המחירים לא השתנו"
-        : "התנועה הבולטת ברשימה שלך"
-      : "עדיין אין בסיס להשוואה";
-    one("#wi-copy").textContent = first
-      ? moves
-          .slice(0, 2)
-          .map((m) => assets[m.i][0] + " · " + signed(m.pct))
-          .join("　")
-      : state.period === 0
-        ? "בביקור הבא נציג כאן את השינוי במחירים. אפשר לבחור גם ביום מסחר או בשבוע."
-        : "ממתינים למחירים מתאימים.";
-    one("#wi-spark").innerHTML = moves
-      .slice(0, 3)
-      .map(({ i, pct }) => "<div><small>" + assets[i][0] + "</small>" + change(pct) + "</div>")
-      .join("");
-  }
+  function updatePeriod(){manager.week()}
   const breadthKey = (fund) => "breadth:" + fund + ":" + values.sectors.session;
   function companyBreadth(fund) {
     const key = breadthKey(fund), session = values.sectors.session;
@@ -2024,7 +1826,7 @@
     const date = dateLabel(values.sectors.session);
     let up, flat, down, missing;
     if (selected) {
-      const fund = selected.symbol, stats = companyBreadth(fund);
+      const fund = selected.symbol, stats = manager.breadth(fund) || companyBreadth(fund);
       title.textContent = sectorNames[fund] + " · " + fund;
       if (!stats) {
         const failed = failures.has(breadthKey(fund));
@@ -2034,7 +1836,7 @@
         return;
       }
       ({ up, down, flat, missing } = stats);
-      info.textContent = stats.total + " חברות · " + date;
+      info.textContent = stats.total + " חברות · " + (stats.session ? dateLabel(stats.session) : date);
     } else {
       up = rows.filter((s) => s.pct > 0).length;
       flat = rows.filter((s) => s.pct === 0).length;
@@ -2055,233 +1857,12 @@
     one("#wi-legend").innerHTML = parts
       .map(([n, m, c]) => '<span style="--tone:' + c + '"><b>' + n + "</b>" + m + "</span>")
       .join("");
+    manager.links(selected?.symbol)
   }
-  function money() {
-    const firm = profile.follow.find((i) => i >= 9 && i <= 13) ?? 9,
-      k = "forms" + firm;
-    const links = values[k];
-    one("#smart").innerHTML =
-      (links?.length
-        ? links
-            .slice(0, 2)
-            .map(
-              (row) =>
-                '<a class="cash" target="_blank" rel="noopener noreferrer" href="' +
-                esc(row.source_url) +
-                '"><span>' +
-                I("newspaper") +
-                "</span><span><small>דיווח בעלי עניין</small><strong>" +
-                symbols[firm] +
-                " · " +
-                esc(row.form) +
-                "</strong></span><b>" +
-                dateLabel(row.filed) +
-                "</b></a>",
-            )
-            .join("")
-        : '<div class="blank">' +
-          (loading.has(k) ? "טוען דיווחים…" : "אין דיווחים זמינים כרגע עבור " + symbols[firm]) +
-          "</div>") +
-      button(
-        "go:institutions",
-        "<span>" +
-          I("landmark") +
-          "</span><span><small>מוסדיים וקרנות</small><strong>צפייה בשינויים באחזקות</strong></span>",
-        "cash",
-      );
-  }
-  function flows() {
-    const k = profile.opt.flows ? "ETHUSD" : "BTCUSD",
-      d = values[k]?.series;
-    const pairs = [
-      ["global_accounts", "כל החשבונות"],
-      ["top_accounts", "סוחרים מובילים"],
-      ["top_positions", "פוזיציות מובילות"],
-    ];
-    if (!d) {
-      empty("flows", k);
-      return;
-    }
-    const list = pairs
-      .map(([key, title]) => {
-        const x = d[key]?.at(-1);
-        if (!num(x?.long_pct) || !num(x?.short_pct)) return "";
-        return (
-          '<div class="flow"><span>' +
-          title +
-          '</span><div class="posbar"><b style="width:' +
-          Math.min(100, Math.max(0, x.long_pct)) +
-          '%"></b></div><b dir="ltr">' +
-          fmt(x.long_pct, 1) +
-          "%</b></div>"
-        );
-      })
-      .join("");
-    one("#flows").innerHTML = list
-      ? '<div class="meta">שיעור הלונג בחוזים · דיווח שעתי</div>' +
-        list +
-        '<div class="flowKey"><span class="wup">לונג</span><span class="wdown">שורט</span></div>' +
-        button("go:comm-flows", "למסך הזרימות", "see")
-      : '<div class="blank">אין פוזיציות זמינות</div>';
-  }
-  function movement() {
-    const ids = movers[profile.opt.movers],
-      list = ids
-        .filter((i) => num(assets[i][3]))
-        .sort((a, b) => Math.abs(assets[b][3]) - Math.abs(assets[a][3]));
-    one("#movers").innerHTML =
-      list
-        .map((i) =>
-          button(
-            "move:" + i,
-            coin(i) +
-              '<span><strong dir="ltr">' +
-              assets[i][0] +
-              "</strong><small>" +
-              (quoteStatus(i, true) || dateLabel(data[i].at(-1)?.date)) +
-              "</small></span>" +
-              change(assets[i][3]),
-            "mover",
-          ),
-        )
-        .join("") ||
-      '<div class="blank">' +
-        (ids.some((i) => loading.has("price" + i)) ? "טוען שינויים…" : "אין שינויים זמינים") +
-        "</div>";
-  }
-  const histSets = [
-    "SPY עלתה בזמן שקרן QQQ ירדה",
-    "קרן SPY ירדה ביותר מאחוז ביום",
-    "ביטקוין ירד ביותר משלושה אחוזים ביום",
-  ];
-  function stats() {
-    const days = [5, 10, 20][profile.opt.history],
-      rows = data[scenario === 2 ? 6 : 0],
-      other = new Map(data[1].map((x) => [x.date, x.change_pct])),
-      returns = [];
-    for (let i = 1; i + days < rows.length; i++) {
-      const p = rows[i];
-      if (!num(p.change_pct)) continue;
-      if (
-        scenario === 0
-          ? !(p.change_pct > 0 && other.get(p.date) < 0)
-          : p.change_pct >= (scenario === 1 ? -1 : -3)
-      )
-        continue;
-      returns.push(100 * (rows[i + days].close / p.close - 1));
-      i += days - 1;
-    }
-    const n = returns.length;
-    if (!n) return { n, days };
-    returns.sort((a, b) => a - b);
-    const wins = returns.filter((x) => x > 0).length,
-      p = wins / n,
-      z = 1.96,
-      scale = 1 + (z * z) / n,
-      center = (p + (z * z) / (2 * n)) / scale,
-      half = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * n)) / n)) / scale;
-    return {
-      n,
-      wins,
-      p,
-      days,
-      median: (returns[Math.floor((n - 1) / 2)] + returns[Math.floor(n / 2)]) / 2,
-      lo: Math.floor(100 * (center - half)),
-      hi: Math.ceil(100 * (center + half)),
-    };
-  }
-  function history() {
-    const s = stats();
-    const picker = button("scenario", histSets[scenario] + I("chevron-down"), "scenario");
-    one("#history").innerHTML =
-      picker +
-      (!s.n
-        ? '<p class="blank">אין מספיק תצפיות לשנה האחרונה</p>'
-        : '<div class="histnumbers"><div><b>' +
-          s.n +
-          "</b><small>מקרים בשנה האחרונה</small></div><div><b>" +
-          Math.round(100 * s.p) +
-          "%</b><small>סיימו בעלייה</small></div><div><b>" +
-          change(s.median) +
-          '</b><small>תשואה חציונית</small></div></div><div class="winterval"><b style="left:' +
-          s.lo +
-          "%;width:" +
-          (s.hi - s.lo) +
-          '%"></b><span style="left:' +
-          s.p * 100 +
-          '%"></span></div><div class="meta">שיעור העליות · טווח של 95% · ' +
-          s.lo +
-          "% עד " +
-          s.hi +
-          "%</div>");
-  }
-  function season() {
-    const sk = "season" + ["SPY", "GLD", "BTC-USD"][profile.opt.season],
-      d = values[sk];
-    if (!d) {
-      empty("season", sk);
-      return;
-    }
-    const m = Array(12).fill(null);
-    for (const p of d.historical_average) {
-      const idx = Number(p.date_key?.slice(0, 2)) - 1;
-      if (idx >= 0 && idx < 12 && num(p.return_pct)) m[idx] = p.return_pct;
-    }
-    if (!m.some(num)) {
-      one("#season").innerHTML = '<p class="blank">אין היסטוריה מספקת</p>';
-      return;
-    }
-    const max = Math.max(1, Math.ceil(Math.max(...m.map((v) => Math.abs(v || 0)))));
-    const names = [
-      "ינואר",
-      "פברואר",
-      "מרץ",
-      "אפריל",
-      "מאי",
-      "יוני",
-      "יולי",
-      "אוגוסט",
-      "ספטמבר",
-      "אוקטובר",
-      "נובמבר",
-      "דצמבר",
-    ];
-    one("#season").innerHTML =
-      '<div class="seasonlead"><b>' +
-      names[month] +
-      "</b>" +
-      change(m[month], 1) +
-      '<span>ממוצע מצטבר מתחילת השנה</span></div><div class="months" dir="ltr"><div class="axis"><span>' +
-      max +
-      "%</span><span>0</span><span>מינוס " +
-      max +
-      "%</span></div>" +
-      m
-        .map(
-          (v, j) =>
-            '<button aria-label="' +
-            names[j] +
-            " " +
-            signed(v) +
-            '" data-month="' +
-            j +
-            '" aria-pressed="' +
-            (j === month) +
-            '"><span class="column"><b class="' +
-            shade(v) +
-            '" style="' +
-            (v > 0 ? "bottom" : "top") +
-            ":50%;height:" +
-            (Math.abs(v || 0) / max) * 50 +
-            '%"></b></span><small>' +
-            (j + 1) +
-            "</small></button>",
-        )
-        .join("") +
-      '</div><div class="meta">לפי חודש · ' +
-      d.years_used.length +
-      " שנים</div>";
-  }
+  function money(){manager.money()}
+  function flows(){manager.flows()}
+  function movement(){manager.moves(profile.opt.movers)}
+  function season(){manager.season(profile.opt.season)}
   const studies = [
     ["btc-bb-research", "קריפטו", "מחקר רצועות בולינגר בביטקוין", "btc-bb-cover.svg?v=20261116-banner1"],
     ["uber-tracker", "חברות", "מעקב אחר פעילות Uber", "uber-cover.svg"],
@@ -2306,13 +1887,15 @@
     movement();
     flows();
     money();
-    history();
+
     season();
     all("[data-option]").forEach((b) => {
       const [k, j] = b.dataset.option.split(":");
       b.setAttribute("aria-pressed", profile.opt[k] === +j);
     });
   }
+  const manager=window.initDesk({shadow,one,esc,popup,hide,render,values,state,page,sectorNames,board,pane,calendar,updateSector,command,
+    editing:()=>editing,dirty:()=>editing&&backup!==JSON.stringify(session),saved:()=>canStore})
   function start() {
     profile = session.profiles[session.p];
     selected = profile.asset;
@@ -2331,11 +1914,6 @@
   function go(route) {
     hide();
     if (!document.getElementById("page-" + route)) return;
-    if (editing) {
-      editing = false;
-      save();
-      layout();
-    }
     navigate(route);
     pane.scrollTop = 0;
   }
@@ -2387,7 +1965,7 @@
           big = false;
         } else {
           editing = false;
-          save();
+          canStore=true;save();
           toast(canStore ? "התצוגה נשמרה בדפדפן" : "השינויים נשמרו עד סגירת הדף");
         }
         hide();
@@ -2411,7 +1989,7 @@
       }
       case "next":
       case "prev": {
-        const a = profile.order.filter((k) => !profile.hidden.includes(k)),
+        const a = profile.order.filter((k) => !retired(k) && !profile.hidden.includes(k)),
           d = a.indexOf(arg) + (action === "prev" ? -1 : 1);
         moveBox(arg, a[d]);
         boxes[arg].scrollIntoView({ block: "nearest" });
@@ -2605,6 +2183,7 @@
         go("brief");
         return;
       case "classic":
+        if(!window.waveGuard())return;
         hide();
         toggleView(true);
         return;
@@ -2631,49 +2210,17 @@
             opt("go:macro", "לסקירת המאקרו"),
         );
         return;
-      case "event": {
-        const e = values.today[j];
-        if (!e) return;
-        const related = profile.follow.filter((i) => [0, 1, 2, 3, 5, 15, 17].includes(i));
-        popup(
-          e.title,
-          info(eventTime(e) + " · " + esc(e.country)) +
-            [
-              ["בפועל", e.actual],
-              ["צפי", e.forecast],
-              ["קודם", e.previous],
-            ]
-              .filter((x) => x[1] != null && x[1] !== "")
-              .map(([label, v]) => info(label + "　" + esc(v)))
-              .join("") +
-            (related.length
-              ? info("להשוואה סביב הפרסום, אלה נכסי המאקרו והמדדים ברשימת המעקב שלך") +
-                related.map(stockopt).join("")
-              : "") +
-            opt("go:macro", "לסקירת המאקרו"),
-        );
-        return;
-      }
+      case "event":manager.event(values.today[j]);return;
       case "news":
         popup(
           "בכותרות",
           (values.news?.stories || [])
             .slice(0, 5)
-            .map((s, i) => opt("headline:" + i, esc(s.title)))
+            .map((s, i) => opt("headline:" + i, esc(manager.copy(s)[0])))
             .join("") + opt("brief", "לבריף המלא"),
         );
         return;
-      case "headline": {
-        const s = values.news.stories[j];
-        popup(
-          s.title,
-          info(esc(s.desc)) +
-            explain([s.title, s.desc].join(" ")) +
-            button("read:" + j, "לכתבה המלאה", "blue") +
-            button("news", "כותרות נוספות", "ghost"),
-        );
-        return;
-      }
+      case "headline":manager.openStory(values.news.stories[j]);return;
       case "read":
         hide();
         openArticleReader(j);
@@ -2696,7 +2243,7 @@
         );
         return;
       case "movers":
-        go(profile.opt.movers ? "crypto" : "mover");
+        manager.moves(profile.opt.movers,true);
         return;
       case "move": {
         const a = assets[j],
@@ -2727,32 +2274,6 @@
       case "season":
         go("seasonality");
         return;
-      case "scenario":
-        popup(
-          "בחירת תנאי הבדיקה",
-          histSets.map((s, i) => opt("test:" + i, s, i === scenario ? "✓" : "")).join(""),
-        );
-        return;
-      case "test":
-        scenario = j;
-        hide();
-        history();
-        return;
-      case "history": {
-        const s = stats();
-        popup(
-          histSets[scenario],
-          info(
-            s.n
-              ? "לאחר " + s.days + " ימי מסחר נרשמה עלייה ב " + s.wins + " מתוך " + s.n + " מקרים."
-              : "אין מספיק תצפיות בטווח הנבחר.",
-          ) +
-            opt("scenario", "שינוי תנאי הבדיקה") +
-            opt("go:sources", "אופן החישוב") +
-            opt("go:backtest", "לכלי הבקטסט"),
-        );
-        return;
-      }
       case "weekly":
         range = 1;
         repaint();
@@ -2899,7 +2420,7 @@
         const fit = document.createElement("button");
         fit.className = "waveFit";
         fit.type = "button";
-        fit.textContent = "התאמת רוחב";
+        fit.textContent = getLang()==="en"?"Fit width":"התאמת רוחב";
         fit.onclick = () => window.dispatchEvent(new Event("wave-fit"));
         document.getElementById("terminalMenuButton")?.setAttribute("aria-label", "תפריט הטרמינל");
         tools.insertBefore(fit, tools.querySelector(".top-nav-right"));
@@ -2925,16 +2446,7 @@
         for (const name of ["calendar", "news", "sectors"]) if (!values[name]) failures.add(name);
         schedule();
       }, 18000);
-      sources(
-        "history",
-        "מה קרה בעבר",
-        "חלונות ללא חפיפה בשנה האחרונה לפי סדרות המחירים המתואמות. תחילת כל חלון היא הסגירה שבה התקיים התנאי. רק חלונות שהושלמו נכללים. שיעור העליות כולל תשואות חיוביות בלבד במונה. טווח וילסון ברמת סמך של 95% הוא אומדן בהנחת עצמאות. ימי מסחר הם ימי תצפית בנכס. המדגם מוגבל ואין ניכוי עמלות.",
-      );
-      sources(
-        "overview",
-        "תמונת השוק",
-        "רוחב השוק מציג את התפלגות השינוי בקרנות הסקטורים הזמינות. תנועות חריגות מדורגות לפי גודל השינוי המוחלט לפי העדכון האחרון בקבוצת מעקב נבחרת. ההשוואה לביקור האחרון מבוססת על מחירי סגירה שנשמרו בדפדפן זה. קווי המגמה ברשימה מציגים עד 22 ימי מסחר.",
-      );
+      sources("overview","Wave",getLang()==="he"?"מניות לפי קרנות הסקטורים, שינוי מסגירה קודמת. מטבעות מול USDT משעה 00:00 UTC. עונתיות לפי סגירות מתואמות של חודשים שהושלמו.":"Sector ETF constituents versus previous close. Crypto versus USDT from midnight UTC. Completed monthly adjusted returns.");
     } catch (error) {
       hide();
       page.classList.remove("hasOverview");

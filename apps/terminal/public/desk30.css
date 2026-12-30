@@ -1,0 +1,37 @@
+.world30{display:flex;gap:12px;background:var(--c-panel,#101d2d);color:var(--c-ink,#fff);padding:5px 10px;z-index:1;flex:none;font:11px/1.7 Arial;white-space:nowrap;font-variant-numeric:tabular-nums;align-items:center}
+.world30 b{color:var(--c-hi,#62ead7)}
+@media(max-width:800px){.ticker-bar:has(.world30){flex-wrap:wrap!important;height:60px!important;min-height:60px!important}.world30{width:100%;justify-content:space-around;gap:3px;font-size:10px;padding:3px}.ticker-bar #tickerItems{width:100%;flex-basis:100%}}
+#page-deskdetail article{width:min(100%,780px);margin:auto;padding:22px 12px;color:var(--c-ink);font:16px/1.6 Heebo,Arial}
+#page-deskdetail h1{font-size:clamp(23px,3vw,38px);line-height:1.2}
+#page-deskdetail h2{margin-top:22px;font-size:18px}
+#page-deskdetail a,#deskBack,#year30{display:inline-block;border:1px solid var(--c-line,#6884a3);border-radius:12px;background:transparent;color:inherit;padding:9px 14px;margin:10px 0;cursor:pointer}
+#page-deskdetail .hero30,.wstage #leadStory .hero30{position:relative;display:flex;flex-direction:column;isolation:isolate;justify-content:end;padding:22px;text-align:start;min-height:174px;border-radius:18px;overflow:hidden;color:white;background:linear-gradient(120deg,#184a66,#0d1e36);width:100%}
+.hero30 img,.hero30:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero30:after{content:"";background:linear-gradient(transparent,#051025ef);z-index:-1}
+.hero30 strong{font-size:20px;line-height:1.25}
+#page-deskdetail article .hero30{min-height:290px}
+.drow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;border-bottom:1px solid #899aba2a;padding:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.drow span,.hint{font-size:12px;line-height:1.6;display:block;font-weight:500;overflow-wrap:anywhere}
+.drow b,.drow span{direction:ltr}
+.drow .wdown{color:var(--rs,#fa7388)}.drow .wup{color:var(--em,#15b98a)}
+.filing30{color:inherit;text-decoration:none;display:block}.filing30:hover,#wi-legend span[role=button]{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.rail30{height:5px;background:var(--rs);border-radius:6px;overflow:hidden;direction:ltr}.rail30 i{display:block;height:100%;background:var(--em)}
+#eventsToday,#smart{max-height:275px;overflow:auto}
+#wave-desk #wi-spark{width:auto;min-width:120px;height:auto}
+#season{container-type:inline-size}
+.bars30{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));direction:ltr;gap:4px;text-align:center;font-size:12px;margin-block:16px}
+.bars30>div>div{position:relative;height:110px;margin:6px 0;background:linear-gradient(transparent 49%,#8796aa66 50%,transparent 51%)}
+.bars30 i{position:absolute;width:60%;left:20%;background:var(--em);border-radius:4px}
+@container(max-width:640px){.bars30{grid-template-columns:repeat(6,minmax(0,1fr));font-size:11px;row-gap:12px}.bars30>div>div{height:70px}}
+.bars30.macro30{display:flex;overflow:auto}.macro30>div{min-width:63px;flex:1}.macro30 b{position:absolute;border-radius:50%;background:currentColor;width:9px;height:9px;left:50%;transform:translate(-50%,50%)}.macro30 b.est30{border:2px solid #edac47;background:transparent;width:14px;height:14px}
+#wave-desk #studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:670px;gap:10px;margin:auto}
+#wave-desk #studies .paper{min-height:0;height:auto;padding:0 0 8px}
+#wave-desk #studies .paper img{height:clamp(62px,13vw,108px);object-fit:contain;background:#0c1926;width:100%}
+#wave-desk #studies .paper strong{font-size:14px;white-space:normal}#studies .sectorLink{grid-column:1/-1}
+#wave-desk .wstage .v3Hero .wgreet{padding-inline:0}
+#wave-desk .wstage[dir=ltr]{direction:ltr;text-align:left}
+#wave-desk .wstage[dir=ltr] :is(.wgreet,.marketLead,.wintro,.v3Editorial,.wtitle){direction:ltr;text-align:left}
+#wave-desk #eventsToday{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(365px,100%),1fr));gap:0 24px}
+#wi-legend [role=button]{padding-block:7px}
+.bars30.macro30>div{min-width:38px;font-size:10px;letter-spacing:-.4px}
+@media(max-width:440px){.bars30.macro30{gap:1px}.bars30.macro30>div{min-width:36px;font-size:9px}}

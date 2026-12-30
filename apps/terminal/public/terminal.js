@@ -2,7 +2,7 @@
 (function(){
   var h = new Date().getHours();
   var greeting = h < 12 ? t('home.greetingMorning','Good morning') : h < 17 ? t('home.greetingAfternoon','Good afternoon') : t('home.greetingEvening','Good evening');
-  document.getElementById('greeting').innerHTML = greeting + ', <span>Daniel</span> ' + (h < 17 ? '☀️' : '🌙');
+  document.getElementById('greeting').innerHTML = greeting + ' ' + (h < 17 ? '☀️' : '🌙');
   var now = new Date();
   var lang = getLang();
   var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -32,7 +32,24 @@ window.addEventListener('wc-tz', updateClock);
 // ── NAVIGATION ────────────────────────────────────────────
 var currentPage = 'welcome';
 
+let restoring=false;
+function routeEntry(page){
+  const url=page==='welcome'?location.pathname+location.search:'#page='+encodeURIComponent(page);
+  if(!restoring && history.state?.wave!==page)history.pushState({wave:page},'',url);
+}
+const initialSlug=new URLSearchParams(location.hash.slice(1)).get('page')||(location.hash==='#valuation'?'valuation':'welcome');
+history.replaceState({...history.state,wave:initialSlug},'',location.href);
+window.addEventListener('popstate',e=>{
+ const dest=e.state?.wave||new URLSearchParams(location.hash.slice(1)).get('page')||'welcome';
+ restoring=true;
+ try{navigate(dest)}finally{restoring=false}
+});
 function navigate(page){
+ if(!document.getElementById('page-'+page)&&!['valuation','fundchart'].includes(page))return;
+ if(page!==currentPage && window.waveGuard && !window.waveGuard()){
+   if(restoring)history.pushState({wave:currentPage},'','#page='+currentPage);
+   return;
+ }
   if(page==='valuation' && window.WaveResearch){navigate('research');WaveResearch.select('valuation');return;}
   if(page==='fundchart' && window.WaveResearch){navigate('research');WaveResearch.select('compare');return;}
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
@@ -137,12 +154,7 @@ function navigate(page){
   if(window.WaveBrief){ if(page === 'brief') WaveBrief.open(); else WaveBrief.close(); }
 
   currentPage = page;
-  // Keep the valuation deep link truthful without adding a new history/router model.
-  // Other Terminal pages retain their existing in-app navigation behavior.
-  if(page==='valuation'&&location.hash!=='#valuation')history.replaceState(null,'','#valuation');
-  else if(page==='btc-bb-research'&&location.hash!=='#page=btc-bb-research')history.replaceState(null,'','#page=btc-bb-research');
-  else if(page!=='valuation'&&page!=='btc-bb-research'&&(location.hash==='#valuation'||location.hash==='#page=btc-bb-research'))history.replaceState(null,'',location.pathname+location.search);
-
+  routeEntry(page);
   // On phones the menu is an overlay drawer; close it after choosing a page.
   if(window.matchMedia && window.matchMedia('(max-width:800px)').matches){
     setNavVisible(false);
