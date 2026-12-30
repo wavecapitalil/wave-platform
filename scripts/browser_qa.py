@@ -94,23 +94,20 @@ async def run_viewport(browser, name, width, height):
         "btc":await page.locator("#s-btc").inner_text(),
     }
 
-    # The Hebrew overview uses a scoped component. Validate actual visible cards,
-    # including the far right edge, instead of the classic news sidebar behind it.
-    if await page.locator('html').get_attribute('lang') == 'he':
-        overview = page.locator('#waveOverview')
-        await overview.wait_for(state='visible', timeout=15000)
-        cards = overview.locator('#board > .module:visible')
-        assert await cards.count() == 15
-        bounds = await cards.evaluate_all('els => els.map(el => { const r=el.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom] })')
-        assert all(-1 <= left < right <= width+1 for left,right,_,_ in bounds), bounds
-        if width <= 480:
-            assert all(b[2]>=a[3]-1 for a,b in zip(bounds,bounds[1:])), bounds
-    elif width <= 480:
-        news = await page.locator('.home-news-side').bounding_box()
-        sidebar = await page.locator('.hero-sidebar').bounding_box()
-        assert news and sidebar and sidebar['y'] >= news['y'] + news['height'] - 2
-        cols = await page.locator('.home-content-row').evaluate('(el)=>getComputedStyle(el).gridTemplateColumns')
-        assert ' ' not in cols.strip(), cols
+    # Both locales now use the same overview. The gauge and clocks live outside
+    # the board. The chart is opened from a quote and history was retired.
+    overview = page.locator('#waveOverview')
+    await overview.wait_for(state='visible', timeout=15000)
+    cards = overview.locator('#board > .module:visible')
+    ids = await cards.evaluate_all("els=>els.map(e=>e.dataset.box)")
+    assert sorted(ids)==sorted("watch story cal change map radar movers smart flows season research".split()), ids
+    assert await overview.locator('.v3Risk #gauge').is_visible()
+    assert await page.locator('.world30').is_visible()
+    assert not await overview.locator('#box-history').is_visible()
+    bounds = await cards.evaluate_all('els => els.map(el => { const r=el.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom] })')
+    assert all(-1 <= left < right <= width+1 for left,right,_,_ in bounds), bounds
+    if width <= 480:
+        assert all(b[2]>=a[3]-1 for a,b in zip(bounds,bounds[1:])), bounds
     if width <= 480:
         await page.evaluate("navigate('welcome')")
         # Mobile drawer is closed by default and must not cover the content.
