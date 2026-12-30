@@ -9,7 +9,11 @@ function apply(t,g,save=true){
  if(mode!=='midnight')last=mode;
  html.dataset.wc=mode;html.dataset.glass=glass?'on':'off';
  if(save)try{for(const [k,v] of Object.entries({theme:mode,glass:+g,light:last}))localStorage.setItem(pref+k,v)}catch{}
- bar?.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.t?mode===el.dataset.t:glass));
+ bar?.querySelectorAll('button[data-t],.wcGlass').forEach(el=>el.setAttribute('aria-pressed',el.dataset.t?mode===el.dataset.t:glass));
+ if(bar){
+  bar.querySelector('.wcName').textContent=mode[0].toUpperCase()+mode.slice(1);
+  bar.querySelector('.wcTone').dataset.t=mode;
+ }
  window.dispatchEvent(new CustomEvent('wave-appearance',{detail:mode}));
 }
 window.wcToggle=()=>apply(mode==='midnight'?last:'midnight',glass);
@@ -19,9 +23,42 @@ function init(){
  if(!embed){
   bar=document.createElement('div');bar.id='wcSurface';bar.dir='ltr';
   bar.innerHTML='<div role="group" aria-label="Theme">'+themes.map(t=>'<button type="button" data-t="'+t+'"><i></i>'+t[0].toUpperCase()+t.slice(1)+'</button>').join('')+'</div><button type="button" class="wcGlass"><b></b>Glass</button>';
-  bar.onclick=e=>{const el=e.target.closest('button');if(el)el.dataset.t?apply(el.dataset.t,glass):apply(mode,!glass)};
+  const options=document.createElement('section');
+  options.id='wcChoices';options.hidden=true;
+  options.append(...bar.childNodes);
+  const trigger=document.createElement('button');
+  trigger.type='button';trigger.id='wcTrigger';trigger.setAttribute('aria-controls',options.id);
+  trigger.innerHTML='<span class="wcLabel"></span><i class="wcTone"></i><span class="wcName" dir="ltr"></span><span class="wcArrow" aria-hidden="true"></span>';
+  bar.append(trigger,options);
+  function label(){
+   const en=html.lang==='en';
+   trigger.dir=en?'ltr':'rtl';
+   trigger.querySelector('.wcLabel').textContent=en?'Theme':'ערכת צבעים';
+   options.firstElementChild.setAttribute('aria-label',en?'Theme':'ערכת צבעים');
+  }
+  label();new MutationObserver(label).observe(html,{attributes:true,attributeFilter:['lang']});
+  function expand(open){
+   options.hidden=!open;
+   trigger.setAttribute('aria-expanded',String(open));
+  }
+  expand(false);
+  bar.collapse=()=>expand(false);
+  trigger.onclick=()=>expand(options.hidden);
+  options.onclick=e=>{
+   const el=e.target.closest('button');if(!el)return;
+   if(!el.dataset.t){apply(mode,!glass);return}
+   apply(el.dataset.t,glass);expand(false);trigger.focus({preventScroll:true});
+  };
+  document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))expand(false)},true);
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!options.hidden){
+    e.preventDefault();e.stopImmediatePropagation();expand(false);trigger.focus({preventScroll:true})
+   }
+  },true);
+  bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))expand(false)});
+  window.addEventListener('pagehide',bar.collapse);
   if(report){document.body.classList.add('wcReport');window.wcRefreshReport=()=>document.body.prepend(bar)}
-  if(local)document.body.prepend(bar);else document.querySelector('.app-body').before(bar);
+  if(local)document.body.prepend(bar);else {window.wavePalette=bar;document.querySelector('#wmDrawer .wmBottom')?.before(bar)}
   apply(mode,glass,false)
  }
  const scope=local?document.body:document.getElementById('mainContent');

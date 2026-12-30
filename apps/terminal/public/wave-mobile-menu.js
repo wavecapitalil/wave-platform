@@ -64,6 +64,7 @@
     input=node(search,'','', 'input'); input.type='search';input.placeholder=tr('חיפוש בטרמינל','Search Terminal');input.setAttribute('aria-label',input.placeholder);
     input.oninput=()=>{mode='';render()};
     list=node(body,'wmList');
+    if(window.wavePalette)body.append(window.wavePalette);
     const footer=node(body,'wmBottom');
     const account=node(footer,'wmAccount','','a');account.href='local-profile.html';account.setAttribute('aria-label',tr('התיקים שלי','My portfolios'));account.innerHTML=svg('person');
     const title=node(account,'',tr('התיקים שלי','My portfolios'),'span');node(title,'',tr('פרופיל מקומי','Local profile'),'small');
@@ -87,6 +88,7 @@
     });mark();
   }
   function small(on){
+    if(on)window.wavePalette?.collapse();
     compact=on;root.classList.toggle('wmSmall',on);mode='';input.value='';render();
     if(on&&!desktop)root.querySelector('.wmBrand').focus({preventScroll:true});
   }
@@ -186,7 +188,7 @@
       panel.style.removeProperty('--wm-keyboard');
       if(!desktop){panel.classList.remove('wmReady');root.remove();ready=false;return}
     }
-    if(panel.classList.contains('collapsed')){opened=false;panel.style.removeProperty('--wm-keyboard');return}
+    if(panel.classList.contains('collapsed')){window.wavePalette?.collapse();opened=false;panel.style.removeProperty('--wm-keyboard');return}
     if(opened)return;
     if(!ready||he!==(document.documentElement.lang!=='en'))build();
     if(!ready)return;

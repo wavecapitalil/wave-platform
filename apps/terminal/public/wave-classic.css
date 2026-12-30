@@ -70,3 +70,20 @@ html[data-wc=midnight] #wmDrawer .wmBrand svg{stroke:currentColor}
 html[data-wc=midnight] #wmDrawer .wmRail :is(.wmFold,[aria-pressed=true]){background:#0b2233;color:var(--c-hi);box-shadow:inset 0 0 0 1px #54edd24d}
 html[data-wc=midnight] #navPanel.wmReady #wmDrawer .wmRail button:hover{background:#245260;color:var(--c-ink)}
 html[data-wc=midnight] #wmDrawer :focus-visible{outline-color:var(--c-hi)}
+
+/* Appearance disclosure, closed on each new menu visit. */
+#wcSurface{flex-direction:column;height:auto;gap:6px;padding:6px}
+#wcSurface #wcChoices[hidden],#wmDrawer.wmSmall #wcSurface{display:none!important}
+#wcSurface #wcChoices{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:100%}
+#wcSurface #wcTrigger{width:100%;max-width:290px;height:42px;border-radius:12px;border:1px solid var(--c-line);color:var(--c-ink);background:var(--c-pane);padding:0 12px;font-size:13px;gap:8px;justify-content:flex-start}
+#wcSurface .wcLabel{margin-inline-end:auto;font-weight:600}
+#wcSurface .wcName{font-size:12px}
+#wcSurface .wcArrow{width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 3px 4px}
+#wcSurface [aria-expanded=true] .wcArrow{transform:rotate(225deg);margin:4px 3px 0}
+#wmDrawer #wcSurface{padding:6px;background:transparent}
+#wmDrawer #wcSurface #wcChoices{width:100%;flex-direction:column}
+#wmDrawer #wcSurface #wcChoices div{width:100%;border-radius:13px;flex-direction:column;padding:3px}
+#wmDrawer #wcSurface #wcChoices button{width:100%;border-radius:10px;min-height:38px;font:500 13px Arial;justify-content:flex-start;padding:0 12px}
+#wmDrawer #wcChoices button[data-t][aria-pressed=true]:after{content:"✓";margin-left:auto;color:var(--c-hi)}
+#wmDrawer #wcSurface .wcGlass{flex-direction:row-reverse;justify-content:space-between!important}
+@media(max-height:580px){#wmDrawer #wcSurface #wcChoices{max-height:110px;overflow:auto;flex-wrap:nowrap}#wmDrawer #wcSurface #wcChoices>*{flex-shrink:0}}
