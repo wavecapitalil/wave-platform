@@ -63,7 +63,7 @@
               <section class="v3Hero"><div class="wintro">
                 <svg class="wfil" preserveAspectRatio="none" viewBox="0 0 680 100" aria-hidden="true"></svg>
                 <div class="wgreet"><h2>תמונת השוק</h2><button data-go="tz" class="wtime"><span id="wdate"></span><em></em><span id="wclock"></span><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
-  <h3 class="marketLead" hidden></h3><div class="wactions"><a class="localEnter" href="local-profile.html">התיקים שלי</a><button class="ghost smalltool" data-go="search" aria-label="חיפוש בשווקים"></button><button class="ghost" data-go="profile" aria-label="בחירת תצוגה"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span id="profileName">תצוגה</span><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <h3 class="marketLead" hidden></h3><div class="wactions"><a class="localEnter" href="local-profile.html">התיקים שלי</a><button class="ghost wtheme" data-go="theme" aria-label="מצב תאורה"></button><button class="ghost smalltool" data-go="search" aria-label="חיפוש בשווקים"></button><button class="ghost" data-go="profile" aria-label="בחירת תצוגה"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span id="profileName">תצוגה</span><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
 <button class="ghost" id="edit" data-go="edit" aria-label="התאמה אישית"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg><span>התאמה אישית</span></button>
 <button class="wbrief" data-go="brief"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>לבריף המלא</button></div></div>
 <div class="v3Risk" hidden><span>מד הסיכון של Wave</span></div></section>
@@ -542,6 +542,7 @@
     one(".wfull").setAttribute("aria-label", big ? "הקטנת גרף" : "הרחבת גרף");
     boxes.chart.classList.toggle("maxchart", big);
     one(".smalltool").innerHTML = I("search");
+    one(".wtheme").innerHTML = I(light ? "moon" : "sun");
     one("#board").classList.toggle("single", cols === 1);
   }
   let lastWidth = -1;

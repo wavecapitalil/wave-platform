@@ -3865,3 +3865,6 @@
 #wave-desk .wstage #localCard{background:var(--c-solid)}
 #wave-desk .wstage .wplot{background:var(--c-solid)}
 @media(prefers-reduced-motion:no-preference){#wave-desk .wstage button{transition:transform .16s ease,background-color .18s}#wave-desk .wstage button:active{transform:scale(.98)}}
+
+/* Appearance is available in the menu. */
+#wave-desk .v3Hero .wactions .wtheme{display:none!important}
