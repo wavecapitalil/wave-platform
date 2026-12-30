@@ -4,7 +4,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 api='https://nqmtayofbhletydmiujz.supabase.co/functions/v1/wave-data/api/'
 def get(path,xml=False):
- r=subprocess.check_output(['curl','-fsSL','--retry','1','--max-time','22','-A','Wave Capital Terminal',path if path.startswith('https://') else api+path])
+ r=subprocess.check_output(['curl','-fsSL','--retry','1','--max-time','22','-A','Wave Capital Terminal (https://github.com/wavecapitalil/wave-platform)',path if path.startswith('https://') else api+path])
  return ET.fromstring(r) if xml else json.loads(r)
 def batch(fn,args,n=4):
  def safe(x):
@@ -71,8 +71,8 @@ def buys(s):
 def periods(syms):
  from urllib.parse import quote
  arg='?symbols='+quote(json.dumps(syms,separators=(',',':')))
- d=get('https://api.binance.com/api/v3/ticker/tradingDay'+arg)
- w=get('https://api.binance.com/api/v3/ticker'+arg+'&windowSize=7d')
+ d=get('https://data-api.binance.vision/api/v3/ticker/tradingDay'+arg)
+ w=get('https://data-api.binance.vision/api/v3/ticker'+arg+'&windowSize=7d')
  weekly={x['symbol']:float(x['priceChangePercent']) for x in w if float(x['openPrice'])>0 and x['closeTime']-x['openTime']>=604740000}
  return [dict(t=a['symbol'][:-4],p=float(a['lastPrice']),r=float(a['priceChangePercent']),ts=int(time.time()),w=weekly.get(a['symbol'])) for a in d if float(a['volume'])>0 and float(a['openPrice'])>0 and day(a['openTime']/1000,'UTC')==day(time.time(),'UTC')]
 def calendar(key):
@@ -88,7 +88,7 @@ def equities():
  if len(prices)<450:raise ValueError('Incomplete common session')
  return dict(funds={f['fund']:[f['as_of'],f['members']] for f in funds},prices=prices,expected=len(syms))
 def crypto():
- spot=get('https://api.binance.com/api/v3/ticker/24hr')
+ spot=get('https://data-api.binance.vision/api/v3/ticker/24hr')
  syms=[x['symbol'] for x in spot if re.fullmatch('[A-Z0-9]+USDT',x['symbol']) and float(x['volume'])>0 and abs(time.time()-x['closeTime']/1000)<1200]
  prices=sum(batch(periods,[syms[j:j+60] for j in range(0,len(syms),60)]),[])
  if len(syms)<100 or len(prices)<len(syms)*.95:raise ValueError('Incomplete UTC crypto day')
