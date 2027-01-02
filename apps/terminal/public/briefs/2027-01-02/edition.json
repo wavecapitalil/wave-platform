@@ -1,0 +1,1219 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-02",
+  "title": "חדשות הבוקר",
+  "language": "he",
+  "editionStatus": "published",
+  "sections": [
+    {
+      "id": "front",
+      "kicker": "תמונת הבוקר",
+      "title": "NIO קבעה שיא שנתי, אבל המותגים מספרים סיפור שונה",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "וול סטריט הייתה סגורה ב 1 בינואר לרגל ראש השנה האזרחית. השינוי בקריפטו מתייחס ליום שישי מחצות עד חצות לפי שעון ישראל. נתוני הסגירה של תל אביב ל 1 בינואר וההשוואה בין חוזי הסחורות לא אומתו במלואם ולכן אינם מוצגים."
+        },
+        {
+          "kind": "text",
+          "text": "הנתונים האמריקאיים בסעיף המניות מתייחסים לסגירת 31 בדצמבר, יום המסחר האחרון שהושלם."
+        }
+      ],
+      "lead": "בוקר טוב. NIO, יצרנית הרכב החשמלי הסינית, סיימה את 2026 עם שיא של 404,451 מסירות, אבל בתוך הקבוצה הצמיחה אינה אחידה. מסירות המותג הקטן firefly בדצמבר עברו את אלה של ONVO. בזמן שוול סטריט הייתה סגורה, פרסומי המסירות מספקים מבחן עסקי חדש: האם היקף המכירות יתורגם גם לרווח ולמזומן.",
+      "table": {
+        "headers": [
+          "נכס",
+          "שינוי ביום 1.1",
+          "מחיר או מצב"
+        ],
+        "rows": [
+          [
+            "S&P 500",
+            "סגור",
+            "חג בארה״ב"
+          ],
+          [
+            "Nasdaq 100",
+            "סגור",
+            "חג בארה״ב"
+          ],
+          [
+            "RSP",
+            "סגור",
+            "חג בארה״ב"
+          ],
+          [
+            "VIX",
+            "סגור",
+            "חג בארה״ב"
+          ],
+          [
+            "תשואת אג״ח ארה״ב לעשר שנים",
+            "סגור",
+            "חג בארה״ב"
+          ],
+          [
+            "BTC",
+            "-3.16%",
+            "47,793.80 דולר"
+          ],
+          [
+            "ETH",
+            "-1.48%",
+            "1,570.38 דולר"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "calendar",
+      "kicker": "יומן מאקרו",
+      "title": "שבת שקטה ביומן, שבוע העבודה עוד לפנינו",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "ביום שלישי, 5 בינואר, בשעה 17:00 בישראל יפורסם סקר המשרות הפנויות JOLTS לנובמבר. ביום שישי, 8 בינואר, בשעה 15:30 יפורסם דוח התעסוקה האמריקאי לדצמבר. אלו מועדי BLS הרשמיים; תחזית קונצנזוס מאומתת אינה זמינה."
+        },
+        {
+          "kind": "text",
+          "text": "כדאי להבחין בין ירידה במשרות פנויות לבין עלייה בפיטורים. הראשונה יכולה להצביע על ביקוש מתון יותר לעובדים בלי פגיעה מיידית בהכנסות משקי הבית; השנייה תציב מבחן חריף יותר לצריכה ולאיכות האשראי."
+        }
+      ]
+    },
+    {
+      "id": "equity",
+      "kicker": "מניות",
+      "title": "עשרה ענפים ירדו בסגירת השנה",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "תמונת 31 בדצמבר היא הקשר למסחר האחרון, ולא שינוי של 1 בינואר. הקרנות מייצגות ענפים רחבים ולעיתים חולקות חברות עם קרנות הנושא. שינוי במחיר לבדו אינו מלמד אם כסף חדש נכנס לענף."
+        },
+        {
+          "kind": "text",
+          "text": "מחירי הסגירה של Yahoo הושוו לערכי אותה סגירה שנבדקו ב 1 בינואר. בדיקה חדשה מול מקור עצמאי לכל הקרנות לא הושלמה במהדורה זו."
+        }
+      ],
+      "table": {
+        "headers": [
+          "מדד או קרן",
+          "סגירה 31.12",
+          "שינוי מול 30.12"
+        ],
+        "rows": [
+          [
+            "S&P 500",
+            "7,265.61 נקודות",
+            "-0.90%"
+          ],
+          [
+            "Nasdaq 100",
+            "27,264.36 נקודות",
+            "-1.06%"
+          ],
+          [
+            "RSP",
+            "213.32 דולר",
+            "-0.96%"
+          ]
+        ]
+      },
+      "charts": [
+        {
+          "type": "bars",
+          "title": "תשואה יומית של 11 סקטורים",
+          "period": "30 עד 31 בדצמבר 2026",
+          "unit": "%",
+          "rows": [
+            {
+              "label": "XLE",
+              "value": 0.11170178963906263,
+              "display": "+0.11%"
+            },
+            {
+              "label": "XLP",
+              "value": -0.24971762146823728,
+              "display": "-0.25%"
+            },
+            {
+              "label": "XLB",
+              "value": -0.42744330267522335,
+              "display": "-0.43%"
+            },
+            {
+              "label": "XLC",
+              "value": -0.5065518175150108,
+              "display": "-0.51%"
+            },
+            {
+              "label": "XLV",
+              "value": -0.575535862588139,
+              "display": "-0.58%"
+            },
+            {
+              "label": "XLY",
+              "value": -0.722296458121019,
+              "display": "-0.72%"
+            },
+            {
+              "label": "XLU",
+              "value": -0.8837234142214712,
+              "display": "-0.88%"
+            },
+            {
+              "label": "XLF",
+              "value": -0.9561587161806107,
+              "display": "-0.96%"
+            },
+            {
+              "label": "XLRE",
+              "value": -1.3321294657753002,
+              "display": "-1.33%"
+            },
+            {
+              "label": "XLK",
+              "value": -1.3676214867388459,
+              "display": "-1.37%"
+            },
+            {
+              "label": "XLI",
+              "value": -1.4890702299651948,
+              "display": "-1.49%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "industries",
+      "kicker": "מניות",
+      "title": "שבוע אחד, פערים בין תעשיות",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "ההשוואה מודדת שינוי במחיר בין סגירת 23 בדצמבר לסגירת 31 בדצמבר, חמישה ימי מסחר שהושלמו ובהם המסחר המקוצר ב 24 בדצמבר. חג המולד אינו תצפית אפס. המדגם כולל קרנות לא ממונפות; XLU ו XLRE מופיעות גם בסקטורים."
+        },
+        {
+          "kind": "text",
+          "text": "תשואות מחיר ללא דיבידנדים, לפי אותם שערי סגירה שנבדקו במהדורה הקודמת. לא הושלמה בדיקת מקור עצמאית חדשה לכל הקרנות."
+        }
+      ],
+      "charts": [
+        {
+          "type": "bars",
+          "title": "תשואת קרנות התעשייה",
+          "period": "23 עד 31 בדצמבר 2026",
+          "unit": "%",
+          "rows": [
+            {
+              "label": "CIBR",
+              "value": 3.857539627705431,
+              "display": "+3.86%"
+            },
+            {
+              "label": "XOP",
+              "value": 1.448750185849601,
+              "display": "+1.45%"
+            },
+            {
+              "label": "IGV",
+              "value": 1.1005979624405082,
+              "display": "+1.10%"
+            },
+            {
+              "label": "OIH",
+              "value": -0.32964339413288357,
+              "display": "-0.33%"
+            },
+            {
+              "label": "IHI",
+              "value": -0.5254847368343363,
+              "display": "-0.53%"
+            },
+            {
+              "label": "PPH",
+              "value": -0.9672214885749764,
+              "display": "-0.97%"
+            },
+            {
+              "label": "IYT",
+              "value": -1.3604642160744973,
+              "display": "-1.36%"
+            },
+            {
+              "label": "KBE",
+              "value": -1.6836181633911984,
+              "display": "-1.68%"
+            },
+            {
+              "label": "XLU",
+              "value": -1.6839667080314258,
+              "display": "-1.68%"
+            },
+            {
+              "label": "KRE",
+              "value": -1.8849331959016835,
+              "display": "-1.88%"
+            },
+            {
+              "label": "XLRE",
+              "value": -2.105731719447468,
+              "display": "-2.11%"
+            },
+            {
+              "label": "ITA",
+              "value": -2.4963448603955496,
+              "display": "-2.50%"
+            },
+            {
+              "label": "XRT",
+              "value": -2.522989150374899,
+              "display": "-2.52%"
+            },
+            {
+              "label": "XBI",
+              "value": -3.2646079309775256,
+              "display": "-3.26%"
+            },
+            {
+              "label": "XHB",
+              "value": -3.623802463572001,
+              "display": "-3.62%"
+            },
+            {
+              "label": "SMH",
+              "value": -4.569603362014507,
+              "display": "-4.57%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nio",
+      "kicker": "חברות",
+      "title": "NIO: המכונית הקטנה תופסת מקום גדול בתמהיל",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "לפי הודעת החברה מ 1 בינואר, ברבעון הרביעי נמסרו 104,150 כלי רכב. firefly כבר תורמת חלק ניכר ממסירות דצמבר. שיא במספר כלי הרכב אינו מלמד לבדו מה קרה להכנסה הממוצעת מכל מכונית."
+        },
+        {
+          "kind": "text",
+          "text": "התרחבות לשוק זול יותר עשויה להגדיל את בסיס הלקוחות ולנצל את תשתיות החברה, אך גם לשנות את תמהיל ההכנסות ואת העלות למכונית. ההודעה אינה מספקת נתוני רווחיות או תזרים לפי מותג. בדוחות יהיה חשוב לבדוק אם השיפור בכמות מלווה בשולי רווח יציבים."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "מסירות 2026",
+          "value": "404,451"
+        },
+        {
+          "label": "מסירות רבעון רביעי",
+          "value": "104,150"
+        },
+        {
+          "label": "מסירות דצמבר",
+          "value": "35,581"
+        }
+      ],
+      "charts": [
+        {
+          "type": "bars",
+          "title": "מסירות דצמבר לפי מותג",
+          "period": "דצמבר 2026",
+          "unit": "כלי רכב",
+          "rows": [
+            {
+              "label": "NIO",
+              "value": 17280,
+              "display": "17,280",
+              "color": "#55BFD9"
+            },
+            {
+              "label": "ONVO",
+              "value": 7401,
+              "display": "7,401",
+              "color": "#F2BD67"
+            },
+            {
+              "label": "firefly",
+              "value": 10900,
+              "display": "10,900",
+              "color": "#7DC8A3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xpeng",
+      "kicker": "חברות",
+      "title": "XPeng מרחיבה מכירות בחו״ל ושירותי תוכנה",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "XPeng מסרה בדצמבר 60,252 כלי רכב. הודעת 31 בדצמבר מציינת גם יותר מ 100 אלף מסירות מחוץ לסין במהלך השנה. ההודעה אינה מפרטת כמה רווח נשאר מכל מכונית שנמכרת בחו״ל."
+        },
+        {
+          "kind": "text",
+          "text": "החברה דיווחה על תחילת הפצת XOS 6.4.0 בסין ועל פתיחת שירות Robotaxi לציבור באזורים מוגדרים בגואנגג׳ואו. זמינות אינה הוכחה להיקף שימוש בתשלום או לרווחיות. נתוני שימוש, הכנסה ועלות השירות יידרשו כדי לבחון אם התוכנה הופכת לעסק נוסף."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "מסירות דצמבר",
+          "value": "60,252"
+        },
+        {
+          "label": "מסירות רבעון רביעי",
+          "value": "170,530"
+        },
+        {
+          "label": "מסירות 2026",
+          "value": "454,897"
+        }
+      ],
+      "charts": [
+        {
+          "type": "bars",
+          "title": "מסירות XPeng לפי תקופה (התקופות חופפות)",
+          "period": "דצמבר, רבעון 4 ושנת 2026",
+          "unit": "כלי רכב",
+          "rows": [
+            {
+              "label": "דצמבר",
+              "value": 60252,
+              "display": "60,252",
+              "color": "#55BFD9"
+            },
+            {
+              "label": "רבעון רביעי",
+              "value": 170530,
+              "display": "170,530",
+              "color": "#F2BD67"
+            },
+            {
+              "label": "שנה",
+              "value": 454897,
+              "display": "454,897",
+              "color": "#7DC8A3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crypto",
+      "kicker": "קריפטו",
+      "title": "Relay חזרה ברוב הרשתות; בדיקת הנזק עוד חשובה",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "Relay, שירות להעברת נכסים בין רשתות, הודיעה על חידוש הפעילות ברוב הרשתות לאחר השבתה בעקבות אירוע אבטחה. הודעת החברה על בטיחות כספי המשתמשים היא הצהרת ספק השירות, לא ביקורת עצמאית."
+        },
+        {
+          "kind": "text",
+          "text": "בירידות המחירים ניכרת חולשה גם מחוץ לביטקוין; אין בכך הוכחה שהאירוע ב Relay גרם לה. כדי להעריך את המשמעות העסקית יש לבדוק את השלמת השחזור, פיצוי אם יידרש, וחזרת המשתמשים והעמלות."
+        },
+        {
+          "kind": "text",
+          "text": "החלון כאן הוא 1 בינואר 06:00 עד 2 בינואר 06:00 לפי שעון ישראל, ולא השינוי מחצות שמופיע בראש העמוד. מחירי Kraken בדולר, נר חמש דקות אחרון שהושלם עם עסקאות. במדגם תחומי הפעילות מוצגים רק RWA ו AI שאומתו בשני המקורות. DePIN לא עבר את בדיקת טריות הנתונים; DEX ו Privacy לא קיבלו אימות מלא של רכיביהם."
+        }
+      ],
+      "charts": [
+        {
+          "type": "bars",
+          "title": "שינוי ב 24 השעות עד 06:00 בישראל",
+          "period": "1 עד 2 בינואר 2027",
+          "unit": "%",
+          "rows": [
+            {
+              "label": "BTC",
+              "value": -3.9258602312392754,
+              "display": "-3.93%"
+            },
+            {
+              "label": "ETH",
+              "value": -3.052720233306516,
+              "display": "-3.05%"
+            },
+            {
+              "label": "SOL",
+              "value": -3.2699366032699406,
+              "display": "-3.27%"
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "title": "תשואה של סלי קריפטו במשקל שווה",
+          "period": "1 עד 2 בינואר 06:00 בישראל",
+          "unit": "%",
+          "rows": [
+            {
+              "label": "RWA (ONDO / LINK)",
+              "value": -3.3522702570544185,
+              "display": "-3.35%"
+            },
+            {
+              "label": "AI (TAO / RENDER)",
+              "value": -3.330524963784176,
+              "display": "-3.33%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etf",
+      "kicker": "קריפטו",
+      "title": "קרנות הסל: הדיווח התקדם, הפער לא נעלם",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "הנתונים המלאים ל 28 עד 30 בדצמבר מסתכמים בכניסה נטו של 188.3 מיליון דולר לקרנות ביטקוין וביציאה של 7.8 מיליון דולר מקרנות Ethereum. אלה שלושה ימים מתוך השבוע ולא שבוע מסחר מלא."
+        },
+        {
+          "kind": "text",
+          "text": "בביטקוין חסר דיווח BRRR ל 31 בדצמבר. שורת Ethereum מלאה אצל Farside אך נתון ETHA עדיין דורש התאמה מול נתוני היחידות של המנפיק. הבדלי סליקה או גרסת מקור עשויים להסביר פער, אך לא אומתה הסיבה. יום החג ב 1 בינואר אינו תצפית אפס."
+        }
+      ],
+      "charts": [
+        {
+          "type": "bars",
+          "title": "סכימת ימים מלאים בלבד",
+          "period": "28 עד 30 בדצמבר 2026, שלושה ימי מסחר",
+          "unit": "מיליון דולר",
+          "rows": [
+            {
+              "label": "BTC",
+              "value": 188.3,
+              "display": "+188.3",
+              "color": "#55BFD9"
+            },
+            {
+              "label": "ETH",
+              "value": -7.8,
+              "display": "-7.8",
+              "color": "#F2BD67"
+            }
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "תאריך",
+          "BTC מיליון דולר",
+          "ETH מיליון דולר"
+        ],
+        "rows": [
+          [
+            "28.12",
+            "+147.8",
+            "-9.7"
+          ],
+          [
+            "29.12",
+            "-12.7",
+            "-20.0"
+          ],
+          [
+            "30.12",
+            "+53.2",
+            "+21.9"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sentiment",
+      "kicker": "סנטימנט",
+      "title": "מדדי הפחד נשארו על שעונים שונים",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "מדד VIX נסגר ב 31 בדצמבר ב 17.69, עלייה של 5.17% או 0.87 נקודות לעומת 30 בדצמבר."
+        },
+        {
+          "kind": "text",
+          "text": "מדד CNN: לפי שתי נקודות Timeline מתוארכות, 47 ב 30 בדצמבר לעומת 41 ב 31 בדצמבר, ירידה של 6 נקודות. אין קריאה חדשה ליום החג. מדד CMC לקריפטו הציג ב 2 בינואר 12, פחד קיצוני, לעומת 13 בתצפית הקודמת של הספק. המדדים מתייחסים לשווקים ושעות שונים."
+        },
+        {
+          "kind": "text",
+          "text": "יחס אופציות המניות של Cboe מחלק את מחזור ה Put במחזור ה Call. גידור, כתיבת אופציות ואסטרטגיות משולבות משפיעים עליו. נבדקו שני ימי מסחר בלבד, ואין כאן קביעה שמדובר בקיצון היסטורי."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "CNN 31.12",
+          "value": "41 · פחד · ירידה 6 נק׳"
+        },
+        {
+          "label": "CMC 2.1",
+          "value": "12 · פחד קיצוני · ירידה 1 נק׳"
+        }
+      ],
+      "charts": [
+        {
+          "type": "bars",
+          "title": "מדד הפחד של CNN (Timeline)",
+          "period": "30 עד 31 בדצמבר",
+          "unit": "נקודות",
+          "rows": [
+            {
+              "label": "2026-12-30",
+              "value": 47,
+              "display": "47",
+              "color": "#55BFD9"
+            },
+            {
+              "label": "2026-12-31",
+              "value": 41,
+              "display": "41",
+              "color": "#F2BD67"
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "title": "יחס Put / Call במניות Cboe",
+          "period": "30 עד 31 בדצמבר",
+          "unit": "יחס",
+          "rows": [
+            {
+              "label": "30.12",
+              "value": 0.6273111454203474,
+              "display": "0.627"
+            },
+            {
+              "label": "31.12",
+              "value": 0.5492640648977327,
+              "display": "0.549"
+            }
+          ]
+        }
+      ],
+      "table": {
+        "headers": [
+          "תאריך",
+          "Put",
+          "Call",
+          "יחס"
+        ],
+        "rows": [
+          [
+            "30.12",
+            "1,459,472",
+            "2,326,552",
+            "0.627"
+          ],
+          [
+            "31.12",
+            "1,219,832",
+            "2,220,848",
+            "0.549"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "polymarket",
+      "kicker": "סנטימנט",
+      "title": "Polymarket: מחיר חוזה, לא תחזית אובייקטיבית",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "שלושת החוזים מתייחסים להחלטת ריבית אחת בינואר ולכן אינם עדויות עצמאיות. ההכרעה לפי השינוי בגבול העליון של טווח ריבית הפד, במדרגות של 25 נקודות בסיס. שינוי ביניים מעוגל כלפי מעלה למדרגה הבאה. מקור ההכרעה הוא הודעת FOMC."
+        },
+        {
+          "kind": "text",
+          "text": "המחירים הם ציטוטי YES כפי שתועדו ב 2 בינואר, לא הסתברויות אובייקטיביות; אין המלצת פעולה."
+        },
+        {
+          "kind": "text",
+          "text": "מועד סיום החוזים 28.1.2027 04:59 UTC. הנתונים מתוארכים לשעת התצפית, ולא למחיר עדכני."
+        }
+      ],
+      "table": {
+        "headers": [
+          "חוזה",
+          "מחיר YES",
+          "מחזור 24 שעות (דולר)",
+          "מחזור מצטבר (דולר)",
+          "נזילות (דולר)",
+          "תצפית UTC"
+        ],
+        "rows": [
+          [
+            "העלאה של 50 נ״ב ומעלה",
+            "1.3%",
+            "353,648",
+            "5,733,198",
+            "230,012",
+            "2027-01-02T04:56:38.300578Z"
+          ],
+          [
+            "ללא שינוי",
+            "8.5%",
+            "330,763",
+            "7,571,367",
+            "1,671,816",
+            "2027-01-02T04:56:38.300578Z"
+          ],
+          [
+            "העלאה של 25 נ״ב",
+            "90.5%",
+            "302,646",
+            "9,979,395",
+            "2,155,387",
+            "2027-01-02T04:54:29.541445Z"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "fx",
+      "kicker": "מט״ח",
+      "title": "הדולר והין סיימו את השנה מעל סל המטבעות",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "בין 28 ל 31 בדצמבר התחזקו הדולר והין מול סל עמיתיהם, בעוד האירו נחלש. ההשוואה מבוססת על שערי הייחוס היומיים של ECB, לכל מטבע מול שבעת האחרים במשקל שווה. שערי ייחוס אינם שערי מסחר רציף. אין שער USD/ILS מאומת של בנק ישראל במהדורה."
+        },
+        {
+          "kind": "text",
+          "text": "עליית התשואות האמריקאיות עשויה לשנות את פערי הריבית, אך אינה מוכיחה לבדה את סיבת התנועה במטבע. נתוני התעסוקה הקרובים יאפשרו לבדוק אם הציפיות נתמכות בפעילות."
+        }
+      ],
+      "charts": [
+        {
+          "type": "line",
+          "title": "חוזק מטבעות יחסית לסל שווה משקל",
+          "period": "28 עד 31 בדצמבר 2026",
+          "unit": "%",
+          "x": [
+            1798416000000,
+            1798502400000,
+            1798588800000,
+            1798675200000
+          ],
+          "labels": [
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
+          ],
+          "tickLabels": [
+            "28.12",
+            "29.12",
+            "30.12",
+            "31.12"
+          ],
+          "series": [
+            {
+              "label": "USD",
+              "color": "#55BFD9",
+              "values": [
+                0.0,
+                0.1173209307941736,
+                0.48899235778308014,
+                0.5180812119874867
+              ]
+            },
+            {
+              "label": "EUR",
+              "color": "#F2BD67",
+              "values": [
+                0.0,
+                -0.04341004532408821,
+                -0.3710467267821538,
+                -0.47117020377611674
+              ]
+            },
+            {
+              "label": "JPY",
+              "color": "#7DC8A3",
+              "values": [
+                0.0,
+                -0.03682846020517383,
+                0.5219400439088195,
+                0.5009417931049809
+              ]
+            },
+            {
+              "label": "GBP",
+              "color": "#A99DED",
+              "values": [
+                0.0,
+                0.12505509826874484,
+                -0.24823565071840914,
+                -0.14611183563558727
+              ]
+            },
+            {
+              "label": "AUD",
+              "color": "#E88C8C",
+              "values": [
+                0.0,
+                0.22854387302075896,
+                0.004639104450343545,
+                0.18385913115523955
+              ]
+            },
+            {
+              "label": "CHF",
+              "color": "#83A3D8",
+              "values": [
+                0.0,
+                -0.10521035242457843,
+                -0.03718048839047583,
+                -0.12524625424364944
+              ]
+            },
+            {
+              "label": "CAD",
+              "color": "#BECAD7",
+              "values": [
+                0.0,
+                -0.15513551444149565,
+                -0.23710684362018286,
+                -0.15096379140548954
+              ]
+            },
+            {
+              "label": "NZD",
+              "color": "#D6A7CF",
+              "values": [
+                0.0,
+                -0.12965169598782023,
+                -0.11809567231434448,
+                -0.30475503404738813
+              ]
+            }
+          ],
+          "decimals": 2,
+          "zeroBaseline": false
+        }
+      ],
+      "table": {
+        "headers": [
+          "צמד",
+          "שער ייחוס 31.12"
+        ],
+        "rows": [
+          [
+            "EUR/USD",
+            "1.0585"
+          ],
+          [
+            "USD/JPY",
+            "162.5980"
+          ],
+          [
+            "GBP/USD",
+            "1.2707"
+          ],
+          [
+            "AUD/USD",
+            "0.6482"
+          ],
+          [
+            "USD/CHF",
+            "0.8700"
+          ],
+          [
+            "USD/CAD",
+            "1.4434"
+          ],
+          [
+            "NZD/USD",
+            "0.5339"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "commodities",
+      "kicker": "סחורות",
+      "title": "מלאי הנפט והסיכון לאספקה אינם אותו נתון",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "נתוני מלאי הנפט האחרונים מתייחסים לשבוע שהסתיים ב 25 בדצמבר ואינם מדידה של אספקה הבוקר. עלייה במלאים יכולה לנבוע גם מירידה בעיבוד בבתי הזיקוק או ביצוא ולכן אינה מספיקה כדי להסיק שהצריכה נחלשה."
+        },
+        {
+          "kind": "text",
+          "text": "השוואת המחירים בין שש הסחורות הושמטה משום שלא הושלמה התאמה מספקת של סוג הסגירה והחוזה בשני קצות החלון. גם פוזיציות COT לא מוצגות ללא קטגוריה, תאריך ומכנה מאומתים."
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "kicker": "אג״ח ואשראי",
+      "title": "התשואות עלו; נתוני האשראי עדיין מפגרים",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "בטבלאות משרד האוצר האמריקאי ל 31 בדצמבר, התשואה הנומינלית לשנתיים 4.98%, לעשר שנים 5.21% והתשואה הריאלית לעשר שנים 3.01%. עלות היוון גבוהה יותר יכולה להכביד על נכסים שההכנסות שלהם רחוקות, אך תגובת החברות תלויה גם בצמיחה ובהכנסות בפועל."
+        },
+        {
+          "kind": "text",
+          "text": "מרווח האשראי HY OAS האחרון שנכלל הוא 3.56% ל 30 בדצמבר, מוקדם ביום מתצפית התשואות. הוא אינו אישור לתגובה בשוק האשראי ביום האחרון של השנה. עקום חוזי VX ונתוני אופציות היסטוריים מלאים לא אומתו מחדש; אין סיווג כולל של רמת הסיכון."
+        }
+      ],
+      "charts": [
+        {
+          "type": "line",
+          "title": "תשואות אג״ח ממשלת ארה״ב",
+          "period": "23 עד 31 בדצמבר 2026",
+          "unit": "%",
+          "x": [
+            1797984000000,
+            1798070400000,
+            1798416000000,
+            1798502400000,
+            1798588800000,
+            1798675200000
+          ],
+          "labels": [
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30",
+            "2026-12-31"
+          ],
+          "tickLabels": [
+            "23.12",
+            "24.12",
+            "28.12",
+            "29.12",
+            "30.12",
+            "31.12"
+          ],
+          "series": [
+            {
+              "label": "נומינלית שנתיים",
+              "color": "#55BFD9",
+              "values": [
+                4.86,
+                4.85,
+                4.85,
+                4.85,
+                4.83,
+                4.98
+              ]
+            },
+            {
+              "label": "נומינלית 10 שנים",
+              "color": "#F2BD67",
+              "values": [
+                5.03,
+                5.04,
+                5.04,
+                5.07,
+                5.06,
+                5.21
+              ]
+            },
+            {
+              "label": "ריאלית 10 שנים",
+              "color": "#7DC8A3",
+              "values": [
+                2.86,
+                2.87,
+                2.87,
+                2.89,
+                2.9,
+                3.01
+              ]
+            }
+          ],
+          "decimals": 2,
+          "zeroBaseline": false
+        },
+        {
+          "type": "line",
+          "title": "מרווח אשראי High Yield",
+          "period": "23 עד 30 בדצמבר 2026",
+          "unit": "%",
+          "x": [
+            1797984000000,
+            1798070400000,
+            1798416000000,
+            1798502400000,
+            1798588800000
+          ],
+          "labels": [
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-28",
+            "2026-12-29",
+            "2026-12-30"
+          ],
+          "tickLabels": [
+            "23.12",
+            "24.12",
+            "28.12",
+            "29.12",
+            "30.12"
+          ],
+          "series": [
+            {
+              "label": "HY OAS",
+              "color": "#F2BD67",
+              "values": [
+                3.55,
+                3.53,
+                3.52,
+                3.51,
+                3.56
+              ]
+            }
+          ],
+          "decimals": 2,
+          "zeroBaseline": false
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "kicker": "מחקר",
+      "title": "מחקר הפד מזהיר מקיצור דרך בין עושר לצריכה",
+      "paragraphs": [
+        {
+          "kind": "text",
+          "text": "מחקר FEDS Notes מ 23 בדצמבר בוחן אם עושר במניות הופך לצריכה נוספת. החוקרת משתמשת בסקר משקי הבית SCF של 2025 ובנתוני עסקאות, ומוצאת מעט ראיות לכך שהוצאות בעלי המניות העשירים גדלו יותר מהוצאות אחרים. זהו הקשר לקריאת נתוני רכב וקמעונאות, לא נתון חדש על ינואר."
+        },
+        {
+          "kind": "text",
+          "text": "משק בית יכול להשתמש ברווחי הון כדי לצמצם מימון בלי לרכוש יותר כלי רכב. עם זאת, נתוני עבר וקבוצות לפי אזור מגורים אינם ניסוי שמבודד סיבה אחת. מבחן ההמשך הוא שילוב בין מסירות, מחיר ממוצע, הנחות ואיכות האשראי."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIO · הודעת מסירות 1.1",
+      "url": "https://www.nio.com/news/20270101001"
+    },
+    {
+      "title": "XPeng · הודעת מסירות 31.12",
+      "url": "https://ir.xiaopeng.com/news-releases/news-release-details/xpeng-announces-vehicle-delivery-results-december-and-full-0"
+    },
+    {
+      "title": "Relay · דיווח האירוע",
+      "url": "https://status.relay.link/incidents/01MB841C0G61KF82DE936YAMB6"
+    },
+    {
+      "title": "BLS · לוח פרסומים ינואר",
+      "url": "https://www.bls.gov/schedule/2027/01_sched.htm"
+    },
+    {
+      "title": "S&P 500 · סגירות היסטוריות",
+      "url": "https://www.investing.com/indices/us-spx-500-historical-data"
+    },
+    {
+      "title": "Nasdaq 100 · סגירות היסטוריות",
+      "url": "https://www.investing.com/indices/nq-100-historical-data"
+    },
+    {
+      "title": "RSP · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLK · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLC · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLY · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLY?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLP · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLP?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLE · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLF · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLV · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLI · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLI?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLB · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLB?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLRE · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLRE?range=1mo&interval=1d"
+    },
+    {
+      "title": "XLU · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLU?range=1mo&interval=1d"
+    },
+    {
+      "title": "OIH · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/OIH?range=1mo&interval=1d"
+    },
+    {
+      "title": "IHI · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IHI?range=1mo&interval=1d"
+    },
+    {
+      "title": "PPH · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/PPH?range=1mo&interval=1d"
+    },
+    {
+      "title": "XRT · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XRT?range=1mo&interval=1d"
+    },
+    {
+      "title": "XOP · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XOP?range=1mo&interval=1d"
+    },
+    {
+      "title": "KRE · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/KRE?range=1mo&interval=1d"
+    },
+    {
+      "title": "XBI · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XBI?range=1mo&interval=1d"
+    },
+    {
+      "title": "KBE · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/KBE?range=1mo&interval=1d"
+    },
+    {
+      "title": "XHB · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XHB?range=1mo&interval=1d"
+    },
+    {
+      "title": "IYT · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IYT?range=1mo&interval=1d"
+    },
+    {
+      "title": "SMH · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SMH?range=1mo&interval=1d"
+    },
+    {
+      "title": "IGV · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IGV?range=1mo&interval=1d"
+    },
+    {
+      "title": "CIBR · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CIBR?range=1mo&interval=1d"
+    },
+    {
+      "title": "ITA · מחירי סגירה",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ITA?range=1mo&interval=1d"
+    },
+    {
+      "title": "BTC/USD · Kraken OHLC",
+      "url": "https://api.kraken.com/0/public/OHLC?pair=BTCUSD&interval=5"
+    },
+    {
+      "title": "ETH/USD · Kraken OHLC",
+      "url": "https://api.kraken.com/0/public/OHLC?pair=ETHUSD&interval=5"
+    },
+    {
+      "title": "SOL/USD · Kraken OHLC",
+      "url": "https://api.kraken.com/0/public/OHLC?pair=SOLUSD&interval=5"
+    },
+    {
+      "title": "ONDO/USD · Kraken OHLC",
+      "url": "https://api.kraken.com/0/public/OHLC?pair=ONDOUSD&interval=5"
+    },
+    {
+      "title": "LINK/USD · Kraken OHLC",
+      "url": "https://api.kraken.com/0/public/OHLC?pair=LINKUSD&interval=5"
+    },
+    {
+      "title": "TAO/USD · Kraken OHLC",
+      "url": "https://api.kraken.com/0/public/OHLC?pair=TAOUSD&interval=5"
+    },
+    {
+      "title": "RENDER/USD · Kraken OHLC",
+      "url": "https://api.kraken.com/0/public/OHLC?pair=RENDERUSD&interval=5"
+    },
+    {
+      "title": "Farside BTC · זרימות קרנות סל",
+      "url": "https://farside.co.uk/btc/"
+    },
+    {
+      "title": "Farside ETH · זרימות קרנות סל",
+      "url": "https://farside.co.uk/eth/"
+    },
+    {
+      "title": "Cboe VIX",
+      "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+    },
+    {
+      "title": "Cboe Equity 30Dec",
+      "url": "https://www.cboe.com/us/options/market_statistics/daily/?dt=2026-12-30"
+    },
+    {
+      "title": "Cboe Equity 31Dec",
+      "url": "https://www.cboe.com/us/options/market_statistics/daily/?dt=2026-12-31"
+    },
+    {
+      "title": "CNN Fear & Greed",
+      "url": "https://edition.cnn.com/markets/fear-and-greed"
+    },
+    {
+      "title": "CoinMarketCap Fear & Greed",
+      "url": "https://coinmarketcap.com/charts/fear-and-greed-index/"
+    },
+    {
+      "title": "Polymarket · חוזה 3215014",
+      "url": "https://gamma-api.polymarket.com/markets/3215014"
+    },
+    {
+      "title": "Polymarket · חוזה 3215012",
+      "url": "https://gamma-api.polymarket.com/markets/3215012"
+    },
+    {
+      "title": "Polymarket · חוזה 3215013",
+      "url": "https://gamma-api.polymarket.com/markets/3215013"
+    },
+    {
+      "title": "ECB · שערי ייחוס",
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml"
+    },
+    {
+      "title": "EIA · דוח נפט שבועי",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/"
+    },
+    {
+      "title": "Treasury · תשואות נומינליות",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026"
+    },
+    {
+      "title": "Treasury · תשואות ריאליות",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2026"
+    },
+    {
+      "title": "FRED · HY OAS",
+      "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    },
+    {
+      "title": "Federal Reserve · מחקר עושר וצריכה 23.12",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/cushion-not-spree-stock-market-wealth-and-household-spending-20261223.html"
+    }
+  ],
+  "methodology": "נתוני המהדורה תואמים את מהדורת 2 בינואר 2027 ואת התצפיות המתוארכות המקוריות. הגרפים האינטראקטיביים משתמשים בערכים המדויקים שנרשמו באותה מהדורה; תוויות מעוגלות לתצוגה. מחירי מניות הם מחירי סגירה, ללא דיבידנדים; קריפטו בדולר לפי שני חלונות הזמן המפורשים; זרימות קרנות הסל הן סכימה של שלושה ימי דיווח שלמים בלבד. נתונים שלא עברו אימות מספק לא מוצגים, לרבות סגירות תל אביב, מחירי חוזי סחורות, COT, חלק מסלי הקריפטו ומדדי אופציות היסטוריים. נתון חסר אינו אפס ואינו מעיד שהשוק היה סגור. מסירות כלי רכב אינן הכנסה או רווח. אין המלצות קנייה או מכירה."
+}
